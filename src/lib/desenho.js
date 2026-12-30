@@ -74,7 +74,7 @@ export function htmlCruzadinha(cruz, { gabarito = false, banco = false } = {}) {
   const alturaMax = total > 12 ? 118 : 132;
   const casa = Math.min(180 / cruz.colunas, alturaMax / cruz.linhas, 12.5);
   const largura = Math.max(10, Math.min(100, Math.round((casa * cruz.colunas) / 1.8)));
-  const dicas = (lista) => lista.map((d) => `<li><b>${d.numero}.</b> ${e(d.dica)}${gabarito ? ` <i>${e(d.chave)}</i>` : ` <span class="cz-tam">(${d.tamanho})</span>`}</li>`).join('');
+  const dicas = (lista) => lista.map((d) => `<li><b>${d.numero}.</b> ${e(d.dica)}${gabarito ? ` <i>${e(d.texto)}</i>` : ` <span class="cz-tam">(${d.tamanho})</span>`}</li>`).join('');
   const todas = [...cruz.horizontais, ...cruz.verticais].map((d) => d.texto).sort((a, b) => a.localeCompare(b, 'pt-BR'));
   return `<div class="cz"><div class="cz-area w-${largura}">${svgCruzadinha(cruz, { gabarito })}</div>
 ${banco && !gabarito ? `<p class="cz-banco"><b>Banco de palavras:</b> ${todas.map(e).join(' · ')}</p>` : ''}

@@ -24,7 +24,7 @@ export function paginasContinhas({ u }) {
     P.push(base({
       caminho: `/continhas/${ano}-ano/`,
       titulo: `Continhas para o ${ano}º ano para imprimir, com gabarito`,
-      descricao: `Folha de continhas para o ${ano}º ano: ${t.resumo}. Para imprimir em A4, com gabarito. Gere folhas novas sem limite e ajuste a dificuldade.`,
+      descricao: `Folha de continhas para o ${ano}º ano: ${t.resumo}. Em A4, com gabarito. Gere folhas novas sem limite.`,
       h1: `Continhas para o ${ano}º ano`,
       intro: `Folha com ${t.resumo}. Cada clique em "Gerar outra" cria contas novas, e o gabarito sai em página separada.`,
       atividade: { tipo: 'continhas', params: { op: `ano${ano}`, f: ct.ANOS[ano].formato } },

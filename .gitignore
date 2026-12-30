@@ -3,3 +3,4 @@ dist/
 pins/
 .DS_Store
 *.log
+.tmp/

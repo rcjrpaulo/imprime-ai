@@ -27,7 +27,7 @@ export function gerarAlfabetizacao({ tipo, banco, quantidade, semente = 'a' }) {
   const n = quantidade || def.porFolha;
   let fonte = banco.filter((p) => p.figura || tipo === 'separar');
   if (tipo === 'silaba' || tipo === 'ordenar') fonte = fonte.filter((p) => p.silabas.length >= 2 && !p.palavra.includes('-'));
-  if (tipo === 'vogais') fonte = fonte.filter((p) => !p.palavra.includes('-') && p.palavra.length >= 3);
+  if (tipo === 'vogais') fonte = fonte.filter((p) => !p.palavra.includes('-') && p.palavra.length >= 3 && p.palavra.length <= 6);
   if (tipo === 'separar') fonte = fonte.filter((p) => !p.palavra.includes('-'));
   let escolhidas = rng.embaralhar(fonte);
   if (tipo === 'inicial') {
@@ -55,6 +55,11 @@ export function gerarAlfabetizacao({ tipo, banco, quantidade, semente = 'a' }) {
     return base;
   });
   const resultado = { tipo, rotulo: def.rotulo, instrucao: def.instrucao, itens };
-  if (tipo === 'ligue') resultado.ordemFiguras = rng.embaralhar(itens.map((_, i) => i));
+  if (tipo === 'ligue') {
+    let ordem = rng.embaralhar(itens.map((_, i) => i));
+    // Nenhuma figura pode ficar bem na frente da própria palavra
+    for (let k = 0; k < itens.length && ordem.some((v, i) => v === i); k++) ordem = [...ordem.slice(1), ordem[0]];
+    resultado.ordemFiguras = ordem;
+  }
   return resultado;
 }

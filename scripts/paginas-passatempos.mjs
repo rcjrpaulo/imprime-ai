@@ -45,7 +45,7 @@ export const VERSOES_CP = {
   'letras-grandes': {
     params: { nivel: 'medio', tam: 'p', letras: 'grandes' }, rotulo: 'Letras grandes',
     titulo: (t) => `Caça-palavras ${t} com letras grandes para imprimir`,
-    descricao: (t) => `Caça-palavras de letras grandes com o tema ${t}: diagrama 10 × 10 que ocupa a folha inteira, com 8 palavras e gabarito. Bom para baixa visão e crianças pequenas.`,
+    descricao: (t) => `Caça-palavras de letras grandes com o tema ${t}: diagrama 10 × 10 na folha A4 inteira, 8 palavras e gabarito. Para baixa visão e crianças.`,
     h1: (t) => `Caça-palavras com letras grandes: ${t}`,
     resumo: 'Versão de letras grandes: diagrama de 10 × 10 que ocupa a largura toda da folha (cada letra fica com cerca de 1 cm de altura), com 8 palavras na horizontal, na vertical e na diagonal.',
     dica: 'Serve para pessoas com baixa visão, para crianças pequenas e para colar no quadro ou projetar na parede em uma atividade coletiva.',

@@ -15,7 +15,8 @@ import { sementeDaPagina, dataLocal } from '../src/lib/rng.js';
 import { urlExternaSegura } from '../src/lib/seguro.js';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = join(RAIZ, 'dist');
+// DIST_DIR e SITE_CONFIG existem para o e2e montar uma cópia de teste com anúncios/estatísticas ligados.
+const DIST = process.env.DIST_DIR || join(RAIZ, 'dist');
 const ler = (caminho) => readFileSync(join(RAIZ, caminho), 'utf8');
 const json = (caminho) => JSON.parse(ler(caminho));
 const escrever = (caminho, conteudo) => { const alvo = join(DIST, caminho); mkdirSync(dirname(alvo), { recursive: true }); writeFileSync(alvo, conteudo); };
@@ -23,7 +24,7 @@ const escrever = (caminho, conteudo) => { const alvo = join(DIST, caminho); mkdi
 const jsonSeguro = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
 // ------------------------------------------------------------------ configuração e conteúdo
-const config = json('site.config.json');
+const config = process.env.SITE_CONFIG ? JSON.parse(readFileSync(process.env.SITE_CONFIG, 'utf8')) : json('site.config.json');
 const { erros: errosCfg, avisos: avisosCfg } = validarConfig(config);
 if (errosCfg.length) { console.error('\nERRO em site.config.json:\n- ' + errosCfg.join('\n- ') + '\n'); process.exit(1); }
 const { u, abs, basePath, exibicao } = enderecos(config);
