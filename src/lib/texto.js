@@ -45,7 +45,8 @@ export function escapar(texto) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 /** Palavras que não podem aparecer por acaso no meio das letras de um caça-palavras infantil. */

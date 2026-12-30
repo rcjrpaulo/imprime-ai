@@ -1,6 +1,7 @@
 // Registro das atividades: opções (controles), parâmetros padrão e montagem das folhas.
 // Usado pelo build (HTML estático) e pelo navegador (gerar outra, mudar opções).
-import { separarLista, separarDicas, chavePalavra } from './texto.js';
+import { separarLista, separarDicas, chavePalavra, escapar } from './texto.js';
+import { limparSemente, limparCodigo, limparTexto, LIMITES } from './seguro.js';
 import * as cp from './caca-palavras.js';
 import { gerarCruzadinha } from './cruzadinha.js';
 import * as sd from './sudoku.js';
@@ -125,7 +126,7 @@ const sudoku = {
     const titulo = p.titulo || `Sudoku ${n} × ${n}: nível ${rot.toLowerCase()}`;
     const bloco = n === 9 ? 'cada quadrado 3 × 3' : n === 6 ? 'cada retângulo 2 × 3' : 'cada quadrado 2 × 2';
     const instrucao = `Complete com os números de 1 a ${n}. Cada linha, cada coluna e ${bloco} deve ter todos os números, sem repetir.`;
-    const grade = (gab) => `<div class="sd sd-${jogos.length}" style="width:${POR_FOLHA_SD[jogos.length]}%">${jogos.map((j, i) => `<figure>${d.svgSudoku(j, { gabarito: gab })}${jogos.length > 1 ? `<figcaption>${i + 1}</figcaption>` : ''}</figure>`).join('')}</div>`;
+    const grade = (gab) => `<div class="sd sd-${jogos.length} w-${POR_FOLHA_SD[jogos.length]}">${jogos.map((j, i) => `<figure>${d.svgSudoku(j, { gabarito: gab })}${jogos.length > 1 ? `<figcaption>${i + 1}</figcaption>` : ''}</figure>`).join('')}</div>`;
     const b = base(p, dados, { titulo });
     return { titulo, folhas: [d.folha({ ...b, instrucao, miolo: grade(false) })], gabaritos: [d.folha({ ...b, gabarito: true, miolo: grade(true) })] };
   },
@@ -326,7 +327,7 @@ const bingo = {
       : 'Recorte as fichas, coloque em um saquinho e sorteie uma por vez. Guarde as sorteadas para conferir a cartela vencedora.';
     folhas.push(d.folha({ ...b, titulo: `${titulo}: fichas para o sorteio`, instrucao: instrSorteio, miolo: d.htmlSorteio(g.sorteio, { perguntas: g.perguntas }) }));
     const gabaritos = g.perguntas
-      ? [d.folha({ ...b, gabarito: true, titulo: `${titulo}: respostas do sorteio`, miolo: `<ul class="tb tb-emb">${g.perguntas.map((q, i) => `<li>${q} = <b class="res">${g.sorteio[i]}</b></li>`).join('')}</ul>` })]
+      ? [d.folha({ ...b, gabarito: true, titulo: `${titulo}: respostas do sorteio`, miolo: `<ul class="tb tb-emb">${g.perguntas.map((q, i) => `<li>${escapar(q)} = <b class="res">${escapar(g.sorteio[i])}</b></li>`).join('')}</ul>` })]
       : [];
     return { titulo, folhas, gabaritos };
   },
@@ -406,14 +407,41 @@ export const ATIVIDADES = {
   caligrafia,
 };
 
-/** Junta padrão do tipo + padrão da página + o que veio do endereço. Só aceita chaves conhecidas. */
+/**
+ * Junta padrão do tipo + padrão da página + o que veio do endereço (entrada não confiável).
+ * Só aceita chaves conhecidas; a semente e as opções têm formato fixo e os textos livres têm limite.
+ */
 export function resolverParametros(tipo, daPagina = {}, doEndereco = {}) {
   const padrao = ATIVIDADES[tipo].padrao;
   const p = { ...padrao, ...daPagina };
   for (const k of Object.keys(padrao)) {
-    if (typeof doEndereco[k] === 'string') p[k] = doEndereco[k].slice(0, 2000);
+    if (!Object.hasOwn(doEndereco, k) || typeof doEndereco[k] !== 'string') continue;
+    const v = doEndereco[k];
+    if (k === 's') p.s = limparSemente(v, p.s);
+    else if (k in LIMITES) p[k] = limparTexto(v, LIMITES[k]);
+    else p[k] = limparCodigo(v, p[k]);
   }
   return p;
+}
+
+/** Parte depois do # do link "Jogar online" equivalente à folha atual (mesma semente, mesmo jogo). */
+export function hashJogar(tipo, p, temaSlug) {
+  const q = new URLSearchParams();
+  q.set('s', p.s);
+  if (tipo === 'tabuada') {
+    if (p.modo === 'estudo') q.set('tab', p.n);
+    else if (p.modo === 'embaralhada') {
+      const a = Math.min(Number(p.de) || 2, Number(p.ate) || 9), z = Math.max(Number(p.de) || 2, Number(p.ate) || 9);
+      q.set('tab', Array.from({ length: z - a + 1 }, (_, i) => a + i).join(','));
+    }
+    return q.toString();
+  }
+  const usaLista = 'lista' in ATIVIDADES[tipo].padrao && p.lista;
+  if (temaSlug && !usaLista) q.set('tema', temaSlug);
+  for (const k of ['nivel', 'tam']) if (k in ATIVIDADES[tipo].padrao) q.set(k, p[k]);
+  if (tipo === 'cruzadinha') q.set('q', p.q);
+  if (usaLista) q.set('lista', p.lista);
+  return q.toString();
 }
 
 export function montarAtividade(tipo, p, dados) {
@@ -422,7 +450,7 @@ export function montarAtividade(tipo, p, dados) {
 
 /** HTML do formulário de opções. */
 export function htmlControles(tipo, p, dados) {
-  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const esc = escapar;
   return ATIVIDADES[tipo].controles(p, dados).map((c) => {
     const id = `op-${c.id}`;
     const dica = c.dica ? `<small id="${id}-dica">${esc(c.dica)}</small>` : '';
