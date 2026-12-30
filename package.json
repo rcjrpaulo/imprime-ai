@@ -1,0 +1,20 @@
+{
+  "name": "imprime-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Imprime Aí: atividades escolares e passatempos para imprimir ou jogar online",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.js\"",
+    "validar": "node scripts/validar.mjs",
+    "check": "node scripts/check.mjs",
+    "serve": "node scripts/servidor.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "pins": "node scripts/pins.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

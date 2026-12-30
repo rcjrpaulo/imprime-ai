@@ -1,0 +1,471 @@
+{
+ "_formato": "Banco de palavras da alfabetização. Cada item: palavra (maiúscula, com acento), silabas (separação silábica conferida) e, se existir desenho próprio em src/lib/figuras.js, o id em figura.",
+ "palavras": [
+  {
+   "palavra": "SOL",
+   "silabas": ["SOL"],
+   "figura": "sol"
+  },
+  {
+   "palavra": "LUA",
+   "silabas": ["LU", "A"],
+   "figura": "lua"
+  },
+  {
+   "palavra": "ESTRELA",
+   "silabas": ["ES", "TRE", "LA"],
+   "figura": "estrela"
+  },
+  {
+   "palavra": "CASA",
+   "silabas": ["CA", "SA"],
+   "figura": "casa"
+  },
+  {
+   "palavra": "BOLA",
+   "silabas": ["BO", "LA"],
+   "figura": "bola"
+  },
+  {
+   "palavra": "FLOR",
+   "silabas": ["FLOR"],
+   "figura": "flor"
+  },
+  {
+   "palavra": "ÁRVORE",
+   "silabas": ["ÁR", "VO", "RE"],
+   "figura": "arvore"
+  },
+  {
+   "palavra": "MAÇÃ",
+   "silabas": ["MA", "ÇÃ"],
+   "figura": "maca"
+  },
+  {
+   "palavra": "UVA",
+   "silabas": ["U", "VA"],
+   "figura": "uva"
+  },
+  {
+   "palavra": "OVO",
+   "silabas": ["O", "VO"],
+   "figura": "ovo"
+  },
+  {
+   "palavra": "COPO",
+   "silabas": ["CO", "PO"],
+   "figura": "copo"
+  },
+  {
+   "palavra": "LIVRO",
+   "silabas": ["LI", "VRO"],
+   "figura": "livro"
+  },
+  {
+   "palavra": "MESA",
+   "silabas": ["ME", "SA"],
+   "figura": "mesa"
+  },
+  {
+   "palavra": "NUVEM",
+   "silabas": ["NU", "VEM"],
+   "figura": "nuvem"
+  },
+  {
+   "palavra": "PIPA",
+   "silabas": ["PI", "PA"],
+   "figura": "pipa"
+  },
+  {
+   "palavra": "DADO",
+   "silabas": ["DA", "DO"],
+   "figura": "dado"
+  },
+  {
+   "palavra": "BOLO",
+   "silabas": ["BO", "LO"],
+   "figura": "bolo"
+  },
+  {
+   "palavra": "VELA",
+   "silabas": ["VE", "LA"],
+   "figura": "vela"
+  },
+  {
+   "palavra": "CHAVE",
+   "silabas": ["CHA", "VE"],
+   "figura": "chave"
+  },
+  {
+   "palavra": "SINO",
+   "silabas": ["SI", "NO"],
+   "figura": "sino"
+  },
+  {
+   "palavra": "PEIXE",
+   "silabas": ["PEI", "XE"],
+   "figura": "peixe"
+  },
+  {
+   "palavra": "BARCO",
+   "silabas": ["BAR", "CO"],
+   "figura": "barco"
+  },
+  {
+   "palavra": "GATO",
+   "silabas": ["GA", "TO"],
+   "figura": "gato"
+  },
+  {
+   "palavra": "CORAÇÃO",
+   "silabas": ["CO", "RA", "ÇÃO"],
+   "figura": "coracao"
+  },
+  {
+   "palavra": "LÁPIS",
+   "silabas": ["LÁ", "PIS"],
+   "figura": "lapis"
+  },
+  {
+   "palavra": "BALÃO",
+   "silabas": ["BA", "LÃO"],
+   "figura": "balao"
+  },
+  {
+   "palavra": "ESCADA",
+   "silabas": ["ES", "CA", "DA"],
+   "figura": "escada"
+  },
+  {
+   "palavra": "JANELA",
+   "silabas": ["JA", "NE", "LA"],
+   "figura": "janela"
+  },
+  {
+   "palavra": "BANDEIRA",
+   "silabas": ["BAN", "DEI", "RA"],
+   "figura": "bandeira"
+  },
+  {
+   "palavra": "RELÓGIO",
+   "silabas": ["RE", "LÓ", "GIO"],
+   "figura": "relogio"
+  },
+  {
+   "palavra": "ANEL",
+   "silabas": ["A", "NEL"],
+   "figura": "anel"
+  },
+  {
+   "palavra": "XÍCARA",
+   "silabas": ["XÍ", "CA", "RA"],
+   "figura": "xicara"
+  },
+  {
+   "palavra": "PORTA",
+   "silabas": ["POR", "TA"],
+   "figura": "porta"
+  },
+  {
+   "palavra": "OLHO",
+   "silabas": ["O", "LHO"],
+   "figura": "olho"
+  },
+  {
+   "palavra": "CADEADO",
+   "silabas": ["CA", "DE", "A", "DO"],
+   "figura": "cadeado"
+  },
+  {
+   "palavra": "GUARDA-CHUVA",
+   "silabas": ["GUAR", "DA", "CHU", "VA"],
+   "figura": "guardachuva"
+  },
+  {
+   "palavra": "CARTA",
+   "silabas": ["CAR", "TA"],
+   "figura": "carta"
+  },
+  {
+   "palavra": "VASO",
+   "silabas": ["VA", "SO"],
+   "figura": "vaso"
+  },
+  {
+   "palavra": "PIRULITO",
+   "silabas": ["PI", "RU", "LI", "TO"],
+   "figura": "pirulito"
+  },
+  {
+   "palavra": "SORVETE",
+   "silabas": ["SOR", "VE", "TE"],
+   "figura": "sorvete"
+  },
+  {
+   "palavra": "PERA",
+   "silabas": ["PE", "RA"],
+   "figura": "pera"
+  },
+  {
+   "palavra": "CAIXA",
+   "silabas": ["CAI", "XA"],
+   "figura": "caixa"
+  },
+  {
+   "palavra": "FOGO",
+   "silabas": ["FO", "GO"],
+   "figura": "fogo"
+  },
+  {
+   "palavra": "GOTA",
+   "silabas": ["GO", "TA"],
+   "figura": "gota"
+  },
+  {
+   "palavra": "FOLHA",
+   "silabas": ["FO", "LHA"],
+   "figura": "folha"
+  },
+  {
+   "palavra": "RAIO",
+   "silabas": ["RAI", "O"],
+   "figura": "raio"
+  },
+  {
+   "palavra": "MACACO",
+   "silabas": ["MA", "CA", "CO"]
+  },
+  {
+   "palavra": "BONECA",
+   "silabas": ["BO", "NE", "CA"]
+  },
+  {
+   "palavra": "SAPATO",
+   "silabas": ["SA", "PA", "TO"]
+  },
+  {
+   "palavra": "CAVALO",
+   "silabas": ["CA", "VA", "LO"]
+  },
+  {
+   "palavra": "PANELA",
+   "silabas": ["PA", "NE", "LA"]
+  },
+  {
+   "palavra": "TOMATE",
+   "silabas": ["TO", "MA", "TE"]
+  },
+  {
+   "palavra": "BANANA",
+   "silabas": ["BA", "NA", "NA"]
+  },
+  {
+   "palavra": "MENINO",
+   "silabas": ["ME", "NI", "NO"]
+  },
+  {
+   "palavra": "MENINA",
+   "silabas": ["ME", "NI", "NA"]
+  },
+  {
+   "palavra": "ESCOLA",
+   "silabas": ["ES", "CO", "LA"]
+  },
+  {
+   "palavra": "SAPO",
+   "silabas": ["SA", "PO"]
+  },
+  {
+   "palavra": "PATO",
+   "silabas": ["PA", "TO"]
+  },
+  {
+   "palavra": "RATO",
+   "silabas": ["RA", "TO"]
+  },
+  {
+   "palavra": "BOTA",
+   "silabas": ["BO", "TA"]
+  },
+  {
+   "palavra": "DEDO",
+   "silabas": ["DE", "DO"]
+  },
+  {
+   "palavra": "FADA",
+   "silabas": ["FA", "DA"]
+  },
+  {
+   "palavra": "FACA",
+   "silabas": ["FA", "CA"]
+  },
+  {
+   "palavra": "GELO",
+   "silabas": ["GE", "LO"]
+  },
+  {
+   "palavra": "JACA",
+   "silabas": ["JA", "CA"]
+  },
+  {
+   "palavra": "LATA",
+   "silabas": ["LA", "TA"]
+  },
+  {
+   "palavra": "MALA",
+   "silabas": ["MA", "LA"]
+  },
+  {
+   "palavra": "NAVIO",
+   "silabas": ["NA", "VI", "O"]
+  },
+  {
+   "palavra": "PIANO",
+   "silabas": ["PI", "A", "NO"]
+  },
+  {
+   "palavra": "ROSA",
+   "silabas": ["RO", "SA"]
+  },
+  {
+   "palavra": "SUCO",
+   "silabas": ["SU", "CO"]
+  },
+  {
+   "palavra": "TATU",
+   "silabas": ["TA", "TU"]
+  },
+  {
+   "palavra": "VACA",
+   "silabas": ["VA", "CA"]
+  },
+  {
+   "palavra": "ZEBRA",
+   "silabas": ["ZE", "BRA"]
+  },
+  {
+   "palavra": "CAMELO",
+   "silabas": ["CA", "ME", "LO"]
+  },
+  {
+   "palavra": "GIRAFA",
+   "silabas": ["GI", "RA", "FA"]
+  },
+  {
+   "palavra": "TELEFONE",
+   "silabas": ["TE", "LE", "FO", "NE"]
+  },
+  {
+   "palavra": "BICICLETA",
+   "silabas": ["BI", "CI", "CLE", "TA"]
+  },
+  {
+   "palavra": "BORBOLETA",
+   "silabas": ["BOR", "BO", "LE", "TA"]
+  },
+  {
+   "palavra": "ABACAXI",
+   "silabas": ["A", "BA", "CA", "XI"]
+  },
+  {
+   "palavra": "PETECA",
+   "silabas": ["PE", "TE", "CA"]
+  },
+  {
+   "palavra": "CANETA",
+   "silabas": ["CA", "NE", "TA"]
+  },
+  {
+   "palavra": "CADERNO",
+   "silabas": ["CA", "DER", "NO"]
+  },
+  {
+   "palavra": "MOCHILA",
+   "silabas": ["MO", "CHI", "LA"]
+  },
+  {
+   "palavra": "FORMIGA",
+   "silabas": ["FOR", "MI", "GA"]
+  },
+  {
+   "palavra": "ABELHA",
+   "silabas": ["A", "BE", "LHA"]
+  },
+  {
+   "palavra": "COELHO",
+   "silabas": ["CO", "E", "LHO"]
+  },
+  {
+   "palavra": "GALINHA",
+   "silabas": ["GA", "LI", "NHA"]
+  },
+  {
+   "palavra": "PALHAÇO",
+   "silabas": ["PA", "LHA", "ÇO"]
+  },
+  {
+   "palavra": "TIJOLO",
+   "silabas": ["TI", "JO", "LO"]
+  },
+  {
+   "palavra": "VIOLÃO",
+   "silabas": ["VI", "O", "LÃO"]
+  },
+  {
+   "palavra": "CENOURA",
+   "silabas": ["CE", "NOU", "RA"]
+  },
+  {
+   "palavra": "BATATA",
+   "silabas": ["BA", "TA", "TA"]
+  },
+  {
+   "palavra": "CEBOLA",
+   "silabas": ["CE", "BO", "LA"]
+  },
+  {
+   "palavra": "PIPOCA",
+   "silabas": ["PI", "PO", "CA"]
+  },
+  {
+   "palavra": "JACARÉ",
+   "silabas": ["JA", "CA", "RÉ"]
+  },
+  {
+   "palavra": "SABIÁ",
+   "silabas": ["SA", "BI", "Á"]
+  },
+  {
+   "palavra": "CAFÉ",
+   "silabas": ["CA", "FÉ"]
+  },
+  {
+   "palavra": "PÉ",
+   "silabas": ["PÉ"]
+  },
+  {
+   "palavra": "MÃO",
+   "silabas": ["MÃO"]
+  },
+  {
+   "palavra": "PÃO",
+   "silabas": ["PÃO"]
+  },
+  {
+   "palavra": "TREM",
+   "silabas": ["TREM"]
+  },
+  {
+   "palavra": "AMIGO",
+   "silabas": ["A", "MI", "GO"]
+  },
+  {
+   "palavra": "BRINQUEDO",
+   "silabas": ["BRIN", "QUE", "DO"]
+  },
+  {
+   "palavra": "PROFESSORA",
+   "silabas": ["PRO", "FES", "SO", "RA"]
+  }
+ ]
+}
