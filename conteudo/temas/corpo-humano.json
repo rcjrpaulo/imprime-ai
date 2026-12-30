@@ -1,0 +1,33 @@
+{
+  "titulo": "Corpo humano",
+  "grupo": "natureza",
+  "descricao": "Partes do corpo que dá para ver e órgãos que trabalham lá dentro, em uma lista para a aula de ciências.",
+  "comoUsar": "Peça que as crianças apontem no próprio corpo cada parte encontrada. Com um boneco desenhado em papel pardo, a turma pode colar as palavras nos lugares certos.",
+  "palavras": [
+    "CABEÇA", "OLHO", "NARIZ", "BOCA", "ORELHA", "PESCOÇO",
+    "OMBRO", "BRAÇO", "COTOVELO", "MÃO", "DEDO", "PEITO",
+    "BARRIGA", "COSTAS", "PERNA", "JOELHO", "TORNOZELO", "CORAÇÃO",
+    "PULMÃO", "ESTÔMAGO", "CÉREBRO", "OSSO", "MÚSCULO", "PELE",
+    "SANGUE", "DENTE", "LÍNGUA"
+  ],
+  "dicas": {
+    "CABEÇA": "Parte de cima do corpo, onde ficam os olhos e a boca",
+    "NARIZ": "Serve para respirar e sentir cheiros",
+    "ORELHA": "Parte de fora do ouvido",
+    "PESCOÇO": "Liga a cabeça ao tronco",
+    "OMBRO": "Onde o braço se junta ao tronco",
+    "COTOVELO": "Articulação que dobra o braço",
+    "DEDO": "Temos cinco em cada mão",
+    "BARRIGA": "Ronca quando estamos com fome",
+    "JOELHO": "Articulação que dobra a perna",
+    "CORAÇÃO": "Órgão que bombeia o sangue",
+    "PULMÃO": "Órgão que se enche de ar quando respiramos",
+    "ESTÔMAGO": "Órgão que recebe a comida depois que engolimos",
+    "CÉREBRO": "Órgão que comanda o corpo e guarda as memórias",
+    "OSSO": "Peça dura que forma o esqueleto",
+    "MÚSCULO": "Tecido que contrai e relaxa para o corpo se mexer",
+    "PELE": "Cobre e protege todo o corpo",
+    "LÍNGUA": "Sente os sabores e ajuda a falar",
+    "DENTE": "Corta e mastiga os alimentos"
+  }
+}

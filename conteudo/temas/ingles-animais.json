@@ -1,0 +1,40 @@
+{
+  "titulo": "Inglês: animais",
+  "grupo": "ingles",
+  "descricao": "Os nomes de animais em inglês que as crianças aprendem primeiro: dog, cat, bird e muitos outros.",
+  "comoUsar": "Depois do passatempo, a criança escreve a tradução ao lado de cada palavra. Brincar de mímica com os animais ajuda a fixar o vocabulário.",
+  "palavras": [
+    "DOG", "CAT", "BIRD", "FISH", "HORSE", "COW",
+    "PIG", "SHEEP", "DUCK", "CHICKEN", "RABBIT", "MOUSE",
+    "LION", "TIGER", "ELEPHANT", "MONKEY", "GIRAFFE", "ZEBRA",
+    "BEAR", "WOLF", "FOX", "SNAKE", "FROG", "TURTLE",
+    "BUTTERFLY", "BEE"
+  ],
+  "dicas": {
+    "DOG": "Cachorro, em inglês",
+    "CAT": "Gato, em inglês",
+    "BIRD": "Pássaro, em inglês",
+    "FISH": "Peixe, em inglês",
+    "HORSE": "Cavalo, em inglês",
+    "COW": "Vaca, em inglês",
+    "PIG": "Porco, em inglês",
+    "SHEEP": "Ovelha, em inglês",
+    "DUCK": "Pato, em inglês",
+    "CHICKEN": "Galinha, em inglês",
+    "RABBIT": "Coelho, em inglês",
+    "MOUSE": "Rato, em inglês",
+    "LION": "Leão, em inglês",
+    "TIGER": "Tigre, em inglês",
+    "ELEPHANT": "Elefante, em inglês",
+    "MONKEY": "Macaco, em inglês",
+    "GIRAFFE": "Girafa, em inglês",
+    "BEAR": "Urso, em inglês",
+    "WOLF": "Lobo, em inglês",
+    "FOX": "Raposa, em inglês",
+    "SNAKE": "Cobra, em inglês",
+    "FROG": "Sapo, em inglês",
+    "TURTLE": "Tartaruga, em inglês",
+    "BUTTERFLY": "Borboleta, em inglês",
+    "BEE": "Abelha, em inglês"
+  }
+}

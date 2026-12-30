@@ -1,0 +1,14 @@
+{
+  "titulo": "Dia do Professor",
+  "grupo": "datas",
+  "data": "dia-do-professor",
+  "descricao": "Palavras para agradecer a quem ensina, comemorado em 15 de outubro.",
+  "comoUsar": "Os alunos resolvem o passatempo e escrevem no verso uma mensagem usando três palavras encontradas. Também funciona como lembrança entre colegas de trabalho.",
+  "palavras": [
+    "PROFESSORA", "ENSINAR", "APRENDER", "ESCOLA", "SALA", "TURMA",
+    "LIVRO", "QUADRO", "GIZ", "LIÇÃO", "LEITURA", "CARINHO",
+    "PACIÊNCIA", "DEDICAÇÃO", "SABEDORIA", "MESTRE", "EDUCAÇÃO", "CONHECIMENTO",
+    "GRATIDÃO", "HOMENAGEM", "EXEMPLO", "FUTURO", "INCENTIVO", "RESPEITO",
+    "ALUNOS", "OBRIGADO", "CADERNO", "AULA"
+  ]
+}

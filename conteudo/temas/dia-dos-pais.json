@@ -1,0 +1,14 @@
+{
+  "titulo": "Dia dos Pais",
+  "grupo": "datas",
+  "data": "dia-dos-pais",
+  "descricao": "Palavras para homenagear os pais e todos os que exercem esse papel com carinho.",
+  "comoUsar": "Use como miolo de um cartão. Em sala, deixe claro que a homenagem pode ir para o avô, o tio, o padrasto ou outra pessoa querida.",
+  "palavras": [
+    "PAI", "AMOR", "ABRAÇO", "AMIGO", "HERÓI", "EXEMPLO",
+    "CARINHO", "FAMÍLIA", "PRESENTE", "CARTÃO", "HOMENAGEM", "GRATIDÃO",
+    "PROTEÇÃO", "CUIDADO", "CONSELHO", "PAPAI", "VOVÔ", "PARCEIRO",
+    "BRINCAR", "PASSEIO", "SORRISO", "FORÇA", "CORAGEM", "ORGULHO",
+    "OBRIGADO", "COMPANHEIRO", "DEDICAÇÃO", "RESPEITO"
+  ]
+}

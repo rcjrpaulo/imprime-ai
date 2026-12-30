@@ -1,0 +1,12 @@
+{
+  "titulo": "Animais marinhos",
+  "grupo": "natureza",
+  "descricao": "Os moradores do mar: peixes, mamíferos, crustáceos e moluscos que vivem das praias ao fundo do oceano.",
+  "comoUsar": "Ótimo antes ou depois de um passeio à praia ou a um aquário. Peça que as crianças marquem com uma cor os animais que têm concha ou casca dura.",
+  "palavras": [
+    "BALEIA", "GOLFINHO", "TUBARÃO", "POLVO", "LULA", "CARANGUEJO",
+    "LAGOSTA", "CAMARÃO", "ESTRELA-DO-MAR", "CAVALO-MARINHO", "TARTARUGA", "ÁGUA-VIVA",
+    "FOCA", "PINGUIM", "ARRAIA", "SARDINHA", "ATUM", "OSTRA",
+    "CORAL", "SIRI", "ORCA", "MORSA", "ESPONJA", "MEXILHÃO"
+  ]
+}

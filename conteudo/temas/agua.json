@@ -1,0 +1,14 @@
+{
+  "titulo": "Água",
+  "grupo": "natureza",
+  "data": "dia-da-agua",
+  "descricao": "De onde a água vem, por onde passa e como cuidar dela, do rio à torneira.",
+  "comoUsar": "Combine com o Dia Mundial da Água (22 de março). Vale pedir que cada criança conte em casa quantas vezes a torneira fica aberta sem necessidade.",
+  "palavras": [
+    "RIO", "LAGO", "MAR", "OCEANO", "CHUVA", "NUVEM",
+    "NASCENTE", "CACHOEIRA", "GELO", "VAPOR", "GOTA", "TORNEIRA",
+    "POTÁVEL", "ECONOMIZAR", "EVAPORAÇÃO", "CONDENSAÇÃO", "PRECIPITAÇÃO", "GELEIRA",
+    "REPRESA", "SANEAMENTO", "FILTRO", "SEDE", "BANHO", "IRRIGAÇÃO",
+    "POÇO", "CÓRREGO"
+  ]
+}

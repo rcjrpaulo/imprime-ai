@@ -1,0 +1,13 @@
+{
+  "titulo": "Estações do ano e clima",
+  "grupo": "natureza",
+  "descricao": "Primavera, verão, outono e inverno, mais as palavras do tempo: chuva, vento, neblina, geada e companhia.",
+  "comoUsar": "Monte com a turma um quadro do tempo e registre o clima de cada dia da semana usando as palavras encontradas.",
+  "palavras": [
+    "PRIMAVERA", "VERÃO", "OUTONO", "INVERNO", "SOL", "CHUVA",
+    "VENTO", "NUVEM", "FRIO", "CALOR", "NEVE", "GEADA",
+    "NEBLINA", "TROVÃO", "RAIO", "ARCO-ÍRIS", "TEMPESTADE", "GAROA",
+    "ORVALHO", "GRANIZO", "FLORES", "FOLHAS", "TEMPERATURA", "TERMÔMETRO",
+    "UMIDADE", "BRISA"
+  ]
+}

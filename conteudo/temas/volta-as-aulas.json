@@ -1,0 +1,14 @@
+{
+  "titulo": "Volta às aulas",
+  "grupo": "escola",
+  "data": "volta-as-aulas",
+  "descricao": "Palavras da rotina escolar para acolher a turma nos primeiros dias do ano letivo.",
+  "comoUsar": "Atividade leve para a primeira semana: enquanto procuram as palavras, as crianças se acalmam e se conhecem. Depois, cada uma conta qual palavra da lista mais combina com a escola.",
+  "palavras": [
+    "ESCOLA", "PROFESSORA", "ALUNO", "TURMA", "AMIGOS", "RECREIO",
+    "LANCHE", "SALA", "QUADRO", "CARTEIRA", "UNIFORME", "MOCHILA",
+    "CADERNO", "LEITURA", "ESCRITA", "APRENDER", "BRINCAR", "BIBLIOTECA",
+    "PÁTIO", "DIRETORA", "HORÁRIO", "TAREFA", "MERENDA", "ACOLHIDA",
+    "COMBINADOS", "CHAMADA"
+  ]
+}

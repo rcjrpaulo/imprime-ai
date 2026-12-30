@@ -1,0 +1,13 @@
+{
+  "titulo": "Aves",
+  "grupo": "natureza",
+  "descricao": "Pássaros do quintal, das matas e das águas, incluindo várias aves símbolo do Brasil.",
+  "comoUsar": "Leve a turma para o pátio e veja quantas das aves da lista dá para ver ou ouvir. Quem mora em área urbana costuma encontrar pardal, pombo, bem-te-vi e sabiá.",
+  "palavras": [
+    "ARARA", "TUCANO", "PAPAGAIO", "BEIJA-FLOR", "SABIÁ", "BEM-TE-VI",
+    "CANÁRIO", "PARDAL", "POMBO", "CORUJA", "GAVIÃO", "ÁGUIA",
+    "URUBU", "GARÇA", "PATO", "GANSO", "CISNE", "PINGUIM",
+    "AVESTRUZ", "EMA", "GALINHA", "PERU", "PICA-PAU", "ANDORINHA",
+    "JOÃO-DE-BARRO"
+  ]
+}

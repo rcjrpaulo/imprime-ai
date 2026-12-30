@@ -1,0 +1,33 @@
+{
+  "titulo": "Contos de fadas",
+  "grupo": "cotidiano",
+  "descricao": "Princesas, dragões, castelos e feitiços das histórias que começam com \"era uma vez\".",
+  "comoUsar": "Depois do passatempo, cada criança escolhe três palavras da lista e inventa uma história curta com elas. As histórias podem virar um livrinho da turma.",
+  "palavras": [
+    "PRINCESA", "PRÍNCIPE", "REI", "RAINHA", "CASTELO", "FADA",
+    "BRUXA", "DRAGÃO", "GIGANTE", "ANÃO", "LOBO", "FLORESTA",
+    "VARINHA", "FEITIÇO", "COROA", "ESPADA", "TORRE", "CARRUAGEM",
+    "SAPATINHO", "MAÇÃ", "ESPELHO", "TESOURO", "CAVALEIRO", "DUENDE",
+    "SEREIA", "OGRO", "REINO", "ENCANTO"
+  ],
+  "dicas": {
+    "PRINCESA": "Filha do rei e da rainha",
+    "PRÍNCIPE": "Filho do rei, herdeiro do trono",
+    "RAINHA": "Esposa do rei ou mulher que governa o reino",
+    "CASTELO": "Construção com torres e muralhas onde vive a realeza",
+    "FADA": "Ser mágico com asas e varinha de condão",
+    "BRUXA": "Prepara poções em um caldeirão",
+    "DRAGÃO": "Criatura que voa e solta fogo pela boca",
+    "GIGANTE": "Personagem enorme que mora no alto do pé de feijão",
+    "LOBO": "Vilão que sopra as casas dos três porquinhos",
+    "VARINHA": "Objeto mágico usado para fazer encantamentos",
+    "FEITIÇO": "Encantamento lançado sobre alguém",
+    "COROA": "Enfeite que o rei usa na cabeça",
+    "ESPADA": "Arma do cavaleiro",
+    "CARRUAGEM": "Veículo puxado por cavalos em que a abóbora foi transformada",
+    "SAPATINHO": "Cinderela perdeu o de cristal na escadaria",
+    "ESPELHO": "A madrasta da Branca de Neve conversava com ele",
+    "TESOURO": "Baú cheio de ouro e joias",
+    "SEREIA": "Metade mulher, metade peixe"
+  }
+}

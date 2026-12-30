@@ -1,0 +1,31 @@
+{
+  "titulo": "Formas geométricas",
+  "grupo": "escola",
+  "descricao": "Figuras planas, sólidos geométricos e as palavras que usamos para descrevê-los.",
+  "comoUsar": "Depois do passatempo, faça uma caça às formas pela sala: a porta é um retângulo, o relógio é um círculo, a caixa é um bloco. Cada achado vira um desenho no caderno.",
+  "palavras": [
+    "CÍRCULO", "QUADRADO", "TRIÂNGULO", "RETÂNGULO", "LOSANGO", "TRAPÉZIO",
+    "PENTÁGONO", "HEXÁGONO", "OCTÓGONO", "OVAL", "ESTRELA", "CUBO",
+    "ESFERA", "CONE", "CILINDRO", "PIRÂMIDE", "PRISMA", "LADO",
+    "VÉRTICE", "ÂNGULO", "ARESTA", "FACE", "RETA", "CURVA",
+    "PARALELOGRAMO", "POLÍGONO"
+  ],
+  "dicas": {
+    "CÍRCULO": "Figura redonda, como a face de uma moeda",
+    "QUADRADO": "Tem quatro lados iguais e quatro ângulos retos",
+    "TRIÂNGULO": "Figura de três lados",
+    "RETÂNGULO": "Quatro ângulos retos e lados opostos iguais, como uma porta",
+    "LOSANGO": "Quatro lados iguais, lembra o desenho de uma pipa",
+    "PENTÁGONO": "Polígono de cinco lados",
+    "HEXÁGONO": "Polígono de seis lados, formato dos favos de mel",
+    "OCTÓGONO": "Polígono de oito lados, formato da placa de pare",
+    "CUBO": "Sólido com seis faces quadradas, como um dado",
+    "ESFERA": "Sólido redondo, como uma bola",
+    "CONE": "Sólido com base circular e uma ponta, como a casquinha de sorvete",
+    "CILINDRO": "Sólido com duas bases circulares, como uma lata",
+    "PIRÂMIDE": "Sólido de faces triangulares que se encontram em uma ponta",
+    "VÉRTICE": "Ponto onde dois lados se encontram",
+    "ARESTA": "Linha onde duas faces de um sólido se encontram",
+    "POLÍGONO": "Figura plana fechada formada só por segmentos de reta"
+  }
+}

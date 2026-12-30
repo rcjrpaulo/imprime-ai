@@ -1,0 +1,13 @@
+{
+  "titulo": "Futebol",
+  "grupo": "cotidiano",
+  "descricao": "O vocabulário do esporte mais popular do país, da trave à torcida.",
+  "comoUsar": "Sucesso garantido em ano de Copa do Mundo. Depois do passatempo, a turma pode montar um time escrevendo o nome de um colega em cada posição.",
+  "palavras": [
+    "BOLA", "GOL", "TRAVE", "GOLEIRO", "ZAGUEIRO", "LATERAL",
+    "VOLANTE", "MEIA", "ATACANTE", "TÉCNICO", "ÁRBITRO", "APITO",
+    "CARTÃO", "FALTA", "PÊNALTI", "ESCANTEIO", "IMPEDIMENTO", "DRIBLE",
+    "PASSE", "CHUTE", "TORCIDA", "ESTÁDIO", "GRAMADO", "CAMISA",
+    "CHUTEIRA", "CAMPEONATO", "TAÇA", "PLACAR"
+  ]
+}

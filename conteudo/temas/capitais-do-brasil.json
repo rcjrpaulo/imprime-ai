@@ -1,0 +1,40 @@
+{
+  "titulo": "Capitais do Brasil",
+  "grupo": "brasil-e-mundo",
+  "descricao": "As capitais dos 26 estados e a capital federal, Brasília.",
+  "comoUsar": "Faça em duplas: um aluno fala o estado, o outro procura a capital no diagrama. Depois, invertem os papéis.",
+  "palavras": [
+    "RIO BRANCO", "MACEIÓ", "MACAPÁ", "MANAUS", "SALVADOR", "FORTALEZA",
+    "BRASÍLIA", "VITÓRIA", "GOIÂNIA", "SÃO LUÍS", "CUIABÁ", "CAMPO GRANDE",
+    "BELO HORIZONTE", "BELÉM", "JOÃO PESSOA", "CURITIBA", "RECIFE", "TERESINA",
+    "RIO DE JANEIRO", "NATAL", "PORTO ALEGRE", "PORTO VELHO", "BOA VISTA", "FLORIANÓPOLIS",
+    "SÃO PAULO", "ARACAJU", "PALMAS"
+  ],
+  "dicas": {
+    "RIO BRANCO": "Capital do Acre",
+    "MACEIÓ": "Capital de Alagoas",
+    "MACAPÁ": "Capital do Amapá",
+    "MANAUS": "Capital do Amazonas",
+    "SALVADOR": "Capital da Bahia",
+    "FORTALEZA": "Capital do Ceará",
+    "BRASÍLIA": "Capital do Brasil, fica no Distrito Federal",
+    "VITÓRIA": "Capital do Espírito Santo",
+    "GOIÂNIA": "Capital de Goiás",
+    "SÃO LUÍS": "Capital do Maranhão",
+    "CUIABÁ": "Capital de Mato Grosso",
+    "CAMPO GRANDE": "Capital de Mato Grosso do Sul",
+    "BELO HORIZONTE": "Capital de Minas Gerais",
+    "BELÉM": "Capital do Pará",
+    "JOÃO PESSOA": "Capital da Paraíba",
+    "CURITIBA": "Capital do Paraná",
+    "RECIFE": "Capital de Pernambuco",
+    "TERESINA": "Capital do Piauí",
+    "NATAL": "Capital do Rio Grande do Norte",
+    "PORTO ALEGRE": "Capital do Rio Grande do Sul",
+    "PORTO VELHO": "Capital de Rondônia",
+    "BOA VISTA": "Capital de Roraima",
+    "FLORIANÓPOLIS": "Capital de Santa Catarina",
+    "ARACAJU": "Capital de Sergipe",
+    "PALMAS": "Capital do Tocantins"
+  }
+}

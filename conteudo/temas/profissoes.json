@@ -1,0 +1,34 @@
+{
+  "titulo": "Profissões",
+  "grupo": "cotidiano",
+  "descricao": "Trabalhos que fazem a cidade e o campo funcionarem, para conversar sobre o que cada profissional faz.",
+  "comoUsar": "Boa para a semana do Dia do Trabalho. Cada criança escolhe uma profissão encontrada e conta à turma o que essa pessoa faz e quais ferramentas usa.",
+  "palavras": [
+    "PROFESSOR", "MÉDICO", "ENFERMEIRA", "DENTISTA", "BOMBEIRO", "POLICIAL",
+    "COZINHEIRO", "PADEIRO", "MOTORISTA", "PEDREIRO", "ENGENHEIRA", "ADVOGADO",
+    "VETERINÁRIA", "AGRICULTOR", "CARTEIRO", "ELETRICISTA", "MECÂNICO", "PINTOR",
+    "JORNALISTA", "MÚSICO", "COSTUREIRA", "CABELEIREIRO", "PILOTO", "GARI",
+    "DESENHISTA", "CIENTISTA", "FARMACÊUTICO"
+  ],
+  "dicas": {
+    "PROFESSOR": "Ensina os alunos na escola",
+    "MÉDICO": "Examina os pacientes e cuida da saúde",
+    "ENFERMEIRA": "Aplica vacinas e cuida dos pacientes no hospital",
+    "DENTISTA": "Cuida dos dentes",
+    "BOMBEIRO": "Apaga incêndios e faz resgates",
+    "COZINHEIRO": "Prepara as refeições em um restaurante",
+    "PADEIRO": "Faz pães bem cedo",
+    "MOTORISTA": "Dirige ônibus, táxi ou caminhão",
+    "PEDREIRO": "Levanta paredes na construção",
+    "ADVOGADO": "Defende pessoas e causas na Justiça",
+    "VETERINÁRIA": "Cuida da saúde dos animais",
+    "AGRICULTOR": "Planta e colhe alimentos",
+    "CARTEIRO": "Entrega cartas e encomendas",
+    "ELETRICISTA": "Instala e conserta a rede elétrica",
+    "MECÂNICO": "Conserta carros e motos",
+    "JORNALISTA": "Apura e conta as notícias",
+    "PILOTO": "Comanda um avião",
+    "GARI": "Varre as ruas e recolhe o lixo da cidade",
+    "CIENTISTA": "Faz pesquisas e experimentos"
+  }
+}

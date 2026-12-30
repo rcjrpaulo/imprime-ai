@@ -1,0 +1,14 @@
+{
+  "titulo": "Primavera",
+  "grupo": "datas",
+  "data": "primavera",
+  "descricao": "Flores, bichinhos e cores da estação que, no Brasil, começa em setembro.",
+  "comoUsar": "Boa para a semana do Dia da Árvore (21 de setembro) e do início da primavera. Depois, a turma pode desenhar um jardim usando pelo menos cinco palavras da lista.",
+  "palavras": [
+    "FLORES", "JARDIM", "BORBOLETA", "ABELHA", "PÁSSAROS", "SOL",
+    "CORES", "PERFUME", "BROTO", "SEMENTE", "FOLHAS", "NINHO",
+    "JOANINHA", "BEIJA-FLOR", "ROSA", "MARGARIDA", "GIRASSOL", "IPÊ",
+    "ORQUÍDEA", "PÓLEN", "CHUVA", "ARCO-ÍRIS", "SETEMBRO", "ESTAÇÃO",
+    "FLORESCER", "NATUREZA", "CANTEIRO", "REGADOR"
+  ]
+}

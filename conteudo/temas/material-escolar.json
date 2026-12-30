@@ -1,0 +1,34 @@
+{
+  "titulo": "Material escolar",
+  "grupo": "escola",
+  "data": "volta-as-aulas",
+  "descricao": "Tudo o que vai na mochila e no estojo: uma lista ótima para as primeiras semanas de aula.",
+  "comoUsar": "Use no começo do ano para combinar o cuidado com o material. Cada criança pode circular na lista o que tem no próprio estojo.",
+  "palavras": [
+    "LÁPIS", "BORRACHA", "CADERNO", "CANETA", "RÉGUA", "TESOURA",
+    "COLA", "APONTADOR", "ESTOJO", "MOCHILA", "LIVRO", "GIZ",
+    "PINCEL", "TINTA", "LANCHEIRA", "AGENDA", "COMPASSO", "PASTA",
+    "FICHÁRIO", "MARCADOR", "CALCULADORA", "DICIONÁRIO", "PAPEL", "CARTOLINA",
+    "GRAMPEADOR", "CLIPE"
+  ],
+  "dicas": {
+    "LÁPIS": "Escreve e pode ser apagado",
+    "BORRACHA": "Apaga o que foi escrito a lápis",
+    "CADERNO": "Tem folhas com linhas para escrever",
+    "CANETA": "Escreve com tinta",
+    "RÉGUA": "Mede e ajuda a traçar linhas retas",
+    "TESOURA": "Corta papel",
+    "COLA": "Gruda uma coisa na outra",
+    "APONTADOR": "Deixa a ponta do lápis fina",
+    "ESTOJO": "Guarda lápis, borracha e canetas",
+    "MOCHILA": "Leva o material nas costas",
+    "LIVRO": "Tem capa, páginas e histórias",
+    "GIZ": "Bastão usado para escrever no quadro",
+    "PINCEL": "Espalha a tinta no papel",
+    "LANCHEIRA": "Leva o lanche para a escola",
+    "AGENDA": "Onde se anotam recados e tarefas",
+    "COMPASSO": "Instrumento para desenhar círculos",
+    "CALCULADORA": "Máquina que faz contas",
+    "DICIONÁRIO": "Livro que explica o significado das palavras"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "titulo": "Números por extenso",
+  "grupo": "escola",
+  "descricao": "Os números escritos com letras, do zero ao mil, para treinar leitura e ortografia.",
+  "comoUsar": "Depois de encontrar cada número, a criança escreve o algarismo ao lado da palavra na lista. Para os maiores, peça a soma de todos os números achados.",
+  "palavras": [
+    "ZERO", "DOIS", "TRÊS", "QUATRO", "CINCO", "SEIS",
+    "SETE", "OITO", "NOVE", "DEZ", "ONZE", "DOZE",
+    "TREZE", "QUATORZE", "QUINZE", "VINTE", "TRINTA", "QUARENTA",
+    "CINQUENTA", "SESSENTA", "SETENTA", "OITENTA", "NOVENTA", "CEM",
+    "MIL", "DÚZIA", "CENTENA", "MILHAR"
+  ]
+}

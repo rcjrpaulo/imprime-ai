@@ -1,0 +1,13 @@
+{
+  "titulo": "Roupas e acessórios",
+  "grupo": "cotidiano",
+  "descricao": "Peças de roupa, calçados e acessórios para o calor, para o frio e para a escola.",
+  "comoUsar": "Peça que as crianças separem as palavras em roupas de frio e roupas de calor. Também é um bom tema para treinar a autonomia de se vestir sozinho.",
+  "palavras": [
+    "CAMISA", "CAMISETA", "CALÇA", "BERMUDA", "SAIA", "VESTIDO",
+    "BLUSA", "CASACO", "JAQUETA", "MEIA", "SAPATO", "TÊNIS",
+    "SANDÁLIA", "CHINELO", "BOTA", "BONÉ", "CHAPÉU", "CACHECOL",
+    "LUVA", "CINTO", "GRAVATA", "PIJAMA", "SHORT", "MAIÔ",
+    "ÓCULOS", "BOLSA", "UNIFORME"
+  ]
+}

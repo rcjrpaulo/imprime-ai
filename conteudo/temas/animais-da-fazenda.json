@@ -1,0 +1,12 @@
+{
+  "titulo": "Animais da fazenda",
+  "grupo": "natureza",
+  "descricao": "Os bichos que vivem no sítio e na fazenda, dos que dão leite e ovos aos que ajudam no trabalho do campo.",
+  "comoUsar": "Combine com uma conversa sobre de onde vêm os alimentos: quem dá o leite, o ovo, a lã? Para os menores, imitar o som de cada bicho encontrado deixa a atividade mais divertida.",
+  "palavras": [
+    "VACA", "BOI", "CAVALO", "ÉGUA", "PORCO", "GALINHA",
+    "GALO", "PINTINHO", "PATO", "GANSO", "PERU", "OVELHA",
+    "CARNEIRO", "CABRA", "BODE", "COELHO", "JUMENTO", "BEZERRO",
+    "POTRO", "CACHORRO", "GATO", "MULA", "MARRECO", "LEITÃO"
+  ]
+}

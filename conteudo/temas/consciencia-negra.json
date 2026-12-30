@@ -1,0 +1,14 @@
+{
+  "titulo": "Consciência Negra",
+  "grupo": "datas",
+  "data": "consciencia-negra",
+  "descricao": "Palavras sobre a história, a resistência e a cultura afro-brasileira, para o 20 de novembro.",
+  "comoUsar": "Use como abertura de um projeto maior: cada palavra encontrada (quilombo, Palmares, Dandara, griô) pode virar tema de pesquisa e de roda de conversa.",
+  "palavras": [
+    "ZUMBI", "DANDARA", "PALMARES", "QUILOMBO", "RESISTÊNCIA", "LIBERDADE",
+    "IGUALDADE", "RESPEITO", "CULTURA", "ÁFRICA", "HISTÓRIA", "CAPOEIRA",
+    "SAMBA", "MARACATU", "BERIMBAU", "ATABAQUE", "ACARAJÉ", "IDENTIDADE",
+    "ORGULHO", "DIVERSIDADE", "ANCESTRAIS", "TRADIÇÃO", "JONGO", "TURBANTE",
+    "JUSTIÇA", "NOVEMBRO", "HERANÇA", "GRIÔ"
+  ]
+}

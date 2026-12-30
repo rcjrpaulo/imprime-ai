@@ -1,0 +1,14 @@
+{
+  "titulo": "Ano-Novo",
+  "grupo": "datas",
+  "data": "ano-novo",
+  "descricao": "Fogos, brindes, desejos e tradições da virada do ano.",
+  "comoUsar": "Depois do passatempo, cada pessoa escreve três desejos para o novo ano usando palavras da lista. Guardem em um envelope para abrir em dezembro.",
+  "palavras": [
+    "RÉVEILLON", "FOGOS", "BRINDE", "CONTAGEM", "MEIA-NOITE", "JANEIRO",
+    "DEZEMBRO", "CALENDÁRIO", "ESPERANÇA", "DESEJOS", "METAS", "SONHOS",
+    "PAZ", "SAÚDE", "ALEGRIA", "FAMÍLIA", "AMIGOS", "ABRAÇO",
+    "FESTA", "BRANCO", "LENTILHA", "UVAS", "ROMÃ", "RECOMEÇO",
+    "PLANOS", "GRATIDÃO", "FELICIDADE", "PROSPERIDADE"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "titulo": "Instrumentos musicais",
+  "grupo": "cotidiano",
+  "descricao": "Instrumentos de corda, de sopro e de percussão, com destaque para os que dão o som da música brasileira.",
+  "comoUsar": "Toque trechos de músicas e peça que a turma descubra quais instrumentos da lista está ouvindo. Vale construir um chocalho com sucata para fechar a aula.",
+  "palavras": [
+    "VIOLÃO", "PIANO", "FLAUTA", "TAMBOR", "PANDEIRO", "VIOLINO",
+    "GUITARRA", "BATERIA", "SANFONA", "CAVAQUINHO", "BERIMBAU", "TRIÂNGULO",
+    "ZABUMBA", "SAXOFONE", "TROMPETE", "HARPA", "GAITA", "TECLADO",
+    "CUÍCA", "AGOGÔ", "TAMBORIM", "CLARINETE", "VIOLONCELO", "CHOCALHO",
+    "BANDOLIM", "RECO-RECO", "ATABAQUE"
+  ],
+  "dicas": {
+    "VIOLÃO": "Instrumento de seis cordas muito usado na música brasileira",
+    "PIANO": "Tem teclas brancas e pretas",
+    "FLAUTA": "Instrumento de sopro em forma de tubo com furinhos",
+    "PANDEIRO": "Aro com platinelas que marca o ritmo do samba",
+    "VIOLINO": "Instrumento de cordas tocado com arco e apoiado no ombro",
+    "GUITARRA": "Instrumento de cordas elétrico, estrela do rock",
+    "BATERIA": "Conjunto de tambores e pratos tocado com baquetas",
+    "SANFONA": "Instrumento de fole que anima o forró",
+    "CAVAQUINHO": "Pequeno, de quatro cordas, presente no samba e no choro",
+    "BERIMBAU": "Arco com cabaça que comanda a roda de capoeira",
+    "ZABUMBA": "Tambor grande que marca o ritmo do forró",
+    "SAXOFONE": "Instrumento de sopro dourado e curvo, comum no jazz",
+    "TROMPETE": "Instrumento de sopro de metal com três pistões",
+    "HARPA": "Instrumento grande com muitas cordas tocadas com os dedos",
+    "GAITA": "Instrumento de sopro pequeno que cabe no bolso",
+    "CUÍCA": "Instrumento de samba que parece chorar ou rir",
+    "CHOCALHO": "Faz barulho quando é sacudido",
+    "ATABAQUE": "Tambor alto tocado com as mãos"
+  }
+}

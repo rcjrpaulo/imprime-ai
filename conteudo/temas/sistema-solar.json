@@ -1,0 +1,33 @@
+{
+  "titulo": "Sistema Solar",
+  "grupo": "natureza",
+  "descricao": "O Sol, os oito planetas e outros astros e palavras da astronomia.",
+  "comoUsar": "Depois de achar os planetas, desafie a turma a colocá-los em ordem a partir do Sol: Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano e Netuno.",
+  "palavras": [
+    "SOL", "MERCÚRIO", "VÊNUS", "TERRA", "MARTE", "JÚPITER",
+    "SATURNO", "URANO", "NETUNO", "LUA", "PLUTÃO", "ESTRELA",
+    "PLANETA", "COMETA", "ASTEROIDE", "METEORO", "GALÁXIA", "ÓRBITA",
+    "SATÉLITE", "FOGUETE", "ASTRONAUTA", "TELESCÓPIO", "ECLIPSE", "GRAVIDADE",
+    "CRATERA", "ANEL"
+  ],
+  "dicas": {
+    "SOL": "Estrela que fica no centro do nosso sistema",
+    "MERCÚRIO": "Planeta mais próximo do Sol",
+    "VÊNUS": "Segundo planeta a partir do Sol, o mais quente de todos",
+    "TERRA": "Nosso planeta, o terceiro a partir do Sol",
+    "MARTE": "Conhecido como planeta vermelho",
+    "JÚPITER": "Maior planeta do Sistema Solar",
+    "SATURNO": "Planeta famoso pelos anéis",
+    "URANO": "Sétimo planeta a partir do Sol",
+    "NETUNO": "Planeta mais distante do Sol",
+    "LUA": "Satélite natural da Terra",
+    "PLUTÃO": "Desde 2006 é classificado como planeta-anão",
+    "COMETA": "Astro de gelo e poeira que forma uma cauda perto do Sol",
+    "GALÁXIA": "Conjunto gigantesco de estrelas, como a Via Láctea",
+    "ÓRBITA": "Caminho que um planeta faz ao redor do Sol",
+    "FOGUETE": "Veículo que leva pessoas e equipamentos ao espaço",
+    "ASTRONAUTA": "Pessoa treinada para viajar ao espaço",
+    "TELESCÓPIO": "Instrumento para observar os astros",
+    "ECLIPSE": "Acontece quando um astro esconde outro por algum tempo"
+  }
+}

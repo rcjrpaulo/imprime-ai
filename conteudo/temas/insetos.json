@@ -1,0 +1,12 @@
+{
+  "titulo": "Insetos e bichinhos do jardim",
+  "grupo": "natureza",
+  "descricao": "Formigas, abelhas, borboletas e outros pequenos animais do jardim. Atenção: aranha, minhoca, caracol e centopeia entram na lista, mas não são insetos.",
+  "comoUsar": "Proponha um desafio extra: descobrir quais palavras da lista não são insetos (insetos têm seis pernas). Uma lupa no jardim da escola completa a aula.",
+  "palavras": [
+    "FORMIGA", "ABELHA", "BORBOLETA", "JOANINHA", "MOSQUITO", "MOSCA",
+    "BESOURO", "GRILO", "GAFANHOTO", "CIGARRA", "LIBÉLULA", "VESPA",
+    "MARIPOSA", "CUPIM", "BARATA", "PULGA", "VAGA-LUME", "LOUVA-A-DEUS",
+    "LAGARTA", "PERCEVEJO", "ARANHA", "MINHOCA", "CARACOL", "CENTOPEIA"
+  ]
+}

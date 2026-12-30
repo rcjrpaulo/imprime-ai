@@ -1,0 +1,13 @@
+{
+  "titulo": "Dinossauros",
+  "grupo": "natureza",
+  "descricao": "Nomes de dinossauros e palavras do mundo da paleontologia para os pequenos fãs desses gigantes.",
+  "comoUsar": "Depois do passatempo, peça que as crianças classifiquem os dinossauros em herbívoros e carnívoros, pesquisando em livros ou com a ajuda de um adulto.",
+  "palavras": [
+    "TIRANOSSAURO", "ESTEGOSSAURO", "BRAQUIOSSAURO", "DIPLODOCO", "ANQUILOSSAURO", "ESPINOSSAURO",
+    "ALOSSAURO", "IGUANODONTE", "FÓSSIL", "OVO", "GARRAS", "DENTES",
+    "CAUDA", "CHIFRE", "HERBÍVORO", "CARNÍVORO", "JURÁSSICO", "CRETÁCEO",
+    "TRIÁSSICO", "EXTINÇÃO", "PALEONTÓLOGO", "METEORO", "ESQUELETO", "PEGADA",
+    "RÉPTIL", "MUSEU"
+  ]
+}

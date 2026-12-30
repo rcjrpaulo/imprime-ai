@@ -1,0 +1,36 @@
+{
+  "titulo": "Personagens bíblicos",
+  "grupo": "cultura",
+  "descricao": "Nomes de personagens conhecidos do Antigo e do Novo Testamento, para escola dominical, catequese e encontros em família.",
+  "comoUsar": "Depois de achar os nomes, cada criança escolhe um personagem e conta, com suas palavras, a história que conhece sobre ele.",
+  "palavras": [
+    "ADÃO", "EVA", "NOÉ", "ABRAÃO", "SARA", "ISAQUE",
+    "JACÓ", "JOSÉ", "MOISÉS", "JOSUÉ", "SANSÃO", "RUTE",
+    "SAMUEL", "DAVI", "SALOMÃO", "ELIAS", "JONAS", "DANIEL",
+    "ESTER", "MARIA", "JESUS", "PEDRO", "PAULO", "JOÃO",
+    "MATEUS", "LUCAS", "MARCOS", "TIAGO"
+  ],
+  "dicas": {
+    "ADÃO": "Primeiro homem, segundo o livro de Gênesis",
+    "NOÉ": "Construiu uma arca para salvar a família e os animais do dilúvio",
+    "ABRAÃO": "Patriarca que deixou sua terra confiando em uma promessa",
+    "ISAQUE": "Filho de Abraão e Sara",
+    "JACÓ": "Pai de doze filhos que deram origem às tribos de Israel",
+    "JOSÉ": "Ganhou do pai uma túnica colorida e foi vendido pelos irmãos",
+    "MOISÉS": "Guiou o povo na saída do Egito e recebeu os Dez Mandamentos",
+    "JOSUÉ": "Liderou o povo quando as muralhas de Jericó caíram",
+    "SANSÃO": "Homem de força extraordinária, ligada aos seus cabelos",
+    "RUTE": "Nora fiel que não abandonou Noemi",
+    "SAMUEL": "Profeta que ouviu o chamado de Deus ainda menino",
+    "DAVI": "Pastor que venceu o gigante Golias e se tornou rei",
+    "SALOMÃO": "Rei conhecido pela sabedoria",
+    "JONAS": "Profeta que passou três dias dentro de um grande peixe",
+    "DANIEL": "Foi lançado na cova dos leões e saiu ileso",
+    "ESTER": "Rainha que salvou o seu povo",
+    "MARIA": "Mãe de Jesus",
+    "PEDRO": "Pescador que se tornou um dos doze apóstolos",
+    "PAULO": "Apóstolo que escreveu muitas cartas do Novo Testamento",
+    "MATEUS": "Cobrador de impostos que virou apóstolo e dá nome a um evangelho",
+    "LUCAS": "Médico que dá nome a um dos evangelhos"
+  }
+}
