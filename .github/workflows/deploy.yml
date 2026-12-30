@@ -1,0 +1,64 @@
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Todo dia às 03h17 UTC (00h17 em Brasília): as páginas de datas comemorativas mudam com a data.
+    - cron: '17 3 * * *'
+
+# Nenhuma permissão por padrão; cada job declara só o que usa.
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Testar e montar o site
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependências (exatamente as do package-lock.json)
+        run: npm ci --ignore-scripts
+      - name: Auditoria de dependências
+        run: npm audit --audit-level=high
+      - name: Validar conteúdo
+        run: npm run validar
+      - name: Testes
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Conferir links internos
+        run: npm run check
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+          # Necessário para publicar .well-known/security.txt e .nojekyll
+          include-hidden-files: true
+
+  deploy:
+    name: Publicar
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - id: publicar
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
