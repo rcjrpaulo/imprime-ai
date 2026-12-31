@@ -1,7 +1,7 @@
 // Validação do conteúdo, montagem do site e conferência do resultado, pelos mesmos comandos do dia a dia.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync, rmSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
+import { writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { join } from 'node:path';
 import { construir, rodar, copiarConteudo, LIGADO } from './apoio/site.mjs';

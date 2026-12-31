@@ -82,8 +82,7 @@ function conferirDica(palavra, dica, palavras, erro) {
   if (dica.length > REGRAS.maxDica) erro(`dica de "${palavra}" com mais de ${REGRAS.maxDica} caracteres`);
   if (/[.]$/.test(dica)) erro(`dica de "${palavra}" não deve terminar com ponto`);
   const texto = chavePalavra(dica) ? semAcentoComEspacos(dica) : ''; // sem nenhuma letra não há o que comparar
-  if (` ${texto} `.includes(` ${semAcentoComEspacos(palavra)} `))
-    erro(`a dica de "${palavra}" entrega a resposta`);
+  if (` ${texto} `.includes(` ${semAcentoComEspacos(palavra)} `)) erro(`a dica de "${palavra}" entrega a resposta`);
 }
 
 function conferirDicas(tema, palavras, erro, aviso) {

@@ -241,10 +241,10 @@ export function gerarSudoku({ tamanho = 9, nivel = 'facil', semente = 'a' }) {
   const enunciado = solucao.slice();
   let pistas = enunciado.length;
   const total = enunciado.length;
-  // Retira os números aos pares simétricos (giro de 180°), o visual clássico dos sudokus impressos
   const continuaBom = () =>
     contarSolucoes(enunciado, f.n, f.bl, f.bc, 2) === 1 &&
     (!alvo.logica || resolvePorLogica(enunciado, f.n, f.bl, f.bc));
+  // Retira os números aos pares simétricos (giro de 180°), o visual clássico dos sudokus impressos
   for (const i of rng.embaralhar(Array.from({ length: total }, (_, k) => k))) {
     if (pistas <= alvo.pistas) break;
     const par = total - 1 - i;

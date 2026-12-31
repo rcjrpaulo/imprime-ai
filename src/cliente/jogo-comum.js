@@ -49,140 +49,99 @@ export async function buscarJson(caminho) {
   return r.json();
 }
 
-/**
- * @param {object} def
- * @param {string} def.jogo identificador (usado na semente do dia e no localStorage)
- * @param {object} def.padrao opções padrão do jogo livre
- * @param {(data:string)=>object|Promise<object>} def.doDia opções do desafio do dia
- * @param {(ctx:object)=>any} def.montar desenha o jogo; chama ctx.terminar() no fim
- */
-export function iniciar(def) {
-  const palco = $('palco'),
-    form = $('jogo-opcoes'),
-    fim = $('fim');
-  const elTempo = $('j-tempo'),
-    elInfo = $('j-info'),
-    elSeq = $('j-seq');
-  const chaveSeq = `imprimeai:sequencia:${def.jogo}`;
-  let estado = null,
-    relogio = null,
-    inicio = 0,
-    rodada = 0;
-
-  const mostrarSequencia = () => {
-    const dias = sequenciaAtual(sequenciaValida(guardar.ler(chaveSeq)), dataLocal());
-    elSeq.textContent = dias > 0 ? `Sequência: ${dias} dia${dias === 1 ? '' : 's'}` : '';
-  };
-
-  const pararRelogio = () => {
-    clearInterval(relogio);
-    relogio = null;
-  };
-  const ligarRelogio = () => {
-    pararRelogio();
-    inicio = Date.now();
-    elTempo.textContent = '00:00';
-    relogio = setInterval(() => {
-      elTempo.textContent = tempoTexto((Date.now() - inicio) / 1000);
-    }, 500);
-  };
-
-  async function carregar() {
-    const minha = ++rodada;
-    const h = lerHash();
-    pararRelogio();
-    fim.hidden = true;
-    palco.textContent = 'Preparando o jogo…';
-    let opts, semente, modo;
-    try {
-      const sementeDoLink = limparSemente(h.s);
-      if (sementeDoLink) {
-        modo = 'livre';
-        opts = { ...def.padrao };
-        for (const k of Object.keys(def.padrao)) {
-          if (typeof h[k] !== 'string') continue;
-          if (k === 'lista') opts[k] = limparTexto(h[k], LIMITES.lista);
-          else if (k === 'tema') opts[k] = limparSlug(h[k], def.padrao.tema);
-          else opts[k] = limparCodigo(h[k], def.padrao[k]);
-        }
-        semente = sementeDoLink;
-      } else {
-        modo = 'dia';
-        const hoje = dataLocal();
-        opts = { ...def.padrao, ...(await def.doDia(hoje)) };
-        semente = sementeDoDia(hoje, def.jogo);
-      }
-      if (minha !== rodada) return;
-      estado = { modo, opts, semente, terminado: false };
-      document
-        .querySelectorAll('[data-modo]')
-        .forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));
-      if (form) {
-        form.hidden = modo !== 'livre';
-        for (const campo of form.elements) if (campo.name && campo.name in opts) campo.value = opts[campo.name];
-      }
-      elInfo.textContent = '';
-      palco.textContent = '';
-      ligarRelogio();
-      await def.montar({
-        opts,
-        semente,
-        palco,
-        modo,
-        // Um jogo já trocado por outro (rede lenta, resposta pendente) não pode mexer no que está na tela.
-        atual: () => minha === rodada,
-        info: texto => {
-          if (minha === rodada) elInfo.textContent = texto;
-        },
-        imprimir: href => {
-          const a = $('j-imprimir');
-          if (a) {
-            a.href = href;
-            a.hidden = !href;
-          }
-        },
-        terminar: detalhe => {
-          if (minha === rodada) terminar(detalhe);
-        },
-        segundos: () => (Date.now() - inicio) / 1000,
-      });
-    } catch (e) {
-      if (minha !== rodada) return;
-      palco.textContent = `Não deu para montar o jogo: ${e.message}`;
-    }
-    mostrarSequencia();
+/** Opções do jogo livre que vieram no endereço: só as que o jogo conhece, sempre limpas. */
+function opcoesDoLink(h, padrao) {
+  const opts = { ...padrao };
+  for (const k of Object.keys(padrao)) {
+    if (typeof h[k] !== 'string') continue;
+    if (k === 'lista') opts[k] = limparTexto(h[k], LIMITES.lista);
+    else if (k === 'tema') opts[k] = limparSlug(h[k], padrao.tema);
+    else opts[k] = limparCodigo(h[k], padrao[k]);
   }
+  return opts;
+}
 
-  function terminar(detalhe) {
-    if (estado.terminado) return;
-    estado.terminado = true;
-    pararRelogio();
-    const seg = (Date.now() - inicio) / 1000;
-    elTempo.textContent = tempoTexto(seg);
-    let texto = `Tempo: ${tempoTexto(seg)}. ${detalhe}`;
-    if (estado.modo === 'dia') {
-      const novo = registrarDia(sequenciaValida(guardar.ler(chaveSeq)), dataLocal());
-      guardar.gravar(chaveSeq, novo);
-      texto += ` Desafio de hoje concluído: ${novo.dias} dia${novo.dias === 1 ? '' : 's'} seguido${novo.dias === 1 ? '' : 's'} (recorde: ${novo.melhor}). Volte amanhã!`;
-    }
-    $('fim-texto').textContent = texto;
-    fim.hidden = false;
-    fim.setAttribute('data-terminado', '1');
-    fim.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    mostrarSequencia();
+/** Com código no endereço é jogo livre; sem código, é o desafio do dia. */
+async function escolherJogo(def) {
+  const h = lerHash();
+  const semente = limparSemente(h.s);
+  if (semente) return { modo: 'livre', opts: opcoesDoLink(h, def.padrao), semente };
+  const hoje = dataLocal();
+  return {
+    modo: 'dia',
+    opts: { ...def.padrao, ...(await def.doDia(hoje)) },
+    semente: sementeDoDia(hoje, def.jogo),
+  };
+}
+
+function criarRelogio(elTempo) {
+  let intervalo = null,
+    inicio = 0;
+  const segundos = () => (Date.now() - inicio) / 1000;
+  const parar = () => {
+    clearInterval(intervalo);
+    intervalo = null;
+  };
+  return {
+    segundos,
+    parar,
+    ligar() {
+      parar();
+      inicio = Date.now();
+      elTempo.textContent = '00:00';
+      intervalo = setInterval(() => {
+        elTempo.textContent = tempoTexto(segundos());
+      }, 500);
+    },
+  };
+}
+
+const dias = n => `${n} dia${n === 1 ? '' : 's'}`;
+
+/** Dias seguidos com o desafio do dia concluído, guardados neste aparelho. */
+function criarSequencia(jogo, elSeq) {
+  const chave = `imprimeai:sequencia:${jogo}`;
+  const ler = () => sequenciaValida(guardar.ler(chave));
+  return {
+    mostrar() {
+      const n = sequenciaAtual(ler(), dataLocal());
+      elSeq.textContent = n > 0 ? `Sequência: ${dias(n)}` : '';
+    },
+    registrar() {
+      const novo = registrarDia(ler(), dataLocal());
+      guardar.gravar(chave, novo);
+      return ` Desafio de hoje concluído: ${dias(novo.dias)} seguido${novo.dias === 1 ? '' : 's'} (recorde: ${novo.melhor}). Volte amanhã!`;
+    },
+  };
+}
+
+/** Marca o modo escolhido e leva as opções do jogo para o formulário, que só aparece no jogo livre. */
+function mostrarOpcoes(form, { modo, opts }) {
+  document
+    .querySelectorAll('[data-modo]')
+    .forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));
+  if (!form) return;
+  form.hidden = modo !== 'livre';
+  for (const campo of form.elements) if (campo.name && campo.name in opts) campo.value = opts[campo.name];
+}
+
+function apontarImpressao(href) {
+  const a = $('j-imprimir');
+  if (!a) return;
+  a.href = href;
+  a.hidden = !href;
+}
+
+async function copiarLink(botao, url) {
+  try {
+    await navigator.clipboard.writeText(url);
+    botao.textContent = 'Link copiado!';
+  } catch {
+    botao.textContent = 'Copie o endereço do navegador';
   }
+}
 
-  function jogoLivre() {
-    const q = new URLSearchParams();
-    const origem = form ? Object.fromEntries(new FormData(form)) : {};
-    for (const k of Object.keys(def.padrao)) {
-      const v = k in origem ? origem[k] : estado && estado.modo === 'livre' ? estado.opts[k] : def.padrao[k];
-      if (v !== '' && v != null) q.set(k, v);
-    }
-    q.set('s', novaSemente());
-    location.hash = q.toString();
-  }
-
+function ligarControles(form, { carregar, jogoLivre, link }) {
   document.querySelectorAll('[data-modo]').forEach(b =>
     b.addEventListener('click', () => {
       if (b.dataset.modo === 'dia') {
@@ -198,16 +157,88 @@ export function iniciar(def) {
   $('j-novo').addEventListener('click', jogoLivre);
   $('fim-outro').addEventListener('click', jogoLivre);
   $('j-reiniciar').addEventListener('click', carregar);
-  $('fim-copiar').addEventListener('click', async e => {
-    const b = e.currentTarget;
-    const url = estado && estado.modo === 'dia' ? location.href.split('#')[0] : location.href;
+  $('fim-copiar').addEventListener('click', e => copiarLink(e.currentTarget, link()));
+}
+
+/**
+ * @param {object} def
+ * @param {string} def.jogo identificador (usado na semente do dia e no localStorage)
+ * @param {object} def.padrao opções padrão do jogo livre
+ * @param {(data:string)=>object|Promise<object>} def.doDia opções do desafio do dia
+ * @param {(ctx:object)=>any} def.montar desenha o jogo; chama ctx.terminar() no fim
+ */
+export function iniciar(def) {
+  const palco = $('palco'),
+    form = $('jogo-opcoes'),
+    fim = $('fim'),
+    elInfo = $('j-info');
+  const relogio = criarRelogio($('j-tempo'));
+  const sequencia = criarSequencia(def.jogo, $('j-seq'));
+  let estado = null,
+    rodada = 0;
+
+  async function carregar() {
+    const minha = ++rodada;
+    // Um jogo já trocado por outro (rede lenta, resposta pendente) não pode mexer no que está na tela.
+    const atual = () => minha === rodada;
+    relogio.parar();
+    fim.hidden = true;
+    palco.textContent = 'Preparando o jogo…';
     try {
-      await navigator.clipboard.writeText(url);
-      b.textContent = 'Link copiado!';
-    } catch {
-      b.textContent = 'Copie o endereço do navegador';
+      const jogo = await escolherJogo(def);
+      if (!atual()) return;
+      estado = { ...jogo, terminado: false };
+      mostrarOpcoes(form, jogo);
+      elInfo.textContent = '';
+      palco.textContent = '';
+      relogio.ligar();
+      await def.montar({
+        ...jogo,
+        palco,
+        atual,
+        info: texto => {
+          if (atual()) elInfo.textContent = texto;
+        },
+        imprimir: apontarImpressao,
+        terminar: detalhe => {
+          if (atual()) terminar(detalhe);
+        },
+        segundos: relogio.segundos,
+      });
+    } catch (e) {
+      if (!atual()) return;
+      palco.textContent = `Não deu para montar o jogo: ${e.message}`;
     }
-  });
+    sequencia.mostrar();
+  }
+
+  function terminar(detalhe) {
+    if (estado.terminado) return;
+    estado.terminado = true;
+    relogio.parar();
+    const tempo = tempoTexto(relogio.segundos());
+    $('j-tempo').textContent = tempo;
+    $('fim-texto').textContent = `Tempo: ${tempo}. ${detalhe}` + (estado.modo === 'dia' ? sequencia.registrar() : '');
+    fim.hidden = false;
+    fim.setAttribute('data-terminado', '1');
+    fim.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    sequencia.mostrar();
+  }
+
+  function jogoLivre() {
+    const q = new URLSearchParams();
+    const origem = form ? Object.fromEntries(new FormData(form)) : {};
+    for (const k of Object.keys(def.padrao)) {
+      const v = k in origem ? origem[k] : estado && estado.modo === 'livre' ? estado.opts[k] : def.padrao[k];
+      if (v !== '' && v != null) q.set(k, v);
+    }
+    q.set('s', novaSemente());
+    location.hash = q.toString();
+  }
+
+  // O link do desafio do dia é o da página: cada pessoa que abrir joga o do seu dia
+  const link = () => (estado && estado.modo === 'dia' ? location.href.split('#')[0] : location.href);
+  ligarControles(form, { carregar, jogoLivre, link });
   window.addEventListener('hashchange', carregar);
   carregar();
 }

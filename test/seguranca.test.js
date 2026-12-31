@@ -335,7 +335,9 @@ test('problemasDeHtml acusa script, evento e estilo embutidos, javascript: e lin
 
 test('o código do navegador não usa eval, document.write nem endereços de terceiros fora do consentimento', () => {
   for (const pasta of ['../src/cliente/', '../src/lib/']) {
-    for (const arq of readdirSync(new URL(pasta, import.meta.url))) {
+    for (const arq of readdirSync(new URL(pasta, import.meta.url), { recursive: true }).filter(a =>
+      a.endsWith('.js')
+    )) {
       const codigo = readFileSync(new URL(pasta + arq, import.meta.url), 'utf8');
       assert.doesNotMatch(
         codigo,
