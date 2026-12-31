@@ -84,7 +84,7 @@ npm run e2e           # Chrome de verdade, depois do build; não roda no CI
 
 - A CSP sai de `scripts/seguranca.mjs`, por `<meta>`, porque o GitHub Pages não aceita cabeçalhos próprios.
 - `site.config.json` é validado no build. Ele é público: não guarde segredo nele.
-- O deploy para se o `npm audit` achar falha alta. Actions ficam presas ao SHA do commit.
+- O deploy para se o `npm audit` achar falha alta, menos na publicação agendada, onde é só aviso. Actions ficam presas ao SHA do commit.
 
 ## Definition of Done
 
