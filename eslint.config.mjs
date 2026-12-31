@@ -62,6 +62,8 @@ export default defineConfig([
     },
   },
 
+  // Cada função é uma lista de páginas com seus textos: dividir só espalharia o conteúdo de um mesmo assunto.
+  { name: 'projeto/paginas', files: ['scripts/paginas/**'], rules: { 'max-lines-per-function': 'off' } },
   { name: 'projeto/testes', files: ['test/**'], rules: { 'max-lines': 'off', 'max-lines-per-function': 'off' } },
   // Abrem o Chrome: parte do código roda dentro da página (aba.evaluate).
   {
