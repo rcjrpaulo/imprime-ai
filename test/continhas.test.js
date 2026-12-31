@@ -20,6 +20,7 @@ test('reagrupamento: casos conhecidos', () => {
   assert.equal(temReagrupamento('subtracao', 52, 28), true);
   assert.equal(temReagrupamento('subtracao', 100, 1), true);
   assert.equal(temReagrupamento('subtracao', 345, 123), false);
+  assert.equal(temReagrupamento('subtracao', 47, 27), false, 'algarismos iguais: 7 - 7 não pede emprestado');
 });
 
 test('resultados corretos e dentro das faixas de cada nível', () => {
