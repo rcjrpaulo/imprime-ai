@@ -1,6 +1,6 @@
 # Notas do projeto
 
-Atualizado em 30/12/2026.
+Atualizado em 31/12/2026.
 
 ## Decisões
 
@@ -13,7 +13,7 @@ Atualizado em 30/12/2026.
 - **BNCC**: o site não afirma alinhamento e não cita códigos de habilidade, porque nenhum foi conferido na fonte oficial. As indicações "para o 1º ano" etc. são sugestões nossas e a página diz isso.
 - **Caligrafia**: a fonte cursiva é a Playwrite BR normal, com o pontilhado feito por padrão em SVG; a letra bastão pontilhada é a Raleway Dots. A variante Playwrite BR Guides foi avaliada e descartada (traz as linhas-guia dentro da própria fonte, o que não combina com a pauta desenhada pela folha).
 - **Ligue palavra e figura** só usa palavras com desenho próprio em `src/lib/figuras.js` (46 desenhos em SVG feitos para o projeto). Nenhuma imagem de terceiros.
-- **Dependências**: só de desenvolvimento e com versão exata: `puppeteer-core` 26.3.0 (e2e e pins), `c8` 9.1.0 (cobertura; a linha 10+ traz avisos no `npm audit`) e `jsdom` 31.3.0 (testes de tela). A linha 24.x foi trocada porque o `npm audit` acusava 5 falhas altas em dependências dela. Nada de terceiros roda no navegador do visitante.
+- **Dependências**: só de desenvolvimento e com versão exata: `puppeteer-core` 26.3.0 (e2e e pins), `c8` 9.1.0 (cobertura; a linha 10+ traz avisos no `npm audit`), `jsdom` 31.3.0 (testes de tela) e as de lint, formatação e hooks (`eslint`, `prettier`, `husky`, `lint-staged` e apoio). A linha 24.x do `puppeteer-core` foi trocada porque o `npm audit` acusava 5 falhas altas em dependências dela. Nada de terceiros roda no navegador do visitante.
 - **Afiliados**: formato `{ "id": { "rotulo", "url" } }`, só `https://`.
 
 ## O que o GitHub Pages não permite
@@ -41,7 +41,6 @@ Atualizado em 30/12/2026.
 ## Pendências
 
 - Preencher `emailContato` (o build avisa enquanto estiver vazio; sem ele a política fica sem canal de contato e não há `security.txt`).
-- O fluxo de publicação nunca rodou no GitHub (nada foi enviado). Na primeira vez, conferir o job e ligar o Pages em "GitHub Actions".
 - Pins: só uma amostra foi gerada e olhada; rodar `npm run pins` completo antes de subir no Pinterest.
 - Aparência: nas folhas de caça-palavras e cruzadinha sobra espaço em branco embaixo; na versão de letras grandes, palavras compostas longas (como AMOR-PERFEITO) quebram em duas linhas na lista.
 - O e2e cobre Chrome. Safari e Firefox não foram testados, nem impressão em impressora de verdade.

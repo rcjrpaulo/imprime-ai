@@ -1,5 +1,7 @@
 # Imprime Aí
 
+[![Publicar no GitHub Pages](https://github.com/rcjrpaulo/imprime-ai/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/rcjrpaulo/imprime-ai/actions/workflows/deploy.yml)
+
 **Acesse o site: [rcjrpaulo.github.io/imprime-ai](https://rcjrpaulo.github.io/imprime-ai/)**
 
 Site brasileiro que gera atividades escolares e passatempos para **imprimir em A4** ou **jogar online**: caça-palavras, cruzadinha, sudoku, labirinto, continhas, tabuada, caligrafia, bingo e alfabetização.
@@ -7,6 +9,17 @@ Site brasileiro que gera atividades escolares e passatempos para **imprimir em A
 - A pessoa escolhe tema, nível e tamanho e recebe a folha pronta, com gabarito, sem cadastro.
 - Cada folha tem um **código** (semente) no endereço: o mesmo link reabre exatamente a mesma atividade.
 - Tudo é gerado no navegador. O site é 100% estático, sem servidor próprio, sem banco de dados e sem login.
+
+## Destaques técnicos
+
+- **O mesmo gerador no build e no navegador**: a folha já vem desenhada no HTML e pode ser refeita na página, com a mesma semente e o mesmo resultado.
+- **Geradores testados por propriedade**: sudoku com solução única, palavra que aparece uma só vez no diagrama, nenhuma palavra imprópria formada por acaso, soma das continhas conferida.
+- **Quase 600 páginas geradas** por script em Node, sem framework e sem empacotador: o navegador recebe módulos ES.
+- **Impressão em A4** com CSS e desenhos em SVG, sem biblioteca de PDF.
+- **Privacidade verificada por teste**: o que a pessoa digita fica depois do `#`, e o teste no Chrome falha se alguma requisição sair do site.
+- **Segurança**: Content-Security-Policy sem script nem estilo embutido, validação de toda entrada, Actions presas ao commit.
+
+**Stack:** JavaScript (módulos ES), Node 22, `node:test`, c8, jsdom, puppeteer-core, ESLint, Prettier, GitHub Actions e GitHub Pages.
 
 ## Exemplos
 
@@ -23,7 +36,7 @@ Toque em um print para abrir a página no site.
 Precisa de Node 22 ou mais novo.
 
 ```bash
-npm ci               # instala as dependências de desenvolvimento (c8 e jsdom nos testes; puppeteer-core no e2e e nos pins)
+npm ci               # instala as dependências de desenvolvimento (testes, cobertura, lint e e2e)
 npm run validar      # confere os arquivos de conteúdo
 npm test             # testes unitários (geradores, telas, jogos, build, segurança)
 npm run coverage     # os mesmos testes, com cobertura: falha abaixo de 99% (linhas, statements, funções e branches)
@@ -35,6 +48,15 @@ npm run pins         # imagens 1000 × 1500 para o Pinterest em pins/ (fora do C
 ```
 
 `npm run e2e` e `npm run pins` usam o Google Chrome já instalado (nenhum navegador é baixado). Se ele estiver em outro lugar, informe com `CHROME_PATH=/caminho/do/chrome`.
+
+## Desenvolvimento
+
+```bash
+npm run lint          # ESLint (lint:fix corrige o que der)
+npm run format        # Prettier (format:check só confere)
+```
+
+O `npm ci` liga os hooks do Husky: mensagem em Conventional Commits, lint dos arquivos alterados no commit e lint com cobertura no push. As regras do projeto, para pessoas e para agentes de IA, estão no [AGENTS.md](AGENTS.md); as camadas e as decisões, em [docs/agents/architecture.md](docs/agents/architecture.md).
 
 ## Como publicar (GitHub Pages)
 
@@ -105,15 +127,18 @@ Cada arquivo vira páginas de caça-palavras (padrão, fácil, difícil, para id
 
 ### Novas páginas
 
-As páginas são descritas em `scripts/paginas-*.mjs` (passatempos, escola, site). O build recusa endereço ou título repetido.
+As páginas são descritas em `scripts/paginas/`, um arquivo por assunto (`tabuada.mjs`, `sudoku.mjs`, `institucionais.mjs`…). O build recusa endereço ou título repetido.
 
 ## Organização
 
 ```
 conteudo/        temas, datas e banco de palavras (o que outro agente ou pessoa amplia)
 src/lib/         geradores e desenho das folhas (rodam igual no build e no navegador)
+src/lib/atividades/  opções e montagem de cada tipo de folha
 src/cliente/     scripts das páginas (gerador, jogos, consentimento)
 src/css/         folha de estilo única (tela, impressão A4, claro/escuro)
+scripts/paginas/ textos e endereços de cada página
+scripts/site/    transforma a descrição das páginas em HTML
 scripts/         build, validador, check de links, servidor local, e2e, pins
 test/            testes unitários (node --test)
 vendor/fontes/   fontes com licença aberta (OFL) e os textos das licenças
