@@ -110,6 +110,59 @@ export function gerarCacaPalavras(opcoes) {
   return jogo;
 }
 
+/** Sorteia até 90 posições e fica com a melhor. Cruzar outra palavra vale ponto, mas sem exagero. */
+function sortearLugar(grade, chave, direcoes, rng) {
+  let melhor = null;
+  for (let t = 0; t < 90; t++) {
+    const [dl, dc] = rng.escolher(direcoes);
+    const l = rng.int(grade.length),
+      c = rng.int(grade[0].length);
+    const pontos = cabe(grade, chave, l, c, dl, dc);
+    if (pontos < 0) continue;
+    const nota = Math.min(pontos, 2) + rng.prox();
+    if (!melhor || nota > melhor.nota) melhor = { l, c, dl, dc, nota };
+    if (t > 25) break;
+  }
+  return melhor;
+}
+
+/** Varredura completa, antes de desistir da palavra. */
+function procurarLugar(grade, chave, direcoes, rng) {
+  const todas = [];
+  for (let l = 0; l < grade.length; l++)
+    for (let c = 0; c < grade[0].length; c++)
+      for (const [dl, dc] of direcoes) if (cabe(grade, chave, l, c, dl, dc) >= 0) todas.push({ l, c, dl, dc });
+  return todas.length ? rng.escolher(todas) : null;
+}
+
+function colocar(grade, { texto, chave }, direcoes, rng) {
+  const lugar = sortearLugar(grade, chave, direcoes, rng) || procurarLugar(grade, chave, direcoes, rng);
+  if (!lugar) return null;
+  const { l, c, dl, dc } = lugar;
+  for (let i = 0; i < chave.length; i++) grade[l + dl * i][c + dc * i] = chave[i];
+  return { texto, chave, l, c, dl, dc };
+}
+
+/**
+ * Completa as casas vazias, com mais peso para vogais e para as letras das próprias palavras. Devolve se o
+ * diagrama ficou limpo: cada palavra aparece uma vez só e nenhum palavrão se formou.
+ */
+function preencher(grade, colocadas, rng) {
+  const letrasDasPalavras = colocadas.map(p => p.chave).join('');
+  const urna = ('AAAAEEEEIIIOOOOUU' + 'ABCDEFGHIJLMNOPQRSTUVXZ'.repeat(2) + letrasDasPalavras).split('');
+  const vazias = grade.flatMap((linha, l) => linha.flatMap((letra, c) => (letra === '' ? [[l, c]] : [])));
+  const chaves = new Set(colocadas.map(p => p.chave));
+  const proibidas = PALAVRAS_PROIBIDAS.filter(p => !chaves.has(p));
+  const gradeOk = () =>
+    colocadas.every(p => contarOcorrencias(grade, p.chave) === 1) &&
+    proibidas.every(p => contarOcorrencias(grade, p) === 0);
+  for (let t = 0; t < 40; t++) {
+    for (const [l, c] of vazias) grade[l][c] = rng.escolher(urna);
+    if (gradeOk()) return true;
+  }
+  return false;
+}
+
 function montar({ palavras, linhas = 13, colunas = 13, nivel = 'medio', maxPalavras = 12, semente = 'a' }, tentativa) {
   const direcoes = (NIVEIS[nivel] || NIVEIS.medio).direcoes;
   const rng = criarRng(
@@ -123,35 +176,10 @@ function montar({ palavras, linhas = 13, colunas = 13, nivel = 'medio', maxPalav
   const grade = Array.from({ length: linhas }, () => Array(colunas).fill(''));
   const colocadas = [];
   const fora = [];
-
   const tentarColocar = item => {
-    let melhor = null;
-    for (let t = 0; t < 90; t++) {
-      const [dl, dc] = rng.escolher(direcoes);
-      const l = rng.int(linhas),
-        c = rng.int(colunas);
-      const pontos = cabe(grade, item.chave, l, c, dl, dc);
-      if (pontos < 0) continue;
-      // Cruzar com outra palavra deixa o passatempo mais interessante, mas sem exagero.
-      const nota = Math.min(pontos, 2) + rng.prox();
-      if (!melhor || nota > melhor.nota) melhor = { l, c, dl, dc, nota };
-      if (t > 25 && melhor) break;
-    }
-    if (!melhor) {
-      // Varredura completa antes de desistir da palavra
-      const todas = [];
-      for (let l = 0; l < linhas; l++)
-        for (let c = 0; c < colunas; c++)
-          for (const [dl, dc] of direcoes) {
-            if (cabe(grade, item.chave, l, c, dl, dc) >= 0) todas.push({ l, c, dl, dc });
-          }
-      if (todas.length) melhor = rng.escolher(todas);
-    }
-    if (!melhor) return false;
-    for (let i = 0; i < item.chave.length; i++)
-      grade[melhor.l + melhor.dl * i][melhor.c + melhor.dc * i] = item.chave[i];
-    colocadas.push({ texto: item.texto, chave: item.chave, l: melhor.l, c: melhor.c, dl: melhor.dl, dc: melhor.dc });
-    return true;
+    const colocada = colocar(grade, item, direcoes, rng);
+    if (colocada) colocadas.push(colocada);
+    return !!colocada;
   };
 
   const fila = escolhidas.slice().sort((a, b) => b.chave.length - a.chave.length);
@@ -164,22 +192,7 @@ function montar({ palavras, linhas = 13, colunas = 13, nivel = 'medio', maxPalav
     }
   }
 
-  // Preenchimento: letras do alfabeto com mais peso para vogais e para as letras das próprias palavras
-  const letrasDasPalavras = colocadas.map(p => p.chave).join('');
-  const urna = ('AAAAEEEEIIIOOOOUU' + 'ABCDEFGHIJLMNOPQRSTUVXZ'.repeat(2) + letrasDasPalavras).split('');
-  const vazias = [];
-  for (let l = 0; l < linhas; l++) for (let c = 0; c < colunas; c++) if (grade[l][c] === '') vazias.push([l, c]);
-  const chaves = new Set(colocadas.map(p => p.chave));
-  const proibidas = PALAVRAS_PROIBIDAS.filter(p => !chaves.has(p));
-  const gradeOk = () =>
-    colocadas.every(p => contarOcorrencias(grade, p.chave) === 1) &&
-    proibidas.every(p => contarOcorrencias(grade, p) === 0);
-  let limpa = false;
-  for (let t = 0; t < 40 && !limpa; t++) {
-    for (const [l, c] of vazias) grade[l][c] = rng.escolher(urna);
-    limpa = gradeOk();
-  }
-
+  const limpa = preencher(grade, colocadas, rng);
   colocadas.sort((a, b) => a.texto.localeCompare(b.texto, 'pt-BR'));
   return { linhas, colunas, nivel, grade, palavras: colocadas, fora, limpa };
 }

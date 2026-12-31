@@ -105,6 +105,19 @@ export function contarSolucoes(gradeOriginal, n, bl, bc, limite = 2) {
   return total;
 }
 
+/** Grupos de casas em que nenhum número se repete: linhas, colunas e blocos. */
+function gruposDeCasas(n, bl, bc) {
+  const seguidos = Array.from({ length: n }, (_, k) => k);
+  const grupos = seguidos.flatMap(k => [seguidos.map(j => k * n + j), seguidos.map(j => j * n + k)]);
+  for (let l0 = 0; l0 < n; l0 += bl)
+    for (let c0 = 0; c0 < n; c0 += bc) {
+      const g = [];
+      for (let l = l0; l < l0 + bl; l++) for (let c = c0; c < c0 + bc; c++) g.push(l * n + c);
+      grupos.push(g);
+    }
+  return grupos;
+}
+
 /** Tenta resolver só com lógica simples (único candidato na casa; único lugar na linha, coluna ou bloco). */
 export function resolvePorLogica(gradeOriginal, n, bl, bc) {
   const e = estrutura(n, bl, bc);
@@ -124,50 +137,38 @@ export function resolvePorLogica(gradeOriginal, n, bl, bc) {
     col[c] |= bit;
     blo[e.bloco(l, c)] |= bit;
   };
-  // Grupos de casas: linhas, colunas e blocos
-  const grupos = [];
-  for (let k = 0; k < n; k++) {
-    grupos.push(Array.from({ length: n }, (_, j) => k * n + j));
-    grupos.push(Array.from({ length: n }, (_, j) => j * n + k));
-  }
-  for (let b0 = 0; b0 < n; b0 += bl)
-    for (let c0 = 0; c0 < n; c0 += bc) {
-      const g = [];
-      for (let l = b0; l < b0 + bl; l++) for (let c = c0; c < c0 + bc; c++) g.push(l * n + c);
-      grupos.push(g);
-    }
-  let mudou = true;
-  while (mudou) {
-    mudou = false;
+  /** Única casa do grupo onde o número ainda cabe; undefined se já saiu ou se há mais de uma. */
+  const unicoLugar = (grupo, v) => {
+    if (grupo.some(i => grade[i] === v)) return undefined;
+    const lugares = grupo.filter(i => !grade[i] && cand(i) & (1 << (v - 1)));
+    return lugares.length === 1 ? lugares[0] : undefined;
+  };
+  const casasDeUmCandidato = () => {
+    let mudou = false;
     for (let i = 0; i < grade.length; i++) {
-      if (grade[i]) continue;
-      const m = cand(i);
-      if (m && (m & (m - 1)) === 0) {
-        por(i, Math.log2(m) + 1);
+      const m = grade[i] ? 0 : cand(i);
+      if (!m || (m & (m - 1)) !== 0) continue;
+      por(i, Math.log2(m) + 1);
+      mudou = true;
+    }
+    return mudou;
+  };
+  const grupos = gruposDeCasas(n, bl, bc);
+  const numerosDeUmLugar = () => {
+    let mudou = false;
+    for (const g of grupos)
+      for (let v = 1; v <= n; v++) {
+        const lugar = unicoLugar(g, v);
+        if (lugar === undefined) continue;
+        por(lugar, v);
         mudou = true;
       }
-    }
-    for (const g of grupos) {
-      for (let v = 1; v <= n; v++) {
-        const bit = 1 << (v - 1);
-        let lugar = -1,
-          q = 0;
-        for (const i of g) {
-          if (grade[i] === v) {
-            q = 9;
-            break;
-          }
-          if (!grade[i] && cand(i) & bit) {
-            q++;
-            lugar = i;
-          }
-        }
-        if (q === 1) {
-          por(lugar, v);
-          mudou = true;
-        }
-      }
-    }
+    return mudou;
+  };
+  let mudou = true;
+  while (mudou) {
+    const porCasa = casasDeUmCandidato();
+    mudou = numerosDeUmLugar() || porCasa;
   }
   return grade.every(v => v > 0);
 }
@@ -232,7 +233,8 @@ function gradeCompleta(e, rng) {
  */
 export function gerarSudoku({ tamanho = 9, nivel = 'facil', semente = 'a' }) {
   const f = FORMATOS[tamanho] || FORMATOS[9];
-  const alvo = NIVEIS[f.n][nivel] || NIVEIS[f.n].facil;
+  const nivelUsado = NIVEIS[f.n][nivel] ? nivel : 'facil';
+  const alvo = NIVEIS[f.n][nivelUsado];
   const rng = criarRng(`sudoku:${semente}:${f.n}:${nivel}`);
   const e = estrutura(f.n, f.bl, f.bc);
   const solucao = gradeCompleta(e, rng);
@@ -240,25 +242,19 @@ export function gerarSudoku({ tamanho = 9, nivel = 'facil', semente = 'a' }) {
   let pistas = enunciado.length;
   const total = enunciado.length;
   // Retira os números aos pares simétricos (giro de 180°), o visual clássico dos sudokus impressos
+  const continuaBom = () =>
+    contarSolucoes(enunciado, f.n, f.bl, f.bc, 2) === 1 &&
+    (!alvo.logica || resolvePorLogica(enunciado, f.n, f.bl, f.bc));
   for (const i of rng.embaralhar(Array.from({ length: total }, (_, k) => k))) {
     if (pistas <= alvo.pistas) break;
     const par = total - 1 - i;
     if (!enunciado[i]) continue;
     const casas = par !== i && enunciado[par] && pistas - 2 >= alvo.pistas ? [i, par] : [i];
-    const guardado = casas.map(k => enunciado[k]);
-    casas.forEach(k => {
-      enunciado[k] = 0;
-    });
-    const ok =
-      contarSolucoes(enunciado, f.n, f.bl, f.bc, 2) === 1 &&
-      (!alvo.logica || resolvePorLogica(enunciado, f.n, f.bl, f.bc));
-    if (ok) pistas -= casas.length;
-    else
-      casas.forEach((k, j) => {
-        enunciado[k] = guardado[j];
-      });
+    for (const k of casas) enunciado[k] = 0;
+    if (continuaBom()) pistas -= casas.length;
+    else for (const k of casas) enunciado[k] = solucao[k];
   }
-  return { n: f.n, bl: f.bl, bc: f.bc, nivel: NIVEIS[f.n][nivel] ? nivel : 'facil', enunciado, solucao, pistas };
+  return { n: f.n, bl: f.bl, bc: f.bc, nivel: nivelUsado, enunciado, solucao, pistas };
 }
 
 /** Confere se uma grade completa obedece às regras. */

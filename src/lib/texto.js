@@ -7,8 +7,8 @@ export function semAcento(texto) {
     .replace(/Ç/g, '\u0002')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/\u0001/g, 'ç')
-    .replace(/\u0002/g, 'Ç');
+    .replaceAll('\u0001', 'ç')
+    .replaceAll('\u0002', 'Ç');
 }
 
 /** Forma usada dentro dos diagramas: maiúscula, sem acento, sem espaço nem hífen. */

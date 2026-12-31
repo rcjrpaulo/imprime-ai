@@ -29,10 +29,13 @@ export function limparCodigo(valor, padrao = '') {
 /** Texto livre: tira caracteres de controle (menos quebra de linha) e marcas de direção, e corta no limite. */
 export function limparTexto(valor, maximo = 400) {
   if (typeof valor !== 'string') return '';
-  return valor
-    .replace(/\r\n?/g, '\n')
-    .replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, '')
-    .slice(0, maximo);
+  return (
+    valor
+      .replace(/\r\n?/g, '\n')
+      // eslint-disable-next-line no-control-regex -- tirar caracteres de controle é o objetivo
+      .replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, '')
+      .slice(0, maximo)
+  );
 }
 
 /**

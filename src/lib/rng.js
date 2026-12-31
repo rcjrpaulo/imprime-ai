@@ -10,7 +10,7 @@ export function hashTexto(texto) {
   }
   h = Math.imul(h ^ (h >>> 16), 2246822507);
   h = Math.imul(h ^ (h >>> 13), 3266489909);
-  return (h ^= h >>> 16) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
 }
 
 /** Cria um gerador (mulberry32) a partir de uma semente de texto. */

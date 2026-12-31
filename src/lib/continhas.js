@@ -183,16 +183,12 @@ export const ANOS = {
 /** A conta precisa de reagrupamento ("vai um" na adição, "pedir emprestado" na subtração)? */
 export function temReagrupamento(op, a, b) {
   let x = a,
-    y = b,
-    transporte = 0;
+    y = b;
   while (x > 0 || y > 0) {
     const dx = x % 10,
       dy = y % 10;
-    if (op === 'adicao') {
-      if (dx + dy + transporte >= 10) return true;
-    } else if (op === 'subtracao') {
-      if (dx - transporte < dy) return true;
-    } else return false;
+    if (op === 'adicao' && dx + dy >= 10) return true;
+    if (op === 'subtracao' && dx < dy) return true;
     x = Math.floor(x / 10);
     y = Math.floor(y / 10);
   }
@@ -204,6 +200,27 @@ export function calcular(op, a, b) {
   if (op === 'subtracao') return { resultado: a - b, resto: 0 };
   if (op === 'multiplicacao') return { resultado: a * b, resto: 0 };
   return { resultado: Math.floor(a / b), resto: a % b };
+}
+
+/** A mesma conta com as parcelas trocadas (3 + 5 e 5 + 3) conta como repetida. */
+const chaveDaConta = (op, a, b) =>
+  op === 'adicao' || op === 'multiplicacao' ? `${op}:${Math.min(a, b)}:${Math.max(a, b)}` : `${op}:${a}:${b}`;
+
+/** Sorteia uma conta com o reagrupamento pedido, sem repetir as que já saíram enquanto houver alternativas. */
+function sortearConta(op, nivel, reagrupamento, vistas, rng) {
+  const def = NIVEIS[op][nivel];
+  const filtra = def.reagrupa && reagrupamento !== 'tanto';
+  let escolhida;
+  for (let t = 0; t < 4000; t++) {
+    const { a, b } = def.gerar(rng);
+    if (filtra && temReagrupamento(op, a, b) !== (reagrupamento === 'com')) continue;
+    escolhida = { a, b };
+    const chave = chaveDaConta(op, a, b);
+    if (vistas.has(chave) && t < 200) continue;
+    vistas.add(chave);
+    break;
+  }
+  return escolhida;
 }
 
 /**
@@ -221,23 +238,7 @@ export function gerarContinhas({ mistura, reagrupamento = 'tanto', quantidade = 
   const contas = [];
   for (let i = 0; i < quantidade; i++) {
     const [op, nivel] = mistura[i % mistura.length];
-    const def = NIVEIS[op][nivel];
-    let escolhida;
-    for (let t = 0; t < 4000; t++) {
-      const { a, b } = def.gerar(rng);
-      if (def.reagrupa && reagrupamento !== 'tanto') {
-        const tem = temReagrupamento(op, a, b);
-        if ((reagrupamento === 'com') !== tem) continue;
-      }
-      escolhida = { a, b };
-      // Evita repetir a mesma conta (e a mesma soma com as parcelas trocadas) enquanto houver alternativas
-      const chave =
-        op === 'adicao' || op === 'multiplicacao' ? `${op}:${Math.min(a, b)}:${Math.max(a, b)}` : `${op}:${a}:${b}`;
-      if (vistas.has(chave) && t < 200) continue;
-      vistas.add(chave);
-      break;
-    }
-    const { a, b } = escolhida;
+    const { a, b } = sortearConta(op, nivel, reagrupamento, vistas, rng);
     const conta = { op, sinal: OPERACOES[op].sinal, a, b, ...calcular(op, a, b), lacuna: null };
     if (lacuna && conta.resto === 0) conta.lacuna = rng.chance(0.5) ? 'a' : 'b';
     contas.push(conta);
