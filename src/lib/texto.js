@@ -25,7 +25,7 @@ export function exibirPalavra(texto) {
 export function separarLista(texto) {
   return String(texto || '')
     .split(/[\n,;]+/)
-    .map((p) => p.trim())
+    .map(p => p.trim())
     .filter(Boolean);
 }
 
@@ -33,7 +33,7 @@ export function separarLista(texto) {
 export function separarDicas(texto) {
   return String(texto || '')
     .split(/\n+/)
-    .map((linha) => {
+    .map(linha => {
       const m = linha.match(/^\s*([^=:]+?)\s*[=:]\s*(.+?)\s*$/);
       return m ? { palavra: m[1], dica: m[2] } : null;
     })
@@ -51,7 +51,36 @@ export function escapar(texto) {
 
 /** Palavras que não podem aparecer por acaso no meio das letras de um caça-palavras infantil. */
 export const PALAVRAS_PROIBIDAS = [
-  'MERDA', 'BOSTA', 'PORRA', 'PUTA', 'PUTO', 'CARALHO', 'BUCETA', 'BOCETA', 'FODA', 'FODER', 'CACETE',
-  'VIADO', 'BICHA', 'CORNO', 'PINTO', 'PIROCA', 'ROLA', 'XOTA', 'XANA', 'PENIS', 'VAGINA', 'ANUS',
-  'SEXO', 'TESAO', 'CUZAO', 'BUNDA', 'PEIDO', 'IDIOTA', 'BURRO', 'OTARIO', 'DROGA', 'MACONHA',
+  'MERDA',
+  'BOSTA',
+  'PORRA',
+  'PUTA',
+  'PUTO',
+  'CARALHO',
+  'BUCETA',
+  'BOCETA',
+  'FODA',
+  'FODER',
+  'CACETE',
+  'VIADO',
+  'BICHA',
+  'CORNO',
+  'PINTO',
+  'PIROCA',
+  'ROLA',
+  'XOTA',
+  'XANA',
+  'PENIS',
+  'VAGINA',
+  'ANUS',
+  'SEXO',
+  'TESAO',
+  'CUZAO',
+  'BUNDA',
+  'PEIDO',
+  'IDIOTA',
+  'BURRO',
+  'OTARIO',
+  'DROGA',
+  'MACONHA',
 ];

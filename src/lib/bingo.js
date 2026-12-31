@@ -10,8 +10,12 @@ export function gerarCartelas75({ quantidade = 4, semente = 'a' }) {
   const vistas = new Set();
   const cartelas = [];
   while (cartelas.length < quantidade) {
-    const cols = [0, 1, 2, 3, 4].map((k) =>
-      rng.embaralhar(Array.from({ length: 15 }, (_, i) => k * 15 + i + 1)).slice(0, 5).sort((a, b) => a - b));
+    const cols = [0, 1, 2, 3, 4].map(k =>
+      rng
+        .embaralhar(Array.from({ length: 15 }, (_, i) => k * 15 + i + 1))
+        .slice(0, 5)
+        .sort((a, b) => a - b)
+    );
     const casas = [];
     for (let l = 0; l < 5; l++) for (let c = 0; c < 5; c++) casas.push(l === 2 && c === 2 ? null : cols[c][l]);
     const chave = casas.join(',');
@@ -29,7 +33,8 @@ export function gerarCartelas75({ quantidade = 4, semente = 'a' }) {
 export function gerarCartelas({ itens, linhas = 3, colunas = 3, quantidade = 6, ordenar = false, semente = 'a' }) {
   const unicos = [...new Set(itens)];
   const porCartela = linhas * colunas;
-  if (unicos.length < porCartela) throw new Error(`São necessários pelo menos ${porCartela} itens diferentes para cartelas ${linhas} × ${colunas}.`);
+  if (unicos.length < porCartela)
+    throw new Error(`São necessários pelo menos ${porCartela} itens diferentes para cartelas ${linhas} × ${colunas}.`);
   const rng = criarRng(`bingo:${semente}:${linhas}x${colunas}:${quantidade}:${unicos.length}`);
   const vistas = new Set();
   const cartelas = [];
@@ -49,10 +54,13 @@ export function gerarCartelas({ itens, linhas = 3, colunas = 3, quantidade = 6, 
 /** Itens do bingo de tabuada: cada resultado aparece uma vez, com uma pergunta para o sorteio. */
 export function itensBingoTabuada(tabuadas) {
   const porResultado = new Map();
-  for (const a of tabuadas) for (let b = 1; b <= 10; b++) {
-    if (!porResultado.has(a * b)) porResultado.set(a * b, `${a} × ${b}`);
-  }
-  return [...porResultado.entries()].sort((x, y) => x[0] - y[0]).map(([resultado, pergunta]) => ({ resultado, pergunta }));
+  for (const a of tabuadas)
+    for (let b = 1; b <= 10; b++) {
+      if (!porResultado.has(a * b)) porResultado.set(a * b, `${a} × ${b}`);
+    }
+  return [...porResultado.entries()]
+    .sort((x, y) => x[0] - y[0])
+    .map(([resultado, pergunta]) => ({ resultado, pergunta }));
 }
 
 /** Ordem de sorteio embaralhada (para quem não tem globo nem saquinho). */

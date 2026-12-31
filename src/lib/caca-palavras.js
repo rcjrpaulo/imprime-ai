@@ -3,14 +3,21 @@ import { criarRng } from './rng.js';
 import { chavePalavra, exibirPalavra, PALAVRAS_PROIBIDAS } from './texto.js';
 
 // Direções como [variação de linha, variação de coluna]
-const H = [0, 1], V = [1, 0], D1 = [1, 1], D2 = [-1, 1];
+const H = [0, 1],
+  V = [1, 0],
+  D1 = [1, 1],
+  D2 = [-1, 1];
 const inv = ([l, c]) => [-l, -c];
 export const TODAS_DIRECOES = [H, V, D1, D2, inv(H), inv(V), inv(D1), inv(D2)];
 
 export const NIVEIS = {
   facil: { rotulo: 'Fácil', descricao: 'palavras só na horizontal e na vertical', direcoes: [H, V] },
   medio: { rotulo: 'Médio', descricao: 'horizontal, vertical e diagonal', direcoes: [H, V, D1, D2] },
-  dificil: { rotulo: 'Difícil', descricao: 'todas as direções, inclusive de trás para frente', direcoes: TODAS_DIRECOES },
+  dificil: {
+    rotulo: 'Difícil',
+    descricao: 'todas as direções, inclusive de trás para frente',
+    direcoes: TODAS_DIRECOES,
+  },
 };
 
 export const TAMANHOS = {
@@ -21,8 +28,10 @@ export const TAMANHOS = {
 };
 
 const cabe = (grade, chave, l, c, dl, dc) => {
-  const L = grade.length, C = grade[0].length;
-  const fl = l + dl * (chave.length - 1), fc = c + dc * (chave.length - 1);
+  const L = grade.length,
+    C = grade[0].length;
+  const fl = l + dl * (chave.length - 1),
+    fc = c + dc * (chave.length - 1);
   if (fl < 0 || fl >= L || fc < 0 || fc >= C) return -1;
   let cruzamentos = 0;
   for (let i = 0; i < chave.length; i++) {
@@ -35,13 +44,15 @@ const cabe = (grade, chave, l, c, dl, dc) => {
 
 /** Conta em quantos lugares (posição + direção) a sequência aparece na grade. Palíndromos contam uma vez. */
 export function contarOcorrencias(grade, chave) {
-  const L = grade.length, C = grade[0].length;
+  const L = grade.length,
+    C = grade[0].length;
   let n = 0;
   for (let l = 0; l < L; l++) {
     for (let c = 0; c < C; c++) {
       if (grade[l][c] !== chave[0]) continue;
       for (const [dl, dc] of TODAS_DIRECOES) {
-        const fl = l + dl * (chave.length - 1), fc = c + dc * (chave.length - 1);
+        const fl = l + dl * (chave.length - 1),
+          fc = c + dc * (chave.length - 1);
         if (fl < 0 || fl >= L || fc < 0 || fc >= C) continue;
         let ok = true;
         for (let i = 1; i < chave.length && ok; i++) ok = grade[l + dl * i][c + dc * i] === chave[i];
@@ -67,7 +78,10 @@ export function escolherPalavras(palavras, { maximo, tamanhoMax, rng }) {
   const reserva = [];
   for (const cand of rng.embaralhar(candidatas)) {
     const rev = cand.chave.split('').reverse().join('');
-    const conflito = escolhidas.some((e) => e.chave.includes(cand.chave) || cand.chave.includes(e.chave) || e.chave.includes(rev) || rev.includes(e.chave));
+    const conflito = escolhidas.some(
+      e =>
+        e.chave.includes(cand.chave) || cand.chave.includes(e.chave) || e.chave.includes(rev) || rev.includes(e.chave)
+    );
     if (conflito) continue;
     if (escolhidas.length < maximo) escolhidas.push(cand);
     else reserva.push(cand);
@@ -98,17 +112,24 @@ export function gerarCacaPalavras(opcoes) {
 
 function montar({ palavras, linhas = 13, colunas = 13, nivel = 'medio', maxPalavras = 12, semente = 'a' }, tentativa) {
   const direcoes = (NIVEIS[nivel] || NIVEIS.medio).direcoes;
-  const rng = criarRng(`caca:${semente}:${linhas}x${colunas}:${nivel}:${maxPalavras}${tentativa ? ':' + tentativa : ''}`);
-  const { escolhidas, reserva } = escolherPalavras(palavras, { maximo: maxPalavras, tamanhoMax: Math.max(linhas, colunas), rng });
+  const rng = criarRng(
+    `caca:${semente}:${linhas}x${colunas}:${nivel}:${maxPalavras}${tentativa ? ':' + tentativa : ''}`
+  );
+  const { escolhidas, reserva } = escolherPalavras(palavras, {
+    maximo: maxPalavras,
+    tamanhoMax: Math.max(linhas, colunas),
+    rng,
+  });
   const grade = Array.from({ length: linhas }, () => Array(colunas).fill(''));
   const colocadas = [];
   const fora = [];
 
-  const tentarColocar = (item) => {
+  const tentarColocar = item => {
     let melhor = null;
     for (let t = 0; t < 90; t++) {
       const [dl, dc] = rng.escolher(direcoes);
-      const l = rng.int(linhas), c = rng.int(colunas);
+      const l = rng.int(linhas),
+        c = rng.int(colunas);
       const pontos = cabe(grade, item.chave, l, c, dl, dc);
       if (pontos < 0) continue;
       // Cruzar com outra palavra deixa o passatempo mais interessante, mas sem exagero.
@@ -119,13 +140,16 @@ function montar({ palavras, linhas = 13, colunas = 13, nivel = 'medio', maxPalav
     if (!melhor) {
       // Varredura completa antes de desistir da palavra
       const todas = [];
-      for (let l = 0; l < linhas; l++) for (let c = 0; c < colunas; c++) for (const [dl, dc] of direcoes) {
-        if (cabe(grade, item.chave, l, c, dl, dc) >= 0) todas.push({ l, c, dl, dc });
-      }
+      for (let l = 0; l < linhas; l++)
+        for (let c = 0; c < colunas; c++)
+          for (const [dl, dc] of direcoes) {
+            if (cabe(grade, item.chave, l, c, dl, dc) >= 0) todas.push({ l, c, dl, dc });
+          }
       if (todas.length) melhor = rng.escolher(todas);
     }
     if (!melhor) return false;
-    for (let i = 0; i < item.chave.length; i++) grade[melhor.l + melhor.dl * i][melhor.c + melhor.dc * i] = item.chave[i];
+    for (let i = 0; i < item.chave.length; i++)
+      grade[melhor.l + melhor.dl * i][melhor.c + melhor.dc * i] = item.chave[i];
     colocadas.push({ texto: item.texto, chave: item.chave, l: melhor.l, c: melhor.c, dl: melhor.dl, dc: melhor.dc });
     return true;
   };
@@ -141,15 +165,15 @@ function montar({ palavras, linhas = 13, colunas = 13, nivel = 'medio', maxPalav
   }
 
   // Preenchimento: letras do alfabeto com mais peso para vogais e para as letras das próprias palavras
-  const letrasDasPalavras = colocadas.map((p) => p.chave).join('');
+  const letrasDasPalavras = colocadas.map(p => p.chave).join('');
   const urna = ('AAAAEEEEIIIOOOOUU' + 'ABCDEFGHIJLMNOPQRSTUVXZ'.repeat(2) + letrasDasPalavras).split('');
   const vazias = [];
   for (let l = 0; l < linhas; l++) for (let c = 0; c < colunas; c++) if (grade[l][c] === '') vazias.push([l, c]);
-  const chaves = new Set(colocadas.map((p) => p.chave));
-  const proibidas = PALAVRAS_PROIBIDAS.filter((p) => !chaves.has(p));
+  const chaves = new Set(colocadas.map(p => p.chave));
+  const proibidas = PALAVRAS_PROIBIDAS.filter(p => !chaves.has(p));
   const gradeOk = () =>
-    colocadas.every((p) => contarOcorrencias(grade, p.chave) === 1) &&
-    proibidas.every((p) => contarOcorrencias(grade, p) === 0);
+    colocadas.every(p => contarOcorrencias(grade, p.chave) === 1) &&
+    proibidas.every(p => contarOcorrencias(grade, p) === 0);
   let limpa = false;
   for (let t = 0; t < 40 && !limpa; t++) {
     for (const [l, c] of vazias) grade[l][c] = rng.escolher(urna);

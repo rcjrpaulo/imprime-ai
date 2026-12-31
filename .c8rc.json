@@ -6,7 +6,14 @@
   "all": true,
   "src": ["src", "scripts"],
   "include": ["src/**/*.js", "scripts/**/*.mjs"],
-  "exclude": ["scripts/e2e.mjs", "scripts/servidor.mjs", "scripts/navegador.mjs", "scripts/captura.mjs", "scripts/galeria.mjs", "scripts/pins.mjs"],
+  "exclude": [
+    "scripts/e2e.mjs",
+    "scripts/servidor.mjs",
+    "scripts/navegador.mjs",
+    "scripts/captura.mjs",
+    "scripts/galeria.mjs",
+    "scripts/pins.mjs"
+  ],
   "reporter": ["text", "json"],
   "reports-dir": "coverage",
   "check-coverage": true,

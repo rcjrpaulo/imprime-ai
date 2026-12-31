@@ -7,8 +7,10 @@ import { lerParametros } from '../lib/seguro.js';
 const dados = JSON.parse(document.getElementById('dados-atividade').textContent);
 const { tipo, pagina } = dados;
 const base = document.documentElement.dataset.base || '';
-const $ = (id) => document.getElementById(id);
-const form = $('opcoes'), folhas = $('folhas'), aviso = $('aviso-folha');
+const $ = id => document.getElementById(id);
+const form = $('opcoes'),
+  folhas = $('folhas'),
+  aviso = $('aviso-folha');
 
 // O # do endereço é entrada não confiável: lerParametros limita e resolverParametros valida cada chave.
 const lerHash = () => lerParametros(location.hash.slice(1));
@@ -24,7 +26,8 @@ function gravarHash() {
 
 function linkJogar() {
   const a = $('btn-jogar');
-  if (a && ATIVIDADES[tipo].jogo) a.href = `${base}/jogar/${ATIVIDADES[tipo].jogo}/#${hashJogar(tipo, p, dados.temaSlug)}`;
+  if (a && ATIVIDADES[tipo].jogo)
+    a.href = `${base}/jogar/${ATIVIDADES[tipo].jogo}/#${hashJogar(tipo, p, dados.temaSlug)}`;
 }
 
 function desenhar() {
@@ -37,7 +40,11 @@ function desenhar() {
   }
   aviso.textContent = r.aviso || '';
   // As folhas são montadas pelo mesmo código do build; todo texto digitado passa por escapar() (ver test/seguranca.test.js).
-  folhas.innerHTML = r.folhas.join('') + (r.gabaritos.length ? '<p class="rotulo-gabarito tela">Gabarito (sai em página separada)</p>' + r.gabaritos.join('') : '');
+  folhas.innerHTML =
+    r.folhas.join('') +
+    (r.gabaritos.length
+      ? '<p class="rotulo-gabarito tela">Gabarito (sai em página separada)</p>' + r.gabaritos.join('')
+      : '');
   $('codigo').textContent = p.s;
   const marcador = $('com-gabarito');
   if (marcador) marcador.closest('.marcar').hidden = !r.gabaritos.length;
@@ -49,48 +56,79 @@ function redesenharControles() {
 }
 
 let espera;
-form.addEventListener('input', (e) => {
+form.addEventListener('input', e => {
   const campo = e.target;
   if (!campo.name || !Object.hasOwn(ATIVIDADES[tipo].padrao, campo.name)) return;
   p = resolverParametros(tipo, p, { [campo.name]: campo.value });
   const texto = campo.tagName === 'TEXTAREA' || campo.type === 'text';
   clearTimeout(espera);
-  espera = setTimeout(() => {
-    if (!texto) redesenharControles(); // algumas opções dependem de outras
-    desenhar();
-    gravarHash();
-  }, texto ? 350 : 0);
+  espera = setTimeout(
+    () => {
+      if (!texto) redesenharControles(); // algumas opções dependem de outras
+      desenhar();
+      gravarHash();
+    },
+    texto ? 350 : 0
+  );
 });
-form.addEventListener('submit', (e) => e.preventDefault());
+form.addEventListener('submit', e => e.preventDefault());
 
-$('btn-outra').addEventListener('click', () => { p.s = novaSemente(); desenhar(); gravarHash(); });
+$('btn-outra').addEventListener('click', () => {
+  p.s = novaSemente();
+  desenhar();
+  gravarHash();
+});
 $('btn-imprimir').addEventListener('click', () => window.print());
 const rotuloLink = $('btn-link').textContent;
-$('btn-link').addEventListener('click', async (e) => {
+$('btn-link').addEventListener('click', async e => {
   gravarHash();
   const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(location.href); b.textContent = 'Link copiado!'; }
-  catch { b.textContent = 'Copie o endereço do navegador'; }
-  setTimeout(() => { b.textContent = rotuloLink; }, 2500);
+  try {
+    await navigator.clipboard.writeText(location.href);
+    b.textContent = 'Link copiado!';
+  } catch {
+    b.textContent = 'Copie o endereço do navegador';
+  }
+  setTimeout(() => {
+    b.textContent = rotuloLink;
+  }, 2500);
 });
 
 const marcador = $('com-gabarito');
 if (marcador) {
   let salvo = null;
-  try { salvo = localStorage.getItem('imprimeai:gabarito'); } catch { /* nada */ }
+  try {
+    salvo = localStorage.getItem('imprimeai:gabarito');
+  } catch {
+    /* nada */
+  }
   if (salvo === '0') marcador.checked = false;
   const aplicar = () => {
     document.body.classList.toggle('sem-gabarito', !marcador.checked);
-    try { localStorage.setItem('imprimeai:gabarito', marcador.checked ? '1' : '0'); } catch { /* nada */ }
+    try {
+      localStorage.setItem('imprimeai:gabarito', marcador.checked ? '1' : '0');
+    } catch {
+      /* nada */
+    }
   };
   marcador.addEventListener('change', aplicar);
   aplicar();
 }
 
 const alterna = $('opcoes-toggle');
-if (alterna) alterna.addEventListener('click', () => alterna.setAttribute('aria-expanded', alterna.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'));
+if (alterna)
+  alterna.addEventListener('click', () =>
+    alterna.setAttribute('aria-expanded', alterna.getAttribute('aria-expanded') === 'true' ? 'false' : 'true')
+  );
 
-window.addEventListener('hashchange', () => { p = resolverParametros(tipo, pagina, lerHash()); redesenharControles(); desenhar(); });
+window.addEventListener('hashchange', () => {
+  p = resolverParametros(tipo, pagina, lerHash());
+  redesenharControles();
+  desenhar();
+});
 
 // A folha do HTML já é a padrão da página; só refaz se o endereço trouxe outra.
-if (location.hash.length > 1) { redesenharControles(); desenhar(); } else linkJogar();
+if (location.hash.length > 1) {
+  redesenharControles();
+  desenhar();
+} else linkJogar();

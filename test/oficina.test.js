@@ -11,7 +11,10 @@ const oficina = async (caminho, op = {}) => (await abrir(site, caminho, op)).imp
 test('ao abrir sem nada no endereço, a folha do HTML fica como veio', async () => {
   const pg = await oficina('/caca-palavras/animais/');
   assert.equal(pg.$('#folhas').innerHTML, (await abrir(site, '/caca-palavras/animais/')).$('#folhas').innerHTML);
-  assert.match(pg.$('#btn-jogar').getAttribute('href'), /^\/imprime-ai\/jogar\/caca-palavras\/#s=[^&]+&tema=animais&nivel=medio&tam=m$/);
+  assert.match(
+    pg.$('#btn-jogar').getAttribute('href'),
+    /^\/imprime-ai\/jogar\/caca-palavras\/#s=[^&]+&tema=animais&nivel=medio&tam=m$/
+  );
 });
 
 test('mudar uma opção refaz a folha, o endereço e o link do jogo; voltar ao padrão limpa o endereço', async () => {
@@ -52,7 +55,8 @@ test('caça-palavras com lista própria: aviso, sem tema no link do jogo; campo 
 
 test('gerar outra troca o código e a folha; imprimir chama a impressão', async () => {
   const pg = await oficina('/labirinto/');
-  const antes = pg.$('#folhas').innerHTML, codigo = pg.texto('#codigo');
+  const antes = pg.$('#folhas').innerHTML,
+    codigo = pg.texto('#codigo');
   await pg.clicar('#btn-outra');
   assert.notEqual(pg.texto('#codigo'), codigo);
   assert.equal(pg.hash().s, pg.texto('#codigo'));
@@ -106,7 +110,7 @@ test('gabarito: a escolha de não imprimir fica guardada; folha sem gabarito esc
 test('erro ao montar aparece no aviso e a folha anterior continua na tela', async () => {
   const pg = await oficina('/cruzadinha/');
   const antes = pg.$('#folhas').innerHTML;
-  await pg.digitar('#op-lista', ['a', 'b', 'c', 'd'].map((x) => `${x.repeat(16)} = dica`).join('\n'));
+  await pg.digitar('#op-lista', ['a', 'b', 'c', 'd'].map(x => `${x.repeat(16)} = dica`).join('\n'));
   await pg.passar(350);
   assert.match(pg.texto('#aviso-folha'), /Nenhuma palavra coube/);
   assert.equal(pg.$('#folhas').innerHTML, antes);

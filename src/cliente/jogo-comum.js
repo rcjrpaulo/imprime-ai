@@ -2,20 +2,42 @@
 // (localStorage) e estado no # do endereço para compartilhar exatamente o mesmo jogo.
 import { novaSemente, dataLocal, sementeDoDia } from '../lib/rng.js';
 import { registrarDia, sequenciaAtual } from '../lib/datas.js';
-import { lerParametros, lerJson, limparSemente, limparSlug, limparCodigo, limparTexto, sequenciaValida, LIMITES } from '../lib/seguro.js';
+import {
+  lerParametros,
+  lerJson,
+  limparSemente,
+  limparSlug,
+  limparCodigo,
+  limparTexto,
+  sequenciaValida,
+  LIMITES,
+} from '../lib/seguro.js';
 
 export const base = document.documentElement.dataset.base || '';
-export const $ = (id) => document.getElementById(id);
+export const $ = id => document.getElementById(id);
 export const lerHash = () => lerParametros(location.hash.slice(1));
 
 export function tempoTexto(segundos) {
-  const m = Math.floor(segundos / 60), s = Math.floor(segundos % 60);
+  const m = Math.floor(segundos / 60),
+    s = Math.floor(segundos % 60);
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
 const guardar = {
-  ler(chave) { try { return lerJson(localStorage.getItem(chave)); } catch { return null; } },
-  gravar(chave, valor) { try { localStorage.setItem(chave, JSON.stringify(valor)); } catch { /* modo privado */ } },
+  ler(chave) {
+    try {
+      return lerJson(localStorage.getItem(chave));
+    } catch {
+      return null;
+    }
+  },
+  gravar(chave, valor) {
+    try {
+      localStorage.setItem(chave, JSON.stringify(valor));
+    } catch {
+      /* modo privado */
+    }
+  },
 };
 export { guardar };
 
@@ -35,22 +57,34 @@ export async function buscarJson(caminho) {
  * @param {(ctx:object)=>any} def.montar desenha o jogo; chama ctx.terminar() no fim
  */
 export function iniciar(def) {
-  const palco = $('palco'), form = $('jogo-opcoes'), fim = $('fim');
-  const elTempo = $('j-tempo'), elInfo = $('j-info'), elSeq = $('j-seq');
+  const palco = $('palco'),
+    form = $('jogo-opcoes'),
+    fim = $('fim');
+  const elTempo = $('j-tempo'),
+    elInfo = $('j-info'),
+    elSeq = $('j-seq');
   const chaveSeq = `imprimeai:sequencia:${def.jogo}`;
-  let estado = null, relogio = null, inicio = 0, rodada = 0;
+  let estado = null,
+    relogio = null,
+    inicio = 0,
+    rodada = 0;
 
   const mostrarSequencia = () => {
     const dias = sequenciaAtual(sequenciaValida(guardar.ler(chaveSeq)), dataLocal());
     elSeq.textContent = dias > 0 ? `Sequência: ${dias} dia${dias === 1 ? '' : 's'}` : '';
   };
 
-  const pararRelogio = () => { clearInterval(relogio); relogio = null; };
+  const pararRelogio = () => {
+    clearInterval(relogio);
+    relogio = null;
+  };
   const ligarRelogio = () => {
     pararRelogio();
     inicio = Date.now();
     elTempo.textContent = '00:00';
-    relogio = setInterval(() => { elTempo.textContent = tempoTexto((Date.now() - inicio) / 1000); }, 500);
+    relogio = setInterval(() => {
+      elTempo.textContent = tempoTexto((Date.now() - inicio) / 1000);
+    }, 500);
   };
 
   async function carregar() {
@@ -80,7 +114,9 @@ export function iniciar(def) {
       }
       if (minha !== rodada) return;
       estado = { modo, opts, semente, terminado: false };
-      document.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));
+      document
+        .querySelectorAll('[data-modo]')
+        .forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));
       if (form) {
         form.hidden = modo !== 'livre';
         for (const campo of form.elements) if (campo.name && campo.name in opts) campo.value = opts[campo.name];
@@ -89,12 +125,25 @@ export function iniciar(def) {
       palco.textContent = '';
       ligarRelogio();
       await def.montar({
-        opts, semente, palco, modo,
+        opts,
+        semente,
+        palco,
+        modo,
         // Um jogo já trocado por outro (rede lenta, resposta pendente) não pode mexer no que está na tela.
         atual: () => minha === rodada,
-        info: (texto) => { if (minha === rodada) elInfo.textContent = texto; },
-        imprimir: (href) => { const a = $('j-imprimir'); if (a) { a.href = href; a.hidden = !href; } },
-        terminar: (detalhe) => { if (minha === rodada) terminar(detalhe); },
+        info: texto => {
+          if (minha === rodada) elInfo.textContent = texto;
+        },
+        imprimir: href => {
+          const a = $('j-imprimir');
+          if (a) {
+            a.href = href;
+            a.hidden = !href;
+          }
+        },
+        terminar: detalhe => {
+          if (minha === rodada) terminar(detalhe);
+        },
         segundos: () => (Date.now() - inicio) / 1000,
       });
     } catch (e) {
@@ -127,27 +176,37 @@ export function iniciar(def) {
     const q = new URLSearchParams();
     const origem = form ? Object.fromEntries(new FormData(form)) : {};
     for (const k of Object.keys(def.padrao)) {
-      const v = k in origem ? origem[k] : (estado && estado.modo === 'livre' ? estado.opts[k] : def.padrao[k]);
+      const v = k in origem ? origem[k] : estado && estado.modo === 'livre' ? estado.opts[k] : def.padrao[k];
       if (v !== '' && v != null) q.set(k, v);
     }
     q.set('s', novaSemente());
     location.hash = q.toString();
   }
 
-  document.querySelectorAll('[data-modo]').forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.modo === 'dia') { history.replaceState(null, '', location.pathname + location.search); carregar(); } else jogoLivre();
-  }));
+  document.querySelectorAll('[data-modo]').forEach(b =>
+    b.addEventListener('click', () => {
+      if (b.dataset.modo === 'dia') {
+        history.replaceState(null, '', location.pathname + location.search);
+        carregar();
+      } else jogoLivre();
+    })
+  );
   if (form) {
     form.addEventListener('change', jogoLivre);
-    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('submit', e => e.preventDefault());
   }
   $('j-novo').addEventListener('click', jogoLivre);
   $('fim-outro').addEventListener('click', jogoLivre);
   $('j-reiniciar').addEventListener('click', carregar);
-  $('fim-copiar').addEventListener('click', async (e) => {
+  $('fim-copiar').addEventListener('click', async e => {
     const b = e.currentTarget;
     const url = estado && estado.modo === 'dia' ? location.href.split('#')[0] : location.href;
-    try { await navigator.clipboard.writeText(url); b.textContent = 'Link copiado!'; } catch { b.textContent = 'Copie o endereço do navegador'; }
+    try {
+      await navigator.clipboard.writeText(url);
+      b.textContent = 'Link copiado!';
+    } catch {
+      b.textContent = 'Copie o endereço do navegador';
+    }
   });
   window.addEventListener('hashchange', carregar);
   carregar();

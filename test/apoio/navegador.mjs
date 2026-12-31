@@ -25,8 +25,15 @@ const BASE = '/imprime-ai';
 const proximaVolta = setImmediate;
 let abas = 0;
 
-const global = (nome, valor) => Object.defineProperty(globalThis, nome, { value: valor, configurable: true, writable: true });
-const bloqueado = (alvo, nome) => Object.defineProperty(alvo, nome, { configurable: true, get() { throw new Error('armazenamento bloqueado'); } });
+const global = (nome, valor) =>
+  Object.defineProperty(globalThis, nome, { value: valor, configurable: true, writable: true });
+const bloqueado = (alvo, nome) =>
+  Object.defineProperty(alvo, nome, {
+    configurable: true,
+    get() {
+      throw new Error('armazenamento bloqueado');
+    },
+  });
 
 /**
  * Abre uma página do site montado.
@@ -42,53 +49,106 @@ export async function abrir(site, caminho, op = {}) {
 
   const estado = { recargas: 0, impressoes: 0, copiados: [], pedidos: [], erros: [] };
   const avisos = new VirtualConsole();
-  avisos.on('jsdomError', (e) => { if (/navigation/i.test(e.message)) estado.recargas += 1; else estado.erros.push(e); });
-  const html = (op.ajustar || ((h) => h))(site.pagina(caminho));
-  const { window } = new JSDOM(html, { url: `${ORIGEM}${BASE}${caminho}${op.hash ? `#${op.hash}` : ''}`, virtualConsole: avisos, pretendToBeVisual: false });
+  avisos.on('jsdomError', e => {
+    if (/navigation/i.test(e.message)) estado.recargas += 1;
+    else estado.erros.push(e);
+  });
+  const html = (op.ajustar || (h => h))(site.pagina(caminho));
+  const { window } = new JSDOM(html, {
+    url: `${ORIGEM}${BASE}${caminho}${op.hash ? `#${op.hash}` : ''}`,
+    virtualConsole: avisos,
+    pretendToBeVisual: false,
+  });
   const { document } = window;
   for (const [k, v] of Object.entries(op.guardado || {})) window.localStorage.setItem(k, v);
   for (const [k, v] of Object.entries(op.cookies || {})) document.cookie = `${k}=${v}; path=/`;
 
   window.Element.prototype.scrollIntoView = () => {};
   window.Element.prototype.setPointerCapture = () => {};
-  window.print = () => { estado.impressoes += 1; };
-  Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async (t) => { if (op.copiar === 'nao') throw new Error('sem permissão'); estado.copiados.push(t); } } });
+  window.print = () => {
+    estado.impressoes += 1;
+  };
+  Object.defineProperty(window.navigator, 'clipboard', {
+    value: {
+      writeText: async t => {
+        if (op.copiar === 'nao') throw new Error('sem permissão');
+        estado.copiados.push(t);
+      },
+    },
+  });
 
   global('window', window);
   for (const nome of ['document', 'location', 'history', 'navigator', 'FormData']) global(nome, window[nome]);
-  for (const nome of ['localStorage', 'sessionStorage']) if (op.semArmazenamento) bloqueado(globalThis, nome); else global(nome, window[nome]);
+  for (const nome of ['localStorage', 'sessionStorage'])
+    if (op.semArmazenamento) bloqueado(globalThis, nome);
+    else global(nome, window[nome]);
   // A "rede" só conhece os arquivos do próprio site montado.
   global('fetch', async (url, opcoes) => {
     estado.pedidos.push(url);
-    if (opcoes?.credentials !== 'omit' || !url.startsWith(`${BASE}/dados/`)) throw new Error(`pedido não esperado: ${url}`);
+    if (opcoes?.credentials !== 'omit' || !url.startsWith(`${BASE}/dados/`))
+      throw new Error(`pedido não esperado: ${url}`);
     const arquivo = join(site.pasta, url.slice(BASE.length));
     return { ok: existsSync(arquivo), json: async () => JSON.parse(readFileSync(arquivo, 'utf8')) };
   });
 
-  const $ = (s) => document.querySelector(s);
+  const $ = s => document.querySelector(s);
   const evento = (alvo, tipo, Classe = 'Event', extra = {}) => {
     const ev = new window[Classe](tipo, { bubbles: true, cancelable: true, ...extra });
     (typeof alvo === 'string' ? $(alvo) : alvo).dispatchEvent(ev);
     return ev;
   };
   const pg = Object.assign(estado, {
-    window, document, $, evento,
-    $$: (s) => [...document.querySelectorAll(s)],
-    texto: (s) => $(s).textContent,
+    window,
+    document,
+    $,
+    evento,
+    $$: s => [...document.querySelectorAll(s)],
+    texto: s => $(s).textContent,
     /** Deixa terminar promessas e tarefas curtas (fetch, hashchange). */
-    async assentar() { for (let i = 0; i < 12; i++) { await new Promise((r) => { proximaVolta(r); }); mock.timers.tick(1); } },
-    async passar(ms) { mock.timers.tick(ms); await pg.assentar(); },
-    async importar(arquivo) { await import(`${CLIENTE}${arquivo}?aba=${aba}`); await pg.assentar(); return pg; },
-    async clicar(alvo) { const el = typeof alvo === 'string' ? $(alvo) : alvo; if (!el) throw new Error(`não achei ${alvo}`); el.click(); await pg.assentar(); },
-    async digitar(alvo, valor, tipo = 'input') { const el = typeof alvo === 'string' ? $(alvo) : alvo; el.value = valor; evento(el, tipo); await pg.assentar(); },
+    async assentar() {
+      for (let i = 0; i < 12; i++) {
+        await new Promise(r => {
+          proximaVolta(r);
+        });
+        mock.timers.tick(1);
+      }
+    },
+    async passar(ms) {
+      mock.timers.tick(ms);
+      await pg.assentar();
+    },
+    async importar(arquivo) {
+      await import(`${CLIENTE}${arquivo}?aba=${aba}`);
+      await pg.assentar();
+      return pg;
+    },
+    async clicar(alvo) {
+      const el = typeof alvo === 'string' ? $(alvo) : alvo;
+      if (!el) throw new Error(`não achei ${alvo}`);
+      el.click();
+      await pg.assentar();
+    },
+    async digitar(alvo, valor, tipo = 'input') {
+      const el = typeof alvo === 'string' ? $(alvo) : alvo;
+      el.value = valor;
+      evento(el, tipo);
+      await pg.assentar();
+    },
     tecla: (alvo, key) => evento(alvo, 'keydown', 'KeyboardEvent', { key }),
-    ponteiro: (alvo, tipo, x, y, extra = {}) => evento(alvo, tipo, 'PointerEvent', { clientX: x, clientY: y, pointerId: 1, ...extra }),
+    ponteiro: (alvo, tipo, x, y, extra = {}) =>
+      evento(alvo, tipo, 'PointerEvent', { clientX: x, clientY: y, pointerId: 1, ...extra }),
     /** O jsdom não calcula tamanhos: diz ao elemento onde ele "está" na tela. */
-    posicionar(alvo, width, height) { (typeof alvo === 'string' ? $(alvo) : alvo).getBoundingClientRect = () => ({ left: 0, top: 0, width, height }); },
-    async irPara(hash) { window.location.hash = hash; await pg.assentar(); },
+    posicionar(alvo, width, height) {
+      (typeof alvo === 'string' ? $(alvo) : alvo).getBoundingClientRect = () => ({ left: 0, top: 0, width, height });
+    },
+    async irPara(hash) {
+      window.location.hash = hash;
+      await pg.assentar();
+    },
     hash: () => Object.fromEntries(new URLSearchParams(window.location.hash.slice(1))),
-    guardado: (chave) => JSON.parse(window.localStorage.getItem(chave)),
-    scriptsExternos: () => [...document.querySelectorAll('script[src]')].map((s) => s.src).filter((s) => !s.startsWith(ORIGEM)),
+    guardado: chave => JSON.parse(window.localStorage.getItem(chave)),
+    scriptsExternos: () =>
+      [...document.querySelectorAll('script[src]')].map(s => s.src).filter(s => !s.startsWith(ORIGEM)),
   });
   return pg;
 }

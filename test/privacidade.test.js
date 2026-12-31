@@ -14,10 +14,19 @@ const CHAVE = 'imprimeai:consentimento';
 const escolha = (anuncios, estatisticas) => ({ [CHAVE]: JSON.stringify({ v: 1, anuncios, estatisticas }) });
 const GTAG = 'https://www.googletagmanager.com/gtag/js?id=G-ABCDE12345';
 const ADS = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456';
-const NEGADO = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
+const NEGADO = {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+};
 const pagina = async (site = ligado, op = {}, caminho = '/') => (await abrir(site, caminho, op)).importar('site.js');
-const consentido = (pg) => [...pg.window.dataLayer].map((x) => [...x]).filter((x) => x[0] === 'consent').at(-1)[2];
-const marcadas = (pg) => pg.$$('#cookies input').map((i) => i.checked);
+const consentido = pg =>
+  [...pg.window.dataLayer]
+    .map(x => [...x])
+    .filter(x => x[0] === 'consent')
+    .at(-1)[2];
+const marcadas = pg => pg.$$('#cookies input').map(i => i.checked);
 
 test('configuração padrão: nenhum script de fora, nenhum dataLayer, nada guardado', async () => {
   const pg = await pagina(desligado);
@@ -68,13 +77,21 @@ test('salvar só estatísticas: carrega só o Analytics, com IP anonimizado', as
   pg.$('[data-consentir="estatisticas"]').checked = true;
   await pg.clicar('[data-salvar]');
   assert.deepEqual(pg.scriptsExternos(), [GTAG]);
-  const config = [...pg.window.dataLayer].map((x) => [...x]).find((x) => x[0] === 'config');
-  assert.deepEqual(config, ['config', 'G-ABCDE12345', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false }]);
+  const config = [...pg.window.dataLayer].map(x => [...x]).find(x => x[0] === 'config');
+  assert.deepEqual(config, [
+    'config',
+    'G-ABCDE12345',
+    { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false },
+  ]);
   assert.equal(pg.$('.ad-slot').hidden, true);
 });
 
 test('retirar o consentimento: apaga os cookies do Google e recarrega; os outros cookies ficam', async () => {
-  for (const [antes, clique] of [[escolha(true, true), '[data-recusar]'], [escolha(false, true), '[data-recusar]'], [escolha(true, false), '[data-recusar]']]) {
+  for (const [antes, clique] of [
+    [escolha(true, true), '[data-recusar]'],
+    [escolha(false, true), '[data-recusar]'],
+    [escolha(true, false), '[data-recusar]'],
+  ]) {
     const pg = await pagina(ligado, { guardado: antes, cookies: { _ga: '1', __gads: '2', outro: '3' } });
     await pg.clicar('footer [data-preferencias]');
     await pg.clicar(clique);
@@ -90,7 +107,10 @@ test('retirar o consentimento: apaga os cookies do Google e recarrega; os outros
 
 test('só um dos serviços configurado: pergunta apenas sobre ele', async () => {
   const ga = await pagina(soGa);
-  assert.deepEqual(ga.$$('#cookies input').map((i) => i.dataset.consentir), ['estatisticas']);
+  assert.deepEqual(
+    ga.$$('#cookies input').map(i => i.dataset.consentir),
+    ['estatisticas']
+  );
   await ga.clicar('[data-salvar]');
   assert.deepEqual(ga.scriptsExternos(), []);
   await ga.clicar('footer [data-preferencias]');
@@ -106,7 +126,11 @@ test('só um dos serviços configurado: pergunta apenas sobre ele', async () => 
 });
 
 test('escolha adulterada ou armazenamento bloqueado valem como "sem escolha"', async () => {
-  for (const op of [{ guardado: { [CHAVE]: '{"v":1,"anuncios":"sim","estatisticas":true}' } }, { guardado: { [CHAVE]: '{{{' } }, { semArmazenamento: true }]) {
+  for (const op of [
+    { guardado: { [CHAVE]: '{"v":1,"anuncios":"sim","estatisticas":true}' } },
+    { guardado: { [CHAVE]: '{{{' } },
+    { semArmazenamento: true },
+  ]) {
     const pg = await pagina(ligado, op);
     assert.equal(pg.$('#cookies').hidden, false);
     assert.deepEqual(pg.scriptsExternos(), []);
@@ -116,16 +140,26 @@ test('escolha adulterada ou armazenamento bloqueado valem como "sem escolha"', a
 });
 
 test('identificador adulterado na configuração da página não carrega script', async () => {
-  const ajustar = (h) => h.replace('"adsense":"ca-pub-1234567890123456","ga4":"G-ABCDE12345"', '"adsense":"x&y=//mau.example","ga4":"G-1/../x"');
+  const ajustar = h =>
+    h.replace(
+      '"adsense":"ca-pub-1234567890123456","ga4":"G-ABCDE12345"',
+      '"adsense":"x&y=//mau.example","ga4":"G-1/../x"'
+    );
   const pg = await pagina(ligado, { ajustar, guardado: escolha(true, true) });
   assert.deepEqual(pg.scriptsExternos(), []);
   assert.equal(pg.window.dataLayer, undefined);
-  const sem = await pagina(ligado, { ajustar: (h) => h.replace(/<script type="application\/json" id="site-config">.*?<\/script>/, '') });
+  const sem = await pagina(ligado, {
+    ajustar: h => h.replace(/<script type="application\/json" id="site-config">.*?<\/script>/, ''),
+  });
   assert.deepEqual(sem.scriptsExternos(), []);
 });
 
 test('apagar meus dados: só o que é deste site, com a contagem certa', async () => {
-  const pg = await pagina(desligado, { guardado: { 'imprimeai:gabarito': '0', 'cdz:progresso': '{}' }, cookies: { _gid: '1' } }, '/privacidade/');
+  const pg = await pagina(
+    desligado,
+    { guardado: { 'imprimeai:gabarito': '0', 'cdz:progresso': '{}' }, cookies: { _gid: '1' } },
+    '/privacidade/'
+  );
   await pg.clicar('[data-apagar-dados]');
   assert.equal(pg.texto('#apagar-resultado'), 'Pronto: 1 item apagado deste aparelho.');
   assert.equal(pg.window.localStorage.getItem('cdz:progresso'), '{}', 'outro site no mesmo endereço não é afetado');
@@ -145,7 +179,11 @@ test('apagar meus dados com serviços ligados recarrega; bloqueado ou sem lugar 
   const bloq = await pagina(desligado, { semArmazenamento: true }, '/privacidade/');
   await bloq.clicar('[data-apagar-dados]');
   assert.match(bloq.texto('#apagar-resultado'), /Não havia nada/);
-  const semSaida = await pagina(desligado, { guardado: { 'imprimeai:a': '1' }, ajustar: (h) => h.replace(' aria-controls="apagar-resultado"', '') }, '/privacidade/');
+  const semSaida = await pagina(
+    desligado,
+    { guardado: { 'imprimeai:a': '1' }, ajustar: h => h.replace(' aria-controls="apagar-resultado"', '') },
+    '/privacidade/'
+  );
   await semSaida.clicar('[data-apagar-dados]');
   assert.equal(semSaida.window.localStorage.length, 0);
 });
@@ -154,8 +192,17 @@ test('sequência do desafio do dia na capa: feito hoje, para manter, perdida e n
   const seq = (ultimo, dias) => JSON.stringify({ ultimo, dias, melhor: dias });
   const pg = await pagina(desligado, {
     agora: '2026-12-30T10:00:00',
-    guardado: { 'imprimeai:sequencia:sudoku': seq('2026-12-30', 3), 'imprimeai:sequencia:labirinto': seq('2026-12-29', 1), 'imprimeai:sequencia:cruzadinha': seq('2026-12-29', 2), 'imprimeai:sequencia:tabuada': seq('2026-12-01', 9) },
-    ajustar: (h) => h.replace('</main>', '<i data-seq-jogo="../x">intacto</i><i data-seq-jogo="labirinto" id="lab"></i><i data-seq-jogo="cruzadinha" id="cruz"></i><i data-seq-jogo="sudoku" id="sud"></i><i data-seq-jogo="tabuada" id="tab">antes</i></main>'),
+    guardado: {
+      'imprimeai:sequencia:sudoku': seq('2026-12-30', 3),
+      'imprimeai:sequencia:labirinto': seq('2026-12-29', 1),
+      'imprimeai:sequencia:cruzadinha': seq('2026-12-29', 2),
+      'imprimeai:sequencia:tabuada': seq('2026-12-01', 9),
+    },
+    ajustar: h =>
+      h.replace(
+        '</main>',
+        '<i data-seq-jogo="../x">intacto</i><i data-seq-jogo="labirinto" id="lab"></i><i data-seq-jogo="cruzadinha" id="cruz"></i><i data-seq-jogo="sudoku" id="sud"></i><i data-seq-jogo="tabuada" id="tab">antes</i></main>'
+      ),
   });
   assert.equal(pg.texto('[data-seq-jogo="../x"]'), 'intacto');
   assert.equal(pg.texto('#sud'), 'Feito hoje ✓ · 3 dias seguidos');

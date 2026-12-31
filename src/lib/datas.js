@@ -2,12 +2,20 @@
 
 /** Domingo de Páscoa pelo algoritmo de Meeus/Jones/Butcher (calendário gregoriano). */
 export function pascoa(ano) {
-  const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100;
-  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
-  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const a = ano % 19,
+    b = Math.floor(ano / 100),
+    c = ano % 100;
+  const d = Math.floor(b / 4),
+    e = b % 4,
+    f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3),
+    h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4),
+    k = c % 4,
+    l = (32 + 2 * e + 2 * i - h - k) % 7;
   const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1;
+  const mes = Math.floor((h + l - 7 * m + 114) / 31),
+    dia = ((h + l - 7 * m + 114) % 31) + 1;
   return new Date(ano, mes - 1, dia);
 }
 
@@ -32,13 +40,29 @@ export function proximaOcorrencia(regra, hoje = new Date()) {
   return esteAno >= base ? esteAno : dataDaRegra(regra, base.getFullYear() + 1);
 }
 
-const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const MESES = [
+  'janeiro',
+  'fevereiro',
+  'março',
+  'abril',
+  'maio',
+  'junho',
+  'julho',
+  'agosto',
+  'setembro',
+  'outubro',
+  'novembro',
+  'dezembro',
+];
 export function porExtenso(data, comAno = true) {
   const dia = data.getDate() === 1 ? '1º' : String(data.getDate());
   return `${dia} de ${MESES[data.getMonth()]}${comAno ? ' de ' + data.getFullYear() : ''}`;
 }
 
-const dia = (texto) => { const [a, m, d] = texto.split('-').map(Number); return Date.UTC(a, m - 1, d) / 86400000; };
+const dia = texto => {
+  const [a, m, d] = texto.split('-').map(Number);
+  return Date.UTC(a, m - 1, d) / 86400000;
+};
 
 /**
  * Atualiza a sequência de dias seguidos do desafio diário.

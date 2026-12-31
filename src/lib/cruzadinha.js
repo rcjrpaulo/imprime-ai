@@ -11,11 +11,13 @@ function tentarMontar(itens, rng, maxColunas) {
   const ler = (l, c) => celulas.get(chaveCel(l, c));
 
   const valida = (chave, l, c, horizontal) => {
-    const dl = horizontal ? 0 : 1, dc = horizontal ? 1 : 0;
+    const dl = horizontal ? 0 : 1,
+      dc = horizontal ? 1 : 0;
     if (ler(l - dl, c - dc) || ler(l + dl * chave.length, c + dc * chave.length)) return -1;
     let cruzamentos = 0;
     for (let i = 0; i < chave.length; i++) {
-      const cl = l + dl * i, cc = c + dc * i;
+      const cl = l + dl * i,
+        cc = c + dc * i;
       const atual = ler(cl, cc);
       if (atual) {
         if (atual.letra !== chave[i]) return -1;
@@ -29,20 +31,25 @@ function tentarMontar(itens, rng, maxColunas) {
   };
 
   const gravar = (item, l, c, horizontal) => {
-    const dl = horizontal ? 0 : 1, dc = horizontal ? 1 : 0;
+    const dl = horizontal ? 0 : 1,
+      dc = horizontal ? 1 : 0;
     for (let i = 0; i < item.chave.length; i++) {
       const k = chaveCel(l + dl * i, c + dc * i);
       const atual = celulas.get(k) || { letra: item.chave[i], h: false, v: false };
-      if (horizontal) atual.h = true; else atual.v = true;
+      if (horizontal) atual.h = true;
+      else atual.v = true;
       celulas.set(k, atual);
     }
-    const fl = l + dl * (item.chave.length - 1), fc = c + dc * (item.chave.length - 1);
-    limites.l0 = Math.min(limites.l0, l); limites.l1 = Math.max(limites.l1, fl);
-    limites.c0 = Math.min(limites.c0, c); limites.c1 = Math.max(limites.c1, fc);
+    const fl = l + dl * (item.chave.length - 1),
+      fc = c + dc * (item.chave.length - 1);
+    limites.l0 = Math.min(limites.l0, l);
+    limites.l1 = Math.max(limites.l1, fl);
+    limites.c0 = Math.min(limites.c0, c);
+    limites.c1 = Math.max(limites.c1, fc);
     colocadas.push({ ...item, l, c, horizontal });
   };
 
-  const opcoes = (item) => {
+  const opcoes = item => {
     const lista = [];
     for (const p of colocadas) {
       for (let i = 0; i < p.chave.length; i++) {
@@ -74,7 +81,10 @@ function tentarMontar(itens, rng, maxColunas) {
     const sobra = [];
     for (const item of pendentes) {
       const ops = opcoes(item);
-      if (!ops.length) { sobra.push(item); continue; }
+      if (!ops.length) {
+        sobra.push(item);
+        continue;
+      }
       ops.sort((a, b) => b.nota - a.nota);
       gravar(item, ops[0].l, ops[0].c, ops[0].horizontal);
       progresso = true;
@@ -108,11 +118,16 @@ export function gerarCruzadinha({ itens, semente = 'a', maxPalavras = 12, maxCol
   let melhor = null;
   for (let t = 0; t < tentativas; t++) {
     // Primeira tentativa: maiores primeiro. Demais: ordem embaralhada com leve preferência pelas maiores.
-    const ordem = t === 0
-      ? escolhidos.slice().sort((a, b) => b.chave.length - a.chave.length)
-      : escolhidos.map((it) => ({ it, peso: it.chave.length + rng.prox() * 6 })).sort((a, b) => b.peso - a.peso).map((x) => x.it);
+    const ordem =
+      t === 0
+        ? escolhidos.slice().sort((a, b) => b.chave.length - a.chave.length)
+        : escolhidos
+            .map(it => ({ it, peso: it.chave.length + rng.prox() * 6 }))
+            .sort((a, b) => b.peso - a.peso)
+            .map(x => x.it);
     const r = tentarMontar(ordem, rng, maxColunas);
-    const largura = r.limites.c1 - r.limites.c0 + 1, altura = r.limites.l1 - r.limites.l0 + 1;
+    const largura = r.limites.c1 - r.limites.c0 + 1,
+      altura = r.limites.l1 - r.limites.l0 + 1;
     const nota = r.colocadas.length * 1000 - largura * altura - Math.max(0, largura - altura) * 4;
     if (!melhor || nota > melhor.nota) melhor = { ...r, nota, largura, altura };
   }
@@ -121,7 +136,8 @@ export function gerarCruzadinha({ itens, semente = 'a', maxPalavras = 12, maxCol
   const celulas = Array.from({ length: altura }, () => Array(largura).fill(null));
   for (const p of melhor.colocadas) {
     for (let i = 0; i < p.chave.length; i++) {
-      const l = p.l - limites.l0 + (p.horizontal ? 0 : i), c = p.c - limites.c0 + (p.horizontal ? i : 0);
+      const l = p.l - limites.l0 + (p.horizontal ? 0 : i),
+        c = p.c - limites.c0 + (p.horizontal ? i : 0);
       celulas[l][c] = celulas[l][c] || { letra: p.chave[i] };
     }
   }
@@ -133,14 +149,24 @@ export function gerarCruzadinha({ itens, semente = 'a', maxPalavras = 12, maxCol
     inicio.get(k).push(p);
   }
   let numero = 0;
-  const horizontais = [], verticais = [];
+  const horizontais = [],
+    verticais = [];
   for (const k of [...inicio.keys()].sort((a, b) => a - b)) {
     numero++;
-    const l = Math.floor(k / 1000), c = k % 1000;
+    const l = Math.floor(k / 1000),
+      c = k % 1000;
     celulas[l][c].numero = numero;
     for (const p of inicio.get(k)) {
-      (p.horizontal ? horizontais : verticais).push({ numero, dica: p.dica, texto: p.texto, chave: p.chave, l, c, tamanho: p.chave.length });
+      (p.horizontal ? horizontais : verticais).push({
+        numero,
+        dica: p.dica,
+        texto: p.texto,
+        chave: p.chave,
+        l,
+        c,
+        tamanho: p.chave.length,
+      });
     }
   }
-  return { linhas: altura, colunas: largura, celulas, horizontais, verticais, fora: melhor.fora.map((f) => f.texto) };
+  return { linhas: altura, colunas: largura, celulas, horizontais, verticais, fora: melhor.fora.map(f => f.texto) };
 }

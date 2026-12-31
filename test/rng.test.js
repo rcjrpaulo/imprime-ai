@@ -4,16 +4,27 @@ import { criarRng, novaSemente, sementeDaPagina, sementeDoDia, dataLocal, hashTe
 import { semAcento, chavePalavra, separarLista, separarDicas, escapar } from '../src/lib/texto.js';
 
 test('mesma semente gera a mesma sequência', () => {
-  const a = criarRng('abc'), b = criarRng('abc'), c = criarRng('abd');
+  const a = criarRng('abc'),
+    b = criarRng('abc'),
+    c = criarRng('abd');
   const sa = Array.from({ length: 20 }, () => a.prox());
-  assert.deepEqual(sa, Array.from({ length: 20 }, () => b.prox()));
-  assert.notDeepEqual(sa, Array.from({ length: 20 }, () => c.prox()));
-  assert.ok(sa.every((v) => v >= 0 && v < 1));
+  assert.deepEqual(
+    sa,
+    Array.from({ length: 20 }, () => b.prox())
+  );
+  assert.notDeepEqual(
+    sa,
+    Array.from({ length: 20 }, () => c.prox())
+  );
+  assert.ok(sa.every(v => v >= 0 && v < 1));
 });
 
 test('entre() respeita os limites e embaralhar() preserva os itens', () => {
   const r = criarRng('x');
-  for (let i = 0; i < 500; i++) { const v = r.entre(3, 7); assert.ok(v >= 3 && v <= 7); }
+  for (let i = 0; i < 500; i++) {
+    const v = r.entre(3, 7);
+    assert.ok(v >= 3 && v <= 7);
+  }
   const lista = [1, 2, 3, 4, 5, 6, 7, 8];
   const emb = r.embaralhar(lista);
   assert.deepEqual(emb.slice().sort(), lista);
@@ -42,6 +53,9 @@ test('texto: acentos, chave de palavra e listas do usuário', () => {
   assert.equal(chavePalavra('guarda-chuva'), 'GUARDACHUVA');
   assert.equal(chavePalavra('maçã'), 'MAÇA');
   assert.deepEqual(separarLista('gato, cão;  pato\n\nrato'), ['gato', 'cão', 'pato', 'rato']);
-  assert.deepEqual(separarDicas('gato = mia\ninválida\ncão: late'), [{ palavra: 'gato', dica: 'mia' }, { palavra: 'cão', dica: 'late' }]);
+  assert.deepEqual(separarDicas('gato = mia\ninválida\ncão: late'), [
+    { palavra: 'gato', dica: 'mia' },
+    { palavra: 'cão', dica: 'late' },
+  ]);
   assert.equal(escapar('<a href="x">&'), '&lt;a href=&quot;x&quot;&gt;&amp;');
 });

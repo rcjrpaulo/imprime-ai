@@ -4,9 +4,20 @@ import { existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const CANDIDATOS = [process.env.CHROME_PATH, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'];
-export const CHROME = CANDIDATOS.find((c) => c && existsSync(c));
-if (!CHROME) { console.error('Chrome não encontrado. Defina CHROME_PATH com o caminho do executável.'); process.exit(1); }
+const CANDIDATOS = [
+  process.env.CHROME_PATH,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+];
+export const CHROME = CANDIDATOS.find(c => c && existsSync(c));
+if (!CHROME) {
+  console.error('Chrome não encontrado. Defina CHROME_PATH com o caminho do executável.');
+  process.exit(1);
+}
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 export function pastaTemporaria(nome) {

@@ -22,17 +22,17 @@ export function criarRng(semente) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-  const int = (n) => Math.floor(prox() * n);
+  const int = n => Math.floor(prox() * n);
   return {
     prox,
     /** inteiro em [0, n) */
     int,
     /** inteiro em [min, max] (inclusive) */
     entre: (min, max) => min + int(max - min + 1),
-    escolher: (lista) => lista[int(lista.length)],
-    chance: (p) => prox() < p,
+    escolher: lista => lista[int(lista.length)],
+    chance: p => prox() < p,
     /** devolve uma cópia embaralhada (Fisher-Yates) */
-    embaralhar: (lista) => {
+    embaralhar: lista => {
       const r = lista.slice();
       for (let i = r.length - 1; i > 0; i--) {
         const j = int(i + 1);
@@ -60,7 +60,7 @@ export function sementeDaPagina(caminho) {
 
 /** Data local no formato AAAA-MM-DD. */
 export function dataLocal(d = new Date()) {
-  const p = (n) => String(n).padStart(2, '0');
+  const p = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 

@@ -9,27 +9,72 @@ import { CHROME, pastaTemporaria } from './navegador.mjs';
 import { criarServidor } from './servidor.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = join(RAIZ, 'dist'), PINS = join(RAIZ, 'pins');
-if (!existsSync(join(DIST, 'sitemap.xml'))) { console.error('Rode "npm run build" antes.'); process.exit(1); }
+const DIST = join(RAIZ, 'dist'),
+  PINS = join(RAIZ, 'pins');
+if (!existsSync(join(DIST, 'sitemap.xml'))) {
+  console.error('Rode "npm run build" antes.');
+  process.exit(1);
+}
 const config = JSON.parse(readFileSync(join(RAIZ, 'site.config.json'), 'utf8'));
-const arg = (nome, padrao) => { const a = process.argv.find((x) => x.startsWith(`--${nome}=`)); return a ? a.split('=')[1] : padrao; };
-const limite = Number(arg('limite', '0')), filtro = arg('filtro', ''), pular = Number(arg('pular', '0'));
+const arg = (nome, padrao) => {
+  const a = process.argv.find(x => x.startsWith(`--${nome}=`));
+  return a ? a.split('=')[1] : padrao;
+};
+const limite = Number(arg('limite', '0')),
+  filtro = arg('filtro', ''),
+  pular = Number(arg('pular', '0'));
 
-const CORES = { caca: '#e4572e', cruz: '#2f6fb7', sudoku: '#7a58c7', lab: '#2f9e6e', contas: '#d9488b', tab: '#b97f00', cali: '#0f8a94', bingo: '#c0392b', alfa: '#5c8a14' };
-const PAINEIS = { 'caca-palavras': 'Caça-palavras para imprimir', cruzadinha: 'Cruzadinhas para imprimir', sudoku: 'Sudoku para imprimir', labirinto: 'Labirintos para imprimir', continhas: 'Continhas e matemática', tabuada: 'Tabuada', caligrafia: 'Caligrafia e alfabetização', bingo: 'Bingo para imprimir', alfabetizacao: 'Caligrafia e alfabetização', 'datas-comemorativas': 'Datas comemorativas', atividades: 'Atividades por ano escolar' };
-const texto = (t) => t.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const csv = (v) => `"${String(v).replace(/"/g, '""')}"`;
-const fonte = (arq) => readFileSync(join(RAIZ, 'vendor/fontes', arq)).toString('base64');
+const CORES = {
+  caca: '#e4572e',
+  cruz: '#2f6fb7',
+  sudoku: '#7a58c7',
+  lab: '#2f9e6e',
+  contas: '#d9488b',
+  tab: '#b97f00',
+  cali: '#0f8a94',
+  bingo: '#c0392b',
+  alfa: '#5c8a14',
+};
+const PAINEIS = {
+  'caca-palavras': 'Caça-palavras para imprimir',
+  cruzadinha: 'Cruzadinhas para imprimir',
+  sudoku: 'Sudoku para imprimir',
+  labirinto: 'Labirintos para imprimir',
+  continhas: 'Continhas e matemática',
+  tabuada: 'Tabuada',
+  caligrafia: 'Caligrafia e alfabetização',
+  bingo: 'Bingo para imprimir',
+  alfabetizacao: 'Caligrafia e alfabetização',
+  'datas-comemorativas': 'Datas comemorativas',
+  atividades: 'Atividades por ano escolar',
+};
+const texto = t =>
+  t
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const csv = v => `"${String(v).replace(/"/g, '""')}"`;
+const fonte = arq => readFileSync(join(RAIZ, 'vendor/fontes', arq)).toString('base64');
 
 // Páginas com folha (as que carregam o gerador), na ordem do sitemap
-const caminhos = [...readFileSync(join(DIST, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].slice(config.baseUrl.length));
+const caminhos = [...readFileSync(join(DIST, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m =>
+  m[1].slice(config.baseUrl.length)
+);
 const alvos = [];
 for (const caminho of caminhos) {
   if (filtro && !caminho.includes(filtro)) continue;
   const html = readFileSync(join(DIST, caminho, 'index.html'), 'utf8');
   if (!html.includes('id="dados-atividade"')) continue;
-  alvos.push({ caminho, titulo: texto(html.match(/<h1>([^<]*)<\/h1>/)[1]), descricao: texto(html.match(/<meta name="description" content="([^"]*)">/)[1]), cor: CORES[(html.match(/<body class="[^"]*cor-([a-z]+)/) || [])[1]] || CORES.caca, gabarito: html.includes('class="folha gabarito') });
+  alvos.push({
+    caminho,
+    titulo: texto(html.match(/<h1>([^<]*)<\/h1>/)[1]),
+    descricao: texto(html.match(/<meta name="description" content="([^"]*)">/)[1]),
+    cor: CORES[(html.match(/<body class="[^"]*cor-([a-z]+)/) || [])[1]] || CORES.caca,
+    gabarito: html.includes('class="folha gabarito'),
+  });
 }
 const lote = alvos.slice(pular, limite ? pular + limite : undefined);
 console.log(`${alvos.length} páginas com folha; gerando ${lote.length} pin(s) em ${PINS}`);
@@ -38,7 +83,12 @@ mkdirSync(PINS, { recursive: true });
 const servidor = criarServidor();
 await new Promise((res, rej) => servidor.once('error', rej).listen(0, '127.0.0.1', res));
 const base = `http://127.0.0.1:${servidor.address().port}${config.basePath}`;
-const navegador = await puppeteer.launch({ executablePath: CHROME, headless: true, userDataDir: pastaTemporaria('perfil-pins'), args: ['--disable-gpu'] });
+const navegador = await puppeteer.launch({
+  executablePath: CHROME,
+  headless: true,
+  userDataDir: pastaTemporaria('perfil-pins'),
+  args: ['--disable-gpu'],
+});
 const linhas = [['titulo', 'descricao', 'link', 'imagem', 'painel_sugerido'].map(csv).join(',')];
 try {
   const pagina = await navegador.newPage();
@@ -73,12 +123,22 @@ h1{font-weight:700;line-height:1.04;margin-top:22px;letter-spacing:-.01em;text-s
     await pagina.evaluate(() => document.fonts.ready);
     const nome = `${alvo.caminho.replace(/^\/|\/$/g, '').replace(/\//g, '--')}.png`;
     await pagina.screenshot({ path: join(PINS, nome), clip: { x: 0, y: 0, width: 1000, height: 1500 } });
-    linhas.push([alvo.titulo, alvo.descricao, config.baseUrl + alvo.caminho, nome, PAINEIS[alvo.caminho.split('/')[1]] || 'Atividades para imprimir'].map(csv).join(','));
+    linhas.push(
+      [
+        alvo.titulo,
+        alvo.descricao,
+        config.baseUrl + alvo.caminho,
+        nome,
+        PAINEIS[alvo.caminho.split('/')[1]] || 'Atividades para imprimir',
+      ]
+        .map(csv)
+        .join(',')
+    );
     if (++feitos % 25 === 0) console.log(`  ${feitos}/${lote.length}`);
   }
 } finally {
   await navegador.close();
-  await new Promise((r) => servidor.close(r));
+  await new Promise(r => servidor.close(r));
 }
 writeFileSync(join(PINS, 'pins.csv'), '\ufeff' + linhas.join('\r\n') + '\r\n');
 console.log(`Pronto: ${linhas.length - 1} imagem(ns) e pins/pins.csv.`);

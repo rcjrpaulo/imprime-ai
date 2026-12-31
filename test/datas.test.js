@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pascoa, dataDaRegra, proximaOcorrencia, porExtenso, registrarDia, sequenciaAtual } from '../src/lib/datas.js';
 
-const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const iso = d =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 test('Páscoa em anos conhecidos', () => {
   assert.equal(iso(pascoa(2024)), '2024-03-31');

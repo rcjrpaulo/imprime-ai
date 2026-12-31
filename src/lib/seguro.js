@@ -54,7 +54,11 @@ export function lerParametros(texto, { maxChaves = 16, maxTamanho = 8000 } = {})
 /** JSON vindo do localStorage: nunca lança erro. */
 export function lerJson(texto) {
   if (typeof texto !== 'string' || texto.length > 20000) return null;
-  try { return JSON.parse(texto); } catch { return null; }
+  try {
+    return JSON.parse(texto);
+  } catch {
+    return null;
+  }
 }
 
 /** Sequência de dias guardada no aparelho: devolve um objeto novo e limpo, ou null. */
@@ -62,7 +66,7 @@ export function sequenciaValida(estado) {
   if (!estado || typeof estado !== 'object' || Array.isArray(estado)) return null;
   const ultimo = Object.hasOwn(estado, 'ultimo') ? estado.ultimo : null;
   if (typeof ultimo !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(ultimo)) return null;
-  const inteiro = (v) => (Number.isInteger(v) && v >= 0 && v < 100000 ? v : 0);
+  const inteiro = v => (Number.isInteger(v) && v >= 0 && v < 100000 ? v : 0);
   const dias = inteiro(Object.hasOwn(estado, 'dias') ? estado.dias : 0);
   const melhor = Math.max(dias, inteiro(Object.hasOwn(estado, 'melhor') ? estado.melhor : 0));
   return { ultimo, dias, melhor };
@@ -76,8 +80,8 @@ export function consentimentoValido(estado) {
 }
 
 /** Identificadores do Google aceitos na configuração (evita injetar endereço arbitrário de script). */
-export const idAdsenseValido = (v) => typeof v === 'string' && /^ca-pub-\d{10,20}$/.test(v);
-export const idGa4Valido = (v) => typeof v === 'string' && /^G-[A-Z0-9]{4,20}$/.test(v);
+export const idAdsenseValido = v => typeof v === 'string' && /^ca-pub-\d{10,20}$/.test(v);
+export const idGa4Valido = v => typeof v === 'string' && /^G-[A-Z0-9]{4,20}$/.test(v);
 
 /** Só aceita endereço http(s) absoluto (links de afiliado da configuração). */
 export function urlExternaSegura(valor) {
@@ -85,5 +89,7 @@ export function urlExternaSegura(valor) {
   try {
     const u = new URL(valor);
     return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
-  } catch { return ''; }
+  } catch {
+    return '';
+  }
 }

@@ -4,7 +4,12 @@ import puppeteer from 'puppeteer-core';
 import { CHROME, pastaTemporaria } from './navegador.mjs';
 
 const [saida, base, ...caminhos] = process.argv.slice(2);
-const navegador = await puppeteer.launch({ executablePath: CHROME, headless: true, userDataDir: pastaTemporaria('perfil-captura'), args: ['--disable-gpu'] });
+const navegador = await puppeteer.launch({
+  executablePath: CHROME,
+  headless: true,
+  userDataDir: pastaTemporaria('perfil-captura'),
+  args: ['--disable-gpu'],
+});
 try {
   const pagina = await navegador.newPage();
   await pagina.setViewport({ width: 1500, height: 1000 });
@@ -15,13 +20,20 @@ try {
     await pagina.goto(base + caminho, { waitUntil: 'networkidle0' });
     await pagina.evaluate(() => document.fonts.ready);
     const folhas = await pagina.$$('.folha');
-    if (!folhas[Number(n)]) { console.error(`sem folha ${n} em ${caminho}`); continue; }
+    if (!folhas[Number(n)]) {
+      console.error(`sem folha ${n} em ${caminho}`);
+      continue;
+    }
     imagens.push(await folhas[Number(n)].screenshot({ encoding: 'base64' }));
   }
   const colunas = imagens.length > 1 ? 2 : 1;
   await pagina.setViewport({ width: 770 * colunas, height: 1100 });
   await pagina.goto('about:blank'); // sai do site: a CSP dele bloquearia o estilo embutido desta montagem
-  await pagina.setContent(`<body style="margin:0;background:#888;display:grid;grid-template-columns:repeat(${colunas},1fr);gap:8px;padding:8px">${imagens.map((i) => `<img style="width:100%;display:block" src="data:image/png;base64,${i}">`).join('')}</body>`);
+  await pagina.setContent(
+    `<body style="margin:0;background:#888;display:grid;grid-template-columns:repeat(${colunas},1fr);gap:8px;padding:8px">${imagens.map(i => `<img style="width:100%;display:block" src="data:image/png;base64,${i}">`).join('')}</body>`
+  );
   await pagina.screenshot({ path: saida, fullPage: true });
   console.log(saida);
-} finally { await navegador.close(); }
+} finally {
+  await navegador.close();
+}

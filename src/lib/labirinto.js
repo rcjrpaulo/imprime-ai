@@ -1,7 +1,10 @@
 // Gerador de labirinto "perfeito" (um único caminho entre quaisquer duas casas).
 import { criarRng } from './rng.js';
 
-export const N = 1, L = 2, S = 4, O = 8; // passagens abertas de cada casa (norte, leste, sul, oeste)
+export const N = 1,
+  L = 2,
+  S = 4,
+  O = 8; // passagens abertas de cada casa (norte, leste, sul, oeste)
 const MOV = [
   { bit: N, dl: -1, dc: 0, oposto: S },
   { bit: L, dl: 0, dc: 1, oposto: O },
@@ -32,25 +35,32 @@ export function gerarLabirinto({ linhas = 16, colunas = 13, semente = 'a' }) {
   visitada[pilha[0][0]][pilha[0][1]] = true;
   while (pilha.length) {
     const [l, c] = pilha[pilha.length - 1];
-    const livres = MOV.filter((m) => {
-      const nl = l + m.dl, nc = c + m.dc;
+    const livres = MOV.filter(m => {
+      const nl = l + m.dl,
+        nc = c + m.dc;
       return nl >= 0 && nl < linhas && nc >= 0 && nc < colunas && !visitada[nl][nc];
     });
-    if (!livres.length) { pilha.pop(); continue; }
+    if (!livres.length) {
+      pilha.pop();
+      continue;
+    }
     const m = rng.escolher(livres);
-    const nl = l + m.dl, nc = c + m.dc;
+    const nl = l + m.dl,
+      nc = c + m.dc;
     casas[l][c] |= m.bit;
     casas[nl][nc] |= m.oposto;
     visitada[nl][nc] = true;
     pilha.push([nl, nc]);
   }
-  const inicio = [0, 0], fim = [linhas - 1, colunas - 1];
+  const inicio = [0, 0],
+    fim = [linhas - 1, colunas - 1];
   return { linhas, colunas, casas, inicio, fim, solucao: resolverLabirinto(casas, inicio, fim) };
 }
 
 /** Caminho mais curto (busca em largura) entre duas casas; lista de [linha, coluna]. */
 export function resolverLabirinto(casas, inicio, fim) {
-  const linhas = casas.length, colunas = casas[0].length;
+  const linhas = casas.length,
+    colunas = casas[0].length;
   const anterior = new Map();
   const k = (l, c) => l * colunas + c;
   const fila = [inicio];
@@ -60,7 +70,8 @@ export function resolverLabirinto(casas, inicio, fim) {
     if (l === fim[0] && c === fim[1]) break;
     for (const m of MOV) {
       if (!(casas[l][c] & m.bit)) continue;
-      const nl = l + m.dl, nc = c + m.dc;
+      const nl = l + m.dl,
+        nc = c + m.dc;
       if (nl < 0 || nl >= linhas || nc < 0 || nc >= colunas || anterior.has(k(nl, nc))) continue;
       anterior.set(k(nl, nc), k(l, c));
       fila.push([nl, nc]);
@@ -68,12 +79,13 @@ export function resolverLabirinto(casas, inicio, fim) {
   }
   if (!anterior.has(k(...fim))) return [];
   const caminho = [];
-  for (let atual = k(...fim); atual !== -1; atual = anterior.get(atual)) caminho.push([Math.floor(atual / colunas), atual % colunas]);
+  for (let atual = k(...fim); atual !== -1; atual = anterior.get(atual))
+    caminho.push([Math.floor(atual / colunas), atual % colunas]);
   return caminho.reverse();
 }
 
 /** Dá para ir de uma casa à vizinha? */
 export function podeMover(casas, l, c, nl, nc) {
-  const m = MOV.find((x) => x.dl === nl - l && x.dc === nc - c);
+  const m = MOV.find(x => x.dl === nl - l && x.dc === nc - c);
   return !!m && (casas[l][c] & m.bit) !== 0;
 }

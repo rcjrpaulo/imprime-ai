@@ -5,26 +5,43 @@ import { idAdsenseValido, idGa4Valido, urlExternaSegura } from '../src/lib/segur
 
 /** Confere a configuração; devolve { erros, avisos }. O build para se houver erro. */
 export function validarConfig(config) {
-  const erros = [], avisos = [];
-  if (!/^https:\/\/[a-z0-9.-]+(\/[A-Za-z0-9._~-]+)*$/.test(config.baseUrl || '')) erros.push('baseUrl precisa ser um endereço https sem barra no fim.');
-  if (!/^(\/[A-Za-z0-9._~-]+)*$/.test(config.basePath || '')) erros.push('basePath precisa ser vazio ou começar com "/" (ex.: /imprime-ai).');
-  if (config.baseUrl && config.basePath && !config.baseUrl.endsWith(config.basePath)) erros.push('baseUrl precisa terminar com o basePath.');
-  if (config.adsenseClient && !idAdsenseValido(config.adsenseClient)) erros.push('adsenseClient inválido: use o formato ca-pub-0000000000000000.');
+  const erros = [],
+    avisos = [];
+  if (!/^https:\/\/[a-z0-9.-]+(\/[A-Za-z0-9._~-]+)*$/.test(config.baseUrl || ''))
+    erros.push('baseUrl precisa ser um endereço https sem barra no fim.');
+  if (!/^(\/[A-Za-z0-9._~-]+)*$/.test(config.basePath || ''))
+    erros.push('basePath precisa ser vazio ou começar com "/" (ex.: /imprime-ai).');
+  if (config.baseUrl && config.basePath && !config.baseUrl.endsWith(config.basePath))
+    erros.push('baseUrl precisa terminar com o basePath.');
+  if (config.adsenseClient && !idAdsenseValido(config.adsenseClient))
+    erros.push('adsenseClient inválido: use o formato ca-pub-0000000000000000.');
   if (config.ga4Id && !idGa4Valido(config.ga4Id)) erros.push('ga4Id inválido: use o formato G-XXXXXXXXXX.');
-  if (config.emailContato && !/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(config.emailContato)) erros.push('emailContato não parece um e-mail.');
-  if (config.pixChave && (typeof config.pixChave !== 'string' || config.pixChave.length > 140 || /[<>"']/.test(config.pixChave))) erros.push('pixChave inválida.');
+  if (config.emailContato && !/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(config.emailContato))
+    erros.push('emailContato não parece um e-mail.');
+  if (
+    config.pixChave &&
+    (typeof config.pixChave !== 'string' || config.pixChave.length > 140 || /[<>"']/.test(config.pixChave))
+  )
+    erros.push('pixChave inválida.');
   for (const [id, a] of Object.entries(config.afiliados || {})) {
-    if (!a || typeof a.rotulo !== 'string' || !urlExternaSegura(a.url) || !a.url.startsWith('https://')) erros.push(`afiliados.${id}: informe { "rotulo": "...", "url": "https://..." }.`);
+    if (!a || typeof a.rotulo !== 'string' || !urlExternaSegura(a.url) || !a.url.startsWith('https://'))
+      erros.push(`afiliados.${id}: informe { "rotulo": "...", "url": "https://..." }.`);
   }
   if (!config.emailContato) {
-    avisos.push('emailContato está vazio: a Política de Privacidade fica sem canal de contato e /.well-known/security.txt não é gerado.');
-    if (config.adsenseClient || config.ga4Id) erros.push('Preencha emailContato antes de ligar anúncios ou estatísticas: a LGPD exige um canal de contato do controlador.');
+    avisos.push(
+      'emailContato está vazio: a Política de Privacidade fica sem canal de contato e /.well-known/security.txt não é gerado.'
+    );
+    if (config.adsenseClient || config.ga4Id)
+      erros.push(
+        'Preencha emailContato antes de ligar anúncios ou estatísticas: a LGPD exige um canal de contato do controlador.'
+      );
   }
   return { erros, avisos };
 }
 
 export function diretivasCsp(config) {
-  const ads = !!config.adsenseClient, ga = !!config.ga4Id;
+  const ads = !!config.adsenseClient,
+    ga = !!config.ga4Id;
   const d = {
     'default-src': ["'self'"],
     'script-src': ["'self'"],
@@ -41,25 +58,55 @@ export function diretivasCsp(config) {
   };
   if (ga) {
     d['script-src'].push('https://www.googletagmanager.com');
-    d['connect-src'].push('https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com');
+    d['connect-src'].push(
+      'https://*.google-analytics.com',
+      'https://*.analytics.google.com',
+      'https://*.googletagmanager.com'
+    );
     d['img-src'].push('https://*.google-analytics.com', 'https://*.googletagmanager.com');
   }
   if (ads) {
-    d['script-src'].push('https://pagead2.googlesyndication.com', 'https://*.googlesyndication.com', 'https://*.adtrafficquality.google', 'https://www.googletagservices.com');
-    d['connect-src'].push('https://pagead2.googlesyndication.com', 'https://*.googlesyndication.com', 'https://*.g.doubleclick.net', 'https://*.adtrafficquality.google', 'https://*.google.com');
-    d['img-src'].push('https://pagead2.googlesyndication.com', 'https://*.googlesyndication.com', 'https://*.g.doubleclick.net', 'https://*.adtrafficquality.google', 'https://*.google.com');
-    d['frame-src'] = ['https://googleads.g.doubleclick.net', 'https://tpc.googlesyndication.com', 'https://*.googlesyndication.com', 'https://www.google.com', 'https://*.adtrafficquality.google'];
+    d['script-src'].push(
+      'https://pagead2.googlesyndication.com',
+      'https://*.googlesyndication.com',
+      'https://*.adtrafficquality.google',
+      'https://www.googletagservices.com'
+    );
+    d['connect-src'].push(
+      'https://pagead2.googlesyndication.com',
+      'https://*.googlesyndication.com',
+      'https://*.g.doubleclick.net',
+      'https://*.adtrafficquality.google',
+      'https://*.google.com'
+    );
+    d['img-src'].push(
+      'https://pagead2.googlesyndication.com',
+      'https://*.googlesyndication.com',
+      'https://*.g.doubleclick.net',
+      'https://*.adtrafficquality.google',
+      'https://*.google.com'
+    );
+    d['frame-src'] = [
+      'https://googleads.g.doubleclick.net',
+      'https://tpc.googlesyndication.com',
+      'https://*.googlesyndication.com',
+      'https://www.google.com',
+      'https://*.adtrafficquality.google',
+    ];
     // O AdSense injeta estilos embutidos nos anúncios; só por isso 'unsafe-inline' entra, e apenas para estilo.
     d['style-src'].push("'unsafe-inline'");
   }
   return d;
 }
 
-const texto = (d) => Object.entries(d).map(([k, v]) => `${k} ${v.join(' ')}`).join('; ');
+const texto = d =>
+  Object.entries(d)
+    .map(([k, v]) => `${k} ${v.join(' ')}`)
+    .join('; ');
 
 /** CSP para <meta http-equiv>: frame-ancestors não vale em meta, então fica só no cabeçalho. */
-export const cspMeta = (config) => texto(diretivasCsp(config));
-export const cspCabecalho = (config) => `${texto(diretivasCsp(config))}; frame-ancestors 'none'`;
+export const cspMeta = config => texto(diretivasCsp(config));
+export const cspCabecalho = config => `${texto(diretivasCsp(config))}; frame-ancestors 'none'`;
 
 /** Arquivo _headers (Cloudflare Pages / Netlify). O GitHub Pages ignora este arquivo. */
 export function arquivoHeaders(config) {
@@ -91,7 +138,16 @@ export function problemasDeHtml(html) {
   if (/<[^>]+\sstyle\s*=/i.test(html) || /<style[\s>]/i.test(html)) p.push('estilo embutido');
   if (/(href|src|action)\s*=\s*["']?\s*(javascript|data|vbscript):/i.test(html)) p.push('endereço javascript:/data:');
   if (/<(iframe|object|embed|base)\b/i.test(html)) p.push('iframe/object/embed/base');
-  if (/<a\b(?=[^>]*\bhref="https?:)(?![^>]*\brel="[^"]*noopener[^"]*noreferrer)[^>]*>/i.test(html)) p.push('link externo sem rel="noopener noreferrer"');
-  if (/\b(src|href)="(https?:)?\/\/(?!www\.gov\.br|docs\.github\.com)[^"]+"[^>]*>/i.test(html.replace(/<a\b[^>]*>/gi, '').replace(/<link rel="canonical"[^>]*>/gi, '').replace(/<meta[^>]*>/gi, ''))) p.push('recurso carregado de outro site');
+  if (/<a\b(?=[^>]*\bhref="https?:)(?![^>]*\brel="[^"]*noopener[^"]*noreferrer)[^>]*>/i.test(html))
+    p.push('link externo sem rel="noopener noreferrer"');
+  if (
+    /\b(src|href)="(https?:)?\/\/(?!www\.gov\.br|docs\.github\.com)[^"]+"[^>]*>/i.test(
+      html
+        .replace(/<a\b[^>]*>/gi, '')
+        .replace(/<link rel="canonical"[^>]*>/gi, '')
+        .replace(/<meta[^>]*>/gi, '')
+    )
+  )
+    p.push('recurso carregado de outro site');
   return p;
 }

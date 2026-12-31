@@ -7,14 +7,21 @@ test('labirinto perfeito: todas as casas ligadas, sem ciclos, passagens simétri
     for (let s = 0; s < 6; s++) {
       const lab = gerarLabirinto({ linhas: nv.linhas, colunas: nv.colunas, semente: `l${s}` });
       let passagens = 0;
-      for (let l = 0; l < lab.linhas; l++) for (let c = 0; c < lab.colunas; c++) {
-        const v = lab.casas[l][c];
-        if (v & L) { assert.ok(c + 1 < lab.colunas && (lab.casas[l][c + 1] & O)); passagens++; }
-        if (v & S) { assert.ok(l + 1 < lab.linhas && (lab.casas[l + 1][c] & N)); passagens++; }
-        if (v & N) assert.ok(l > 0);
-        if (v & O) assert.ok(c > 0);
-        assert.ok(v !== 0, 'nenhuma casa isolada');
-      }
+      for (let l = 0; l < lab.linhas; l++)
+        for (let c = 0; c < lab.colunas; c++) {
+          const v = lab.casas[l][c];
+          if (v & L) {
+            assert.ok(c + 1 < lab.colunas && lab.casas[l][c + 1] & O);
+            passagens++;
+          }
+          if (v & S) {
+            assert.ok(l + 1 < lab.linhas && lab.casas[l + 1][c] & N);
+            passagens++;
+          }
+          if (v & N) assert.ok(l > 0);
+          if (v & O) assert.ok(c > 0);
+          assert.ok(v !== 0, 'nenhuma casa isolada');
+        }
       assert.equal(passagens, lab.linhas * lab.colunas - 1, 'árvore geradora: n − 1 passagens');
     }
   }
@@ -37,10 +44,26 @@ test('a solução vai do início à chegada só por passagens abertas, sem repet
 });
 
 test('determinístico pela semente', () => {
-  assert.deepEqual(gerarLabirinto({ linhas: 10, colunas: 8, semente: 'z' }), gerarLabirinto({ linhas: 10, colunas: 8, semente: 'z' }));
-  assert.notDeepEqual(gerarLabirinto({ linhas: 10, colunas: 8, semente: 'z' }).casas, gerarLabirinto({ linhas: 10, colunas: 8, semente: 'y' }).casas);
+  assert.deepEqual(
+    gerarLabirinto({ linhas: 10, colunas: 8, semente: 'z' }),
+    gerarLabirinto({ linhas: 10, colunas: 8, semente: 'z' })
+  );
+  assert.notDeepEqual(
+    gerarLabirinto({ linhas: 10, colunas: 8, semente: 'z' }).casas,
+    gerarLabirinto({ linhas: 10, colunas: 8, semente: 'y' }).casas
+  );
 });
 
 test('casas sem ligação: não há caminho para mostrar', () => {
-  assert.deepEqual(resolverLabirinto([[0, 0], [0, 0]], [0, 0], [1, 1]), []);
+  assert.deepEqual(
+    resolverLabirinto(
+      [
+        [0, 0],
+        [0, 0],
+      ],
+      [0, 0],
+      [1, 1]
+    ),
+    []
+  );
 });

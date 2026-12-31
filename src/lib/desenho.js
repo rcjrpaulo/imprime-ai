@@ -8,10 +8,21 @@ import { figuraSvg } from './figuras.js';
 const FONTE = 'Arial, Helvetica, sans-serif';
 
 /** Moldura de uma folha A4. */
-export function folha({ titulo, instrucao = '', miolo, dados, semente, cabecalho = true, gabarito = false, classe = '', nota = '' }) {
-  const cab = cabecalho && !gabarito
-    ? `<div class="f-cab"><span class="f-campo f-nome">Nome:<i></i></span><span class="f-campo f-data">Data:<i></i></span><span class="f-campo f-turma">Turma:<i></i></span></div>`
-    : '';
+export function folha({
+  titulo,
+  instrucao = '',
+  miolo,
+  dados,
+  semente,
+  cabecalho = true,
+  gabarito = false,
+  classe = '',
+  nota = '',
+}) {
+  const cab =
+    cabecalho && !gabarito
+      ? `<div class="f-cab"><span class="f-campo f-nome">Nome:<i></i></span><span class="f-campo f-data">Data:<i></i></span><span class="f-campo f-turma">Turma:<i></i></span></div>`
+      : '';
   return `<section class="folha${gabarito ? ' gabarito' : ''}${classe ? ' ' + classe : ''}" aria-label="${e(gabarito ? 'Gabarito: ' : 'Folha: ')}${e(titulo)}">
 <div class="folha-int">${cab}
 <div class="f-topo"><h2 class="f-titulo">${gabarito ? '<span class="f-selo">Gabarito</span> ' : ''}${e(titulo)}</h2>${instrucao ? `<p class="f-instrucao">${e(instrucao)}</p>` : ''}</div>
@@ -23,12 +34,14 @@ export function folha({ titulo, instrucao = '', miolo, dados, semente, cabecalho
 // ---------- Caça-palavras ----------
 export function svgCacaPalavras(jogo, { gabarito = false, grande = false } = {}) {
   const { linhas, colunas, grade } = jogo;
-  const W = colunas * 10, H = linhas * 10;
+  const W = colunas * 10,
+    H = linhas * 10;
   let marcas = '';
   if (gabarito) {
     for (const p of jogo.palavras) {
       const cel = celulasDaPalavra(p);
-      const [l0, c0] = cel[0], [l1, c1] = cel[cel.length - 1];
+      const [l0, c0] = cel[0],
+        [l1, c1] = cel[cel.length - 1];
       marcas += `<line x1="${c0 * 10 + 5}" y1="${l0 * 10 + 5}" x2="${c1 * 10 + 5}" y2="${l1 * 10 + 5}"/>`;
     }
     marcas = `<g stroke="#f2b824" stroke-opacity=".55" stroke-width="7.4" stroke-linecap="round">${marcas}</g>`;
@@ -36,7 +49,8 @@ export function svgCacaPalavras(jogo, { gabarito = false, grande = false } = {})
   let letras = '';
   for (let l = 0; l < linhas; l++) {
     letras += `<text y="${l * 10 + 5}">`;
-    for (let c = 0; c < colunas; c++) letras += `<tspan x="${c * 10 + 5}" dy="${c === 0 ? '.36em' : 0}">${e(grade[l][c])}</tspan>`;
+    for (let c = 0; c < colunas; c++)
+      letras += `<tspan x="${c * 10 + 5}" dy="${c === 0 ? '.36em' : 0}">${e(grade[l][c])}</tspan>`;
     letras += '</text>';
   }
   return `<svg class="cp-grade" viewBox="-3 -3 ${W + 6} ${H + 6}" role="img" aria-label="Diagrama de letras do caça-palavras, ${linhas} por ${colunas}">
@@ -47,23 +61,36 @@ export function svgCacaPalavras(jogo, { gabarito = false, grande = false } = {})
 export function htmlCacaPalavras(jogo, opcoes = {}) {
   const n = jogo.palavras.length;
   const colunas = opcoes.grande ? (n > 9 ? 3 : 2) : n > 12 ? 4 : 3;
-  const lista = jogo.palavras.map((p) => `<li>${e(p.texto)}</li>`).join('');
-  const largura = opcoes.grande ? 100 : jogo.colunas <= 10 ? 80 : jogo.colunas <= 13 ? 88 : jogo.colunas <= 15 ? 92 : 96;
+  const lista = jogo.palavras.map(p => `<li>${e(p.texto)}</li>`).join('');
+  const largura = opcoes.grande
+    ? 100
+    : jogo.colunas <= 10
+      ? 80
+      : jogo.colunas <= 13
+        ? 88
+        : jogo.colunas <= 15
+          ? 92
+          : 96;
   return `<div class="cp${opcoes.grande ? ' cp-grande' : ''}"><div class="cp-area w-${largura}">${svgCacaPalavras(jogo, opcoes)}</div>
 <ul class="cp-lista col-${colunas}${opcoes.gabarito ? ' feita' : ''}">${lista}</ul></div>`;
 }
 
 // ---------- Cruzadinha ----------
 export function svgCruzadinha(cruz, { gabarito = false } = {}) {
-  const W = cruz.colunas * 10, H = cruz.linhas * 10;
-  let casas = '', textos = '';
-  for (let l = 0; l < cruz.linhas; l++) for (let c = 0; c < cruz.colunas; c++) {
-    const cel = cruz.celulas[l][c];
-    if (!cel) continue;
-    casas += `<rect x="${c * 10}" y="${l * 10}" width="10" height="10"/>`;
-    if (cel.numero) textos += `<text x="${c * 10 + 0.9}" y="${l * 10 + 3.3}" font-size="2.9" font-weight="700">${cel.numero}</text>`;
-    if (gabarito) textos += `<text x="${c * 10 + 5}" y="${l * 10 + 5.6}" dy=".36em" font-size="5.6" text-anchor="middle" font-weight="600">${e(cel.letra)}</text>`;
-  }
+  const W = cruz.colunas * 10,
+    H = cruz.linhas * 10;
+  let casas = '',
+    textos = '';
+  for (let l = 0; l < cruz.linhas; l++)
+    for (let c = 0; c < cruz.colunas; c++) {
+      const cel = cruz.celulas[l][c];
+      if (!cel) continue;
+      casas += `<rect x="${c * 10}" y="${l * 10}" width="10" height="10"/>`;
+      if (cel.numero)
+        textos += `<text x="${c * 10 + 0.9}" y="${l * 10 + 3.3}" font-size="2.9" font-weight="700">${cel.numero}</text>`;
+      if (gabarito)
+        textos += `<text x="${c * 10 + 5}" y="${l * 10 + 5.6}" dy=".36em" font-size="5.6" text-anchor="middle" font-weight="600">${e(cel.letra)}</text>`;
+    }
   return `<svg class="cz-grade" viewBox="-1 -1 ${W + 2} ${H + 2}" role="img" aria-label="Diagrama da cruzadinha">
 <g fill="#fff" stroke="#1e2a3a" stroke-width=".7">${casas}</g><g font-family="${FONTE}" fill="#111">${textos}</g></svg>`;
 }
@@ -74,8 +101,14 @@ export function htmlCruzadinha(cruz, { gabarito = false, banco = false } = {}) {
   const alturaMax = total > 12 ? 118 : 132;
   const casa = Math.min(180 / cruz.colunas, alturaMax / cruz.linhas, 12.5);
   const largura = Math.max(10, Math.min(100, Math.round((casa * cruz.colunas) / 1.8)));
-  const dicas = (lista) => lista.map((d) => `<li><b>${d.numero}.</b> ${e(d.dica)}${gabarito ? ` <i>${e(d.texto)}</i>` : ` <span class="cz-tam">(${d.tamanho})</span>`}</li>`).join('');
-  const todas = [...cruz.horizontais, ...cruz.verticais].map((d) => d.texto).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const dicas = lista =>
+    lista
+      .map(
+        d =>
+          `<li><b>${d.numero}.</b> ${e(d.dica)}${gabarito ? ` <i>${e(d.texto)}</i>` : ` <span class="cz-tam">(${d.tamanho})</span>`}</li>`
+      )
+      .join('');
+  const todas = [...cruz.horizontais, ...cruz.verticais].map(d => d.texto).sort((a, b) => a.localeCompare(b, 'pt-BR'));
   return `<div class="cz"><div class="cz-area w-${largura}">${svgCruzadinha(cruz, { gabarito })}</div>
 ${banco && !gabarito ? `<p class="cz-banco"><b>Banco de palavras:</b> ${todas.map(e).join(' · ')}</p>` : ''}
 <div class="cz-dicas${total > 12 ? ' densa' : ''}"><div><h3>Horizontais →</h3><ul>${dicas(cruz.horizontais)}</ul></div><div><h3>Verticais ↓</h3><ul>${dicas(cruz.verticais)}</ul></div></div></div>`;
@@ -85,17 +118,24 @@ ${banco && !gabarito ? `<p class="cz-banco"><b>Banco de palavras:</b> ${todas.ma
 export function svgSudoku(sud, { gabarito = false } = {}) {
   const { n, bl, bc } = sud;
   const T = n * 10;
-  let finas = '', grossas = '', nums = '';
+  let finas = '',
+    grossas = '',
+    nums = '';
   for (let k = 1; k < n; k++) {
-    const v = `M${k * 10} 0V${T}`, h = `M0 ${k * 10}H${T}`;
-    if (k % bc === 0) grossas += v; else finas += v;
-    if (k % bl === 0) grossas += h; else finas += h;
+    const v = `M${k * 10} 0V${T}`,
+      h = `M0 ${k * 10}H${T}`;
+    if (k % bc === 0) grossas += v;
+    else finas += v;
+    if (k % bl === 0) grossas += h;
+    else finas += h;
   }
   for (let i = 0; i < n * n; i++) {
-    const l = Math.floor(i / n), c = i % n;
+    const l = Math.floor(i / n),
+      c = i % n;
     const dado = sud.enunciado[i];
     if (dado) nums += `<text x="${c * 10 + 5}" y="${l * 10 + 5}" dy=".36em">${dado}</text>`;
-    else if (gabarito) nums += `<text x="${c * 10 + 5}" y="${l * 10 + 5}" dy=".36em" fill="#c0392b" font-weight="400">${sud.solucao[i]}</text>`;
+    else if (gabarito)
+      nums += `<text x="${c * 10 + 5}" y="${l * 10 + 5}" dy=".36em" fill="#c0392b" font-weight="400">${sud.solucao[i]}</text>`;
   }
   return `<svg class="sd-grade" viewBox="-1 -1 ${T + 2} ${T + 2}" role="img" aria-label="Sudoku ${n} por ${n}">
 <rect width="${T}" height="${T}" fill="#fff"/><path d="${finas}" stroke="#8a93a0" stroke-width=".35" fill="none"/>
@@ -107,7 +147,8 @@ export function svgSudoku(sud, { gabarito = false } = {}) {
 /** Caminho SVG (atributo d) das paredes de um labirinto, com casas de 10 unidades. */
 export function paredesLabirinto(lab) {
   const { linhas, colunas, casas } = lab;
-  const W = colunas * 10, H = linhas * 10;
+  const W = colunas * 10,
+    H = linhas * 10;
   // Borda externa com as aberturas de entrada (em cima, à esquerda) e saída (embaixo, à direita)
   let d = `M10 0H${W}V${H}M${W - 10} ${H}H0V0`;
   for (let l = 0; l < linhas - 1; l++) {
@@ -115,7 +156,10 @@ export function paredesLabirinto(lab) {
     for (let c = 0; c <= colunas; c++) {
       const parede = c < colunas && !(casas[l][c] & S);
       if (parede && ini < 0) ini = c;
-      if (!parede && ini >= 0) { d += `M${ini * 10} ${(l + 1) * 10}H${c * 10}`; ini = -1; }
+      if (!parede && ini >= 0) {
+        d += `M${ini * 10} ${(l + 1) * 10}H${c * 10}`;
+        ini = -1;
+      }
     }
   }
   for (let c = 0; c < colunas - 1; c++) {
@@ -123,7 +167,10 @@ export function paredesLabirinto(lab) {
     for (let l = 0; l <= linhas; l++) {
       const parede = l < linhas && !(casas[l][c] & L);
       if (parede && ini < 0) ini = l;
-      if (!parede && ini >= 0) { d += `M${(c + 1) * 10} ${ini * 10}V${l * 10}`; ini = -1; }
+      if (!parede && ini >= 0) {
+        d += `M${(c + 1) * 10} ${ini * 10}V${l * 10}`;
+        ini = -1;
+      }
     }
   }
   return d;
@@ -131,7 +178,8 @@ export function paredesLabirinto(lab) {
 
 export function svgLabirinto(lab, { gabarito = false } = {}) {
   const { linhas, colunas } = lab;
-  const W = colunas * 10, H = linhas * 10;
+  const W = colunas * 10,
+    H = linhas * 10;
   const d = paredesLabirinto(lab);
   const esp = Math.max(0.9, Math.min(1.6, 22 / colunas));
   let caminho = '';
@@ -147,7 +195,7 @@ export function svgLabirinto(lab, { gabarito = false } = {}) {
 }
 
 // ---------- Continhas ----------
-const num = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const num = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
 function contaArmada(c, i, gabarito) {
   const cab = `<span class="ct-n">${i + 1}</span>`;
@@ -160,29 +208,35 @@ function contaArmada(c, i, gabarito) {
 }
 
 function contaLinha(c, i, gabarito) {
-  const vazio = (v) => (gabarito ? `<b class="res">${num(v)}</b>` : '<i class="lac"></i>');
+  const vazio = v => (gabarito ? `<b class="res">${num(v)}</b>` : '<i class="lac"></i>');
   const a = c.lacuna === 'a' ? vazio(c.a) : num(c.a);
   const b = c.lacuna === 'b' ? vazio(c.b) : num(c.b);
   let r = c.lacuna ? num(c.resultado) : vazio(c.resultado);
-  if (!c.lacuna && c.resto) r += gabarito ? ` <span class="res">(resto ${c.resto})</span>` : ' <span class="rs">resto <i class="lac curta"></i></span>';
+  if (!c.lacuna && c.resto)
+    r += gabarito
+      ? ` <span class="res">(resto ${c.resto})</span>`
+      : ' <span class="rs">resto <i class="lac curta"></i></span>';
   return `<div class="conta lin"><span class="ct-n">${i + 1}</span><span class="ex">${a} ${c.sinal} ${b} = ${r}</span></div>`;
 }
 
 export function htmlContinhas(contas, { formato = 'armada', gabarito = false, colunas = 4 } = {}) {
-  const itens = contas.map((c, i) => (formato === 'armada' ? contaArmada(c, i, gabarito) : contaLinha(c, i, gabarito))).join('');
+  const itens = contas
+    .map((c, i) => (formato === 'armada' ? contaArmada(c, i, gabarito) : contaLinha(c, i, gabarito)))
+    .join('');
   return `<div class="ct ct-${formato} grade-${colunas}">${itens}</div>`;
 }
 
 // ---------- Tabuada ----------
-const fato = (f, gabarito, mostrar) => `<li>${f.a} × ${f.b} = ${mostrar || gabarito ? `<b class="${mostrar ? '' : 'res'}">${f.resultado}</b>` : '<i class="lac curta"></i>'}</li>`;
+const fato = (f, gabarito, mostrar) =>
+  `<li>${f.a} × ${f.b} = ${mostrar || gabarito ? `<b class="${mostrar ? '' : 'res'}">${f.resultado}</b>` : '<i class="lac curta"></i>'}</li>`;
 
 export function htmlTabuadaEstudo(n, ordem, embaralhada, gabarito) {
   const seq = Array.from({ length: 10 }, (_, i) => n * (i + 1));
-  const mostra = (i) => i < 2 || gabarito;
+  const mostra = i => i < 2 || gabarito;
   return `<div class="tb tb-estudo">
-<div class="tb-bloco"><h3>1. Leia em voz alta</h3><ul class="tb-lista modelo">${ordem.map((f) => fato(f, false, true)).join('')}</ul></div>
-<div class="tb-bloco"><h3>2. Complete na ordem</h3><ul class="tb-lista">${ordem.map((f) => fato(f, gabarito)).join('')}</ul></div>
-<div class="tb-bloco"><h3>3. Agora fora de ordem</h3><ul class="tb-lista">${embaralhada.map((f) => fato(f, gabarito)).join('')}</ul></div>
+<div class="tb-bloco"><h3>1. Leia em voz alta</h3><ul class="tb-lista modelo">${ordem.map(f => fato(f, false, true)).join('')}</ul></div>
+<div class="tb-bloco"><h3>2. Complete na ordem</h3><ul class="tb-lista">${ordem.map(f => fato(f, gabarito)).join('')}</ul></div>
+<div class="tb-bloco"><h3>3. Agora fora de ordem</h3><ul class="tb-lista">${embaralhada.map(f => fato(f, gabarito)).join('')}</ul></div>
 <div class="tb-seq"><h3>4. Complete a sequência de ${n} em ${n}</h3><ol>${seq.map((v, i) => `<li${mostra(i) ? (i < 2 ? '' : ' class="res"') : ''}>${mostra(i) ? v : ''}</li>`).join('')}</ol></div></div>`;
 }
 
@@ -214,10 +268,12 @@ export function htmlTabuadaEmbaralhada(fatos, gabarito) {
 
 // ---------- Bingo ----------
 export function htmlCartela(cartela, { numero, cabecalho = null, titulo = 'BINGO' } = {}) {
-  const longo = cartela.casas.some((v) => String(v ?? '').length > 6);
+  const longo = cartela.casas.some(v => String(v ?? '').length > 6);
   let h = `<div class="bg-cartela bg-${cartela.colunas}${longo ? ' bg-longo' : ''}"><div class="bg-topo"><span>${e(titulo)}</span><span>Cartela ${numero}</span></div><div class="bg-casas grade-${cartela.colunas}">`;
-  if (cabecalho) h += cabecalho.map((x) => `<b class="bg-letra">${e(x)}</b>`).join('');
-  h += cartela.casas.map((v) => (v === null ? '<span class="bg-livre">★<small>livre</small></span>' : `<span>${e(v)}</span>`)).join('');
+  if (cabecalho) h += cabecalho.map(x => `<b class="bg-letra">${e(x)}</b>`).join('');
+  h += cartela.casas
+    .map(v => (v === null ? '<span class="bg-livre">★<small>livre</small></span>' : `<span>${e(v)}</span>`))
+    .join('');
   return h + '</div></div>';
 }
 
@@ -231,26 +287,44 @@ export function htmlSorteio(itens, { perguntas = null } = {}) {
 const casaLetra = (conteudo = '', classe = '') => `<span class="al-casa ${classe}">${conteudo}</span>`;
 
 export function htmlAlfabetizacao(ex, gabarito) {
-  const fig = (it) => figuraSvg(it.figura, 'al-fig');
+  const fig = it => figuraSvg(it.figura, 'al-fig');
   const { tipo, itens } = ex;
   if (tipo === 'ligue') {
-    const esq = itens.map((it, i) => `<li><span>${e(it.palavra)}</span><i class="al-ponto" data-n="${gabarito ? i + 1 : ''}"></i></li>`).join('');
-    const dir = ex.ordemFiguras.map((i) => `<li><i class="al-ponto" data-n="${gabarito ? i + 1 : ''}"></i>${fig(itens[i])}</li>`).join('');
+    const esq = itens
+      .map(
+        (it, i) => `<li><span>${e(it.palavra)}</span><i class="al-ponto" data-n="${gabarito ? i + 1 : ''}"></i></li>`
+      )
+      .join('');
+    const dir = ex.ordemFiguras
+      .map(i => `<li><i class="al-ponto" data-n="${gabarito ? i + 1 : ''}"></i>${fig(itens[i])}</li>`)
+      .join('');
     return `<div class="al al-ligue${gabarito ? ' com-resp' : ''}"><ul class="al-palavras">${esq}</ul><ul class="al-figuras">${dir}</ul></div>`;
   }
-  const corpo = itens.map((it, i) => {
-    let ex2 = '';
-    if (tipo === 'vogais') ex2 = `<div class="al-letras">${it.letras.map((x) => (x.oculta ? casaLetra(gabarito ? e(x.letra) : '', gabarito ? 'res' : 'vazia') : casaLetra(e(x.letra)))).join('')}</div>`;
-    else if (tipo === 'silaba') ex2 = `<div class="al-letras">${it.silabas.map((s, k) => (k === it.falta ? casaLetra(gabarito ? e(s) : '', (gabarito ? 'res' : 'vazia') + ' larga') : casaLetra(e(s), 'larga'))).join('')}</div>`;
-    else if (tipo === 'ordenar') ex2 = `<div class="al-letras solta">${it.embaralhadas.map((s) => casaLetra(e(s), 'larga')).join('')}</div><div class="al-linha">${gabarito ? `<b class="res">${e(it.palavra)}</b>` : ''}</div>`;
-    else if (tipo === 'inicial') ex2 = `<div class="al-letras">${casaLetra(gabarito ? e(it.palavra[0]) : '', (gabarito ? 'res' : 'vazia') + ' grande')}</div>`;
-    else if (tipo === 'escreva') ex2 = `<div class="al-linha">${gabarito ? `<b class="res">${e(it.palavra)}</b>` : ''}</div>`;
-    else if (tipo === 'separar') {
-      const casas = Array.from({ length: Math.max(4, it.silabas.length) }, (_, k) => casaLetra(gabarito && it.silabas[k] ? e(it.silabas[k]) : '', (gabarito && it.silabas[k] ? 'res ' : 'vazia ') + 'larga')).join('');
-      return `<li class="al-item al-sep"><span class="ct-n">${i + 1}</span><b class="al-palavra">${e(it.palavra)}</b><div class="al-letras">${casas}</div><span class="al-conta">${casaLetra(gabarito ? it.silabas.length : '', gabarito ? 'res' : 'vazia')} sílabas</span></li>`;
-    }
-    return `<li class="al-item"><span class="ct-n">${i + 1}</span>${fig(it)}<div class="al-ex">${ex2}</div></li>`;
-  }).join('');
+  const corpo = itens
+    .map((it, i) => {
+      let ex2 = '';
+      if (tipo === 'vogais')
+        ex2 = `<div class="al-letras">${it.letras.map(x => (x.oculta ? casaLetra(gabarito ? e(x.letra) : '', gabarito ? 'res' : 'vazia') : casaLetra(e(x.letra)))).join('')}</div>`;
+      else if (tipo === 'silaba')
+        ex2 = `<div class="al-letras">${it.silabas.map((s, k) => (k === it.falta ? casaLetra(gabarito ? e(s) : '', (gabarito ? 'res' : 'vazia') + ' larga') : casaLetra(e(s), 'larga'))).join('')}</div>`;
+      else if (tipo === 'ordenar')
+        ex2 = `<div class="al-letras solta">${it.embaralhadas.map(s => casaLetra(e(s), 'larga')).join('')}</div><div class="al-linha">${gabarito ? `<b class="res">${e(it.palavra)}</b>` : ''}</div>`;
+      else if (tipo === 'inicial')
+        ex2 = `<div class="al-letras">${casaLetra(gabarito ? e(it.palavra[0]) : '', (gabarito ? 'res' : 'vazia') + ' grande')}</div>`;
+      else if (tipo === 'escreva')
+        ex2 = `<div class="al-linha">${gabarito ? `<b class="res">${e(it.palavra)}</b>` : ''}</div>`;
+      else if (tipo === 'separar') {
+        const casas = Array.from({ length: Math.max(4, it.silabas.length) }, (_, k) =>
+          casaLetra(
+            gabarito && it.silabas[k] ? e(it.silabas[k]) : '',
+            (gabarito && it.silabas[k] ? 'res ' : 'vazia ') + 'larga'
+          )
+        ).join('');
+        return `<li class="al-item al-sep"><span class="ct-n">${i + 1}</span><b class="al-palavra">${e(it.palavra)}</b><div class="al-letras">${casas}</div><span class="al-conta">${casaLetra(gabarito ? it.silabas.length : '', gabarito ? 'res' : 'vazia')} sílabas</span></li>`;
+      }
+      return `<li class="al-item"><span class="ct-n">${i + 1}</span>${fig(it)}<div class="al-ex">${ex2}</div></li>`;
+    })
+    .join('');
   return `<ul class="al al-${tipo}">${corpo}</ul>`;
 }
 
@@ -296,7 +370,11 @@ export function svgCaligrafia(linhas, { estilo = 'cursiva', alturaX = 50, traco 
       textos += `<text x="${x}" y="${base}" ${modelo}${attrEscala}>${e(ln.texto)}</text>`;
       x += larg * escala + vao;
       if (ln.tipo === 'tracejar') {
-        const pontilhado = cursiva ? (traco === 'cinza' ? `fill="#c6ccd4" font-weight="300"` : `fill="url(#${idPad})" font-weight="400"`) : `fill="#8d96a3"`;
+        const pontilhado = cursiva
+          ? traco === 'cinza'
+            ? `fill="#c6ccd4" font-weight="300"`
+            : `fill="url(#${idPad})" font-weight="400"`
+          : `fill="#8d96a3"`;
         while (x + larg <= W - 10) {
           textos += `<text x="${x}" y="${base}" ${pontilhado}>${e(ln.texto)}</text>`;
           x += larg + vao;
@@ -306,9 +384,10 @@ export function svgCaligrafia(linhas, { estilo = 'cursiva', alturaX = 50, traco 
     h += guias + textos;
   });
   const H = linhas.length * passo + 12;
-  const defs = cursiva && traco !== 'cinza'
-    ? `<defs><pattern id="${idPad}" width="${lado}" height="${lado}" patternUnits="userSpaceOnUse"><circle cx="${lado / 2}" cy="${lado / 2}" r="${lado * 0.33}" fill="#3a4351"/></pattern></defs>`
-    : '';
+  const defs =
+    cursiva && traco !== 'cinza'
+      ? `<defs><pattern id="${idPad}" width="${lado}" height="${lado}" patternUnits="userSpaceOnUse"><circle cx="${lado / 2}" cy="${lado / 2}" r="${lado * 0.33}" fill="#3a4351"/></pattern></defs>`
+      : '';
   return `<svg class="cg-folha" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pauta de caligrafia" font-family="${est.familia}" font-size="${tam}">${defs}${h}</svg>`;
 }
 
