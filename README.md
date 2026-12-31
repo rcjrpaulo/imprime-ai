@@ -1,10 +1,22 @@
 # Imprime Aí
 
+**Acesse o site: [rcjrpaulo.github.io/imprime-ai](https://rcjrpaulo.github.io/imprime-ai/)**
+
 Site brasileiro que gera atividades escolares e passatempos para **imprimir em A4** ou **jogar online**: caça-palavras, cruzadinha, sudoku, labirinto, continhas, tabuada, caligrafia, bingo e alfabetização.
 
 - A pessoa escolhe tema, nível e tamanho e recebe a folha pronta, com gabarito, sem cadastro.
 - Cada folha tem um **código** (semente) no endereço: o mesmo link reabre exatamente a mesma atividade.
 - Tudo é gerado no navegador. O site é 100% estático, sem servidor próprio, sem banco de dados e sem login.
+
+## Exemplos
+
+Toque em um print para abrir a página no site.
+
+[![Página inicial](docs/prints/inicio.png)](https://rcjrpaulo.github.io/imprime-ai/)
+
+| [Caça-palavras](https://rcjrpaulo.github.io/imprime-ai/caca-palavras/animais-do-brasil/) | [Labirinto com gabarito](https://rcjrpaulo.github.io/imprime-ai/labirinto/) | [Sudoku com gabarito](https://rcjrpaulo.github.io/imprime-ai/sudoku/) |
+| :---: | :---: | :---: |
+| <a href="https://rcjrpaulo.github.io/imprime-ai/caca-palavras/animais-do-brasil/"><img src="docs/prints/caca-palavras.png" alt="Caça-palavras" height="360"></a> | <a href="https://rcjrpaulo.github.io/imprime-ai/labirinto/"><img src="docs/prints/labirinto.png" alt="Labirinto com gabarito" height="360"></a> | <a href="https://rcjrpaulo.github.io/imprime-ai/sudoku/"><img src="docs/prints/sudoku.png" alt="Sudoku com gabarito" height="360"></a> |
 
 ## Rodar no computador
 
