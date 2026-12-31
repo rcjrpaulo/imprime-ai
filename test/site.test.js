@@ -1,12 +1,13 @@
 // Validação do conteúdo, montagem do site e conferência do resultado, pelos mesmos comandos do dia a dia.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { join } from 'node:path';
-import { construir, rodar, copiarConteudo, LIGADO } from './apoio/site.mjs';
+import { construir, rodar, copiarConteudo, LIGADO, RAIZ } from './apoio/site.mjs';
 import { validarTema } from '../scripts/validar.mjs';
 import { enderecos, esc, minusc } from '../scripts/util.mjs';
+import { versaoDosArquivos } from '../scripts/site/versao.mjs';
 import { Imagem, imagemOg } from '../scripts/png.mjs';
 import { validarConfig, problemasDeHtml } from '../scripts/seguranca.mjs';
 
@@ -321,4 +322,23 @@ test('PNG: texto com acento, cedilha e caractere sem desenho', () => {
   assert.ok(escuros('Ç') > escuros('C'));
   assert.equal(escuros('€'), 0, 'sem desenho vira espaço');
   assert.equal(imagemOg({ destaque: 'SOL' }).readUInt32BE(16), 1200);
+});
+
+test('versão dos arquivos do navegador: muda quando muda o conteúdo ou o nome, e só nesse caso', () => {
+  const raiz = join(RAIZ, 'test/.tmp/versao');
+  rmSync(raiz, { recursive: true, force: true });
+  mkdirSync(join(raiz, 'a/dentro'), { recursive: true });
+  const gravar = (nome, texto) => writeFileSync(join(raiz, 'a', nome), texto);
+  const versao = () => versaoDosArquivos(raiz, ['a']);
+  gravar('um.js', '1');
+  gravar('dentro/dois.js', '2');
+  const antes = versao();
+  assert.match(antes, /^[0-9a-f]{10}$/);
+  assert.equal(versao(), antes);
+  gravar('dentro/dois.js', '3');
+  assert.notEqual(versao(), antes, 'conteúdo novo dentro de subpasta');
+  gravar('dentro/dois.js', '2');
+  assert.equal(versao(), antes);
+  gravar('tres.js', '');
+  assert.notEqual(versao(), antes, 'arquivo novo');
 });

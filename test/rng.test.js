@@ -19,6 +19,17 @@ test('mesma semente gera a mesma sequência', () => {
   assert.ok(sa.every(v => v >= 0 && v < 1));
 });
 
+// O código impresso no rodapé precisa reabrir a mesma folha para sempre: estes números não podem mudar.
+test('a sequência de cada semente é fixa: folhas e links antigos continuam valendo', () => {
+  const r = criarRng('teste01');
+  assert.deepEqual(
+    [1, 2, 3, 4, 5].map(() => r.int(1000)),
+    [93, 783, 72, 253, 464]
+  );
+  assert.equal(criarRng('teste01').embaralhar([1, 2, 3, 4, 5, 6, 7, 8]).join(''), '43752861');
+  assert.equal(sementeDaPagina('/sudoku/facil/'), 'rbvadt');
+});
+
 test('entre() respeita os limites e embaralhar() preserva os itens', () => {
   const r = criarRng('x');
   for (let i = 0; i < 500; i++) {

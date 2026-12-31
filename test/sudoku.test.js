@@ -68,3 +68,11 @@ test('formato e nível desconhecidos viram 9 × 9 fácil; grade incompleta não 
   assert.equal(solucaoValida(j.solucao, 9, 3, 3), true);
   assert.equal(solucaoValida(j.enunciado, 9, 3, 3), false);
 });
+
+test('o código da folha abre sempre o mesmo sudoku', () => {
+  const { enunciado } = gerarSudoku({ semente: 'abc234' });
+  assert.equal(
+    Array.from(enunciado).join(''),
+    '005630108170500006206100040700209861040706050621305004060001709500003012907062400'
+  );
+});

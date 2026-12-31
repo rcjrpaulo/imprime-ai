@@ -1,11 +1,11 @@
 // Gera o site estático em dist/. Uso: npm run build
-import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, cpSync, existsSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, cpSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { enderecos } from './util.mjs';
 import { carregarTemas, validarTudo, PASTA_CONTEUDO } from './validar.mjs';
 import { validarConfig, cspMeta, problemasDeHtml } from './seguranca.mjs';
+import { versaoDosArquivos } from './site/versao.mjs';
 import { todasAsPaginas } from './paginas/index.mjs';
 import { renderizar } from './site/pagina.mjs';
 import { escreverDadosDosJogos, escreverImagens, escreverParaRobos } from './site/apoio.mjs';
@@ -64,17 +64,12 @@ const PASTAS = [
   ['vendor/fontes', 'fontes'],
 ];
 
-/** Copia o que vai para o navegador em assets/<versão>/. A versão é o resumo do conteúdo: mudou algo, muda o endereço. */
+/** Copia o que vai para o navegador em assets/<versão>/. */
 function copiarRecursos() {
-  const resumo = createHash('sha256');
-  for (const [origem] of PASTAS) {
-    const arquivos = readdirSync(join(RAIZ, origem), { recursive: true, withFileTypes: true })
-      .filter(e => e.isFile())
-      .map(e => join(e.parentPath, e.name))
-      .sort();
-    for (const arq of arquivos) resumo.update(arq.slice(RAIZ.length)).update(readFileSync(arq));
-  }
-  const versao = resumo.digest('hex').slice(0, 10);
+  const versao = versaoDosArquivos(
+    RAIZ,
+    PASTAS.map(([origem]) => origem)
+  );
   for (const [origem, destino] of PASTAS) {
     cpSync(join(RAIZ, origem), join(DIST, 'assets', versao, destino), {
       recursive: true,
@@ -86,7 +81,6 @@ function copiarRecursos() {
 
 function copiarLicencas() {
   const fontes = join(RAIZ, 'vendor/fontes');
-  if (!existsSync(fontes)) return;
   for (const arq of readdirSync(fontes).filter(a => a.startsWith('LICENCA')))
     cpSync(join(fontes, arq), join(DIST, 'licencas', arq));
 }
