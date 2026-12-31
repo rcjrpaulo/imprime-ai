@@ -6,8 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { cspMeta, problemasDeHtml } from './seguranca.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = join(RAIZ, 'dist');
-const config = JSON.parse(readFileSync(join(RAIZ, 'site.config.json'), 'utf8'));
+// DIST_DIR e SITE_CONFIG: os mesmos do build, para conferir uma cópia de teste.
+const DIST = process.env.DIST_DIR || join(RAIZ, 'dist');
+const config = JSON.parse(readFileSync(process.env.SITE_CONFIG || join(RAIZ, 'site.config.json'), 'utf8'));
 const base = (config.basePath || '').replace(/\/$/, '');
 if (!existsSync(DIST)) { console.error('dist/ não existe. Rode "npm run build" antes.'); process.exit(1); }
 

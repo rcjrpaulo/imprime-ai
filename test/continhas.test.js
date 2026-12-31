@@ -80,3 +80,13 @@ test('tabuada: em ordem, embaralhada e sorteio do treino', () => {
     ant = f;
   }
 });
+
+test('casos de borda: operação sem reagrupamento, filtro impossível e tabuada inteira', () => {
+  assert.equal(temReagrupamento('multiplicacao', 19, 9), false);
+  const [conta] = gerarContinhas({ mistura: [['subtracao', 3]], quantidade: 1, semente: 'x' });
+  assert.equal(conta.a - conta.b, conta.resultado);
+  assert.equal(gerarTabuada({ tabuadas: [2, 3], modo: 'embaralhada' }).length, 20, 'sem quantidade, todos os fatos entram uma vez');
+  // Sorteio viciado que repete sempre a mesma conta: desiste e devolve a primeira da tabuada
+  const viciado = { escolher: () => 7, entre: () => 5 };
+  assert.deepEqual(sortearFato([7], viciado, { a: 7, b: 5 }), { a: 7, b: 1, resultado: 7 });
+});

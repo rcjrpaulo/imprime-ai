@@ -40,7 +40,7 @@ export const JOGOS = [
 ];
 
 const cartoes = (u, lista = GERADORES) => `<ul class="grade-cartoes">${lista.map(([id, caminho, nome, cor, texto]) => `<li><a class="cartao cor-${cor}" href="${u(caminho)}">${ICONES[id]}<h3>${esc(nome)}</h3><p>${esc(texto)}</p></a></li>`).join('')}</ul>`;
-const links = (u, lista, colunas = false) => `<ul class="lista-links${colunas ? ' colunas' : ''}">${lista.map(([c, r]) => `<li><a href="${u(c)}">${esc(r)}</a></li>`).join('')}</ul>`;
+const links = (u, lista) => `<ul class="lista-links">${lista.map(([c, r]) => `<li><a href="${u(c)}">${esc(r)}</a></li>`).join('')}</ul>`;
 const blocoDia = (u) => `<ul class="dia">${JOGOS.map(([id, nome]) => `<li><a href="${u(`/jogar/${id}/`)}"><b>${esc(nome)}</b><small data-seq-jogo="${id}">Desafio de hoje</small></a></li>`).join('')}</ul>`;
 
 /** Datas ordenadas pela próxima ocorrência a partir do dia do build. */

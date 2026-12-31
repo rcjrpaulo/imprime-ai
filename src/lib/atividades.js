@@ -75,11 +75,14 @@ const cruzadinha = {
     const proprios = separarDicas(p.lista).filter((x) => chavePalavra(x.palavra).length >= 2);
     if (proprios.length >= 4) return { itens: proprios, proprios: true };
     const dicas = dados.tema ? dados.tema.dicas : DICAS_EXEMPLO;
+    if (!dicas) throw new Error('Este tema não tem dicas para cruzadinha. Escolha outro tema.');
     return { itens: Object.entries(dicas).map(([palavra, dica]) => ({ palavra, dica })), proprios: false };
   },
   gerar(p, dados) {
     const { itens, proprios } = this.itens(p, dados);
-    return { cruz: gerarCruzadinha({ itens, semente: p.s, maxPalavras: Number(p.q) || 10 }), proprios };
+    const cruz = gerarCruzadinha({ itens, semente: p.s, maxPalavras: Number(p.q) || 10 });
+    if (!cruz.linhas) throw new Error('Nenhuma palavra coube na cruzadinha. Use palavras de 2 a 15 letras.');
+    return { cruz, proprios };
   },
   montar(p, dados) {
     const { cruz, proprios } = this.gerar(p, dados);
@@ -122,7 +125,7 @@ const sudoku = {
   montar(p, dados) {
     const jogos = this.gerar(p);
     const n = jogos[0].n;
-    const rot = sd.ROTULOS_NIVEL[jogos[0].nivel] || 'Fácil';
+    const rot = sd.ROTULOS_NIVEL[jogos[0].nivel];
     const titulo = p.titulo || `Sudoku ${n} × ${n}: nível ${rot.toLowerCase()}`;
     const bloco = n === 9 ? 'cada quadrado 3 × 3' : n === 6 ? 'cada retângulo 2 × 3' : 'cada quadrado 2 × 2';
     const instrucao = `Complete com os números de 1 a ${n}. Cada linha, cada coluna e ${bloco} deve ter todos os números, sem repetir.`;
@@ -216,6 +219,8 @@ const continhas = {
 };
 
 // ---------------------------------------------------------------- tabuada
+/** Número de tabuada vindo das opções: sempre de 1 a 10. */
+const lim = (v, pad) => Math.min(10, Math.max(1, Number(v) || pad));
 const UM_A_DEZ = Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)]);
 const tabuada = {
   nome: 'Tabuada',
@@ -229,7 +234,6 @@ const tabuada = {
     return lista;
   },
   montar(p, dados) {
-    const lim = (v, pad) => Math.min(10, Math.max(1, Number(v) || pad));
     if (p.modo === 'tabela') {
       const titulo = p.titulo || 'Tabuada completa do 1 ao 10';
       return { titulo, folhas: [d.folha({ ...base(p, dados, { titulo }), instrucao: 'Tabela para consultar, colar no caderno ou deixar na parede.', miolo: d.htmlTabuadaTabela(), cabecalho: false })], gabaritos: [] };
@@ -300,7 +304,6 @@ const bingo = {
       return { tipo, porFolha: 4, cartelas: bg.gerarCartelas({ itens: SILABAS_BINGO, linhas: 4, colunas: 4, quantidade, semente: s }), sorteio: SILABAS_BINGO, nome: 'Bingo de sílabas' };
     }
     if (tipo === 'tabuada') {
-      const lim = (v, pad) => Math.min(10, Math.max(1, Number(v) || pad));
       const a = lim(p.de, 2), z = lim(p.ate, 5);
       let tabs = Array.from({ length: Math.abs(z - a) + 1 }, (_, i) => Math.min(a, z) + i);
       let itens = bg.itensBingoTabuada(tabs);
@@ -431,7 +434,7 @@ export function hashJogar(tipo, p, temaSlug) {
   if (tipo === 'tabuada') {
     if (p.modo === 'estudo') q.set('tab', p.n);
     else if (p.modo === 'embaralhada') {
-      const a = Math.min(Number(p.de) || 2, Number(p.ate) || 9), z = Math.max(Number(p.de) || 2, Number(p.ate) || 9);
+      const a = Math.min(lim(p.de, 2), lim(p.ate, 9)), z = Math.max(lim(p.de, 2), lim(p.ate, 9));
       q.set('tab', Array.from({ length: z - a + 1 }, (_, i) => a + i).join(','));
     }
     return q.toString();
@@ -456,8 +459,8 @@ export function htmlControles(tipo, p, dados) {
     const dica = c.dica ? `<small id="${id}-dica">${esc(c.dica)}</small>` : '';
     const descr = c.dica ? ` aria-describedby="${id}-dica"` : '';
     let campo;
-    if (c.tipo === 'area') campo = `<textarea id="${id}" name="${c.id}" rows="4" maxlength="${c.maximo || 600}"${descr}>${esc(p[c.id] || '')}</textarea>`;
-    else if (c.tipo === 'texto') campo = `<input id="${id}" name="${c.id}" type="text" maxlength="${c.maximo || 60}" value="${esc(p[c.id] || '')}"${descr}>`;
+    if (c.tipo === 'area') campo = `<textarea id="${id}" name="${c.id}" rows="4" maxlength="${c.maximo}"${descr}>${esc(p[c.id] || '')}</textarea>`;
+    else if (c.tipo === 'texto') campo = `<input id="${id}" name="${c.id}" type="text" maxlength="${c.maximo}" value="${esc(p[c.id] || '')}"${descr}>`;
     else campo = `<select id="${id}" name="${c.id}"${descr}>${c.opcoes.map(([v, r]) => `<option value="${esc(v)}"${String(p[c.id]) === String(v) ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select>`;
     return `<div class="campo campo-${c.tipo || 'select'}"><label for="${id}">${esc(c.rotulo)}</label>${campo}${dica}</div>`;
   }).join('');

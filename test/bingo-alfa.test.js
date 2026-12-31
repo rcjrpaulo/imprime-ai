@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gerarCartelas75, gerarCartelas, itensBingoTabuada, ordemDeSorteio } from '../src/lib/bingo.js';
 import { gerarAlfabetizacao, TIPOS, ehVogal } from '../src/lib/alfabetizacao.js';
-import { FIGURAS } from '../src/lib/figuras.js';
+import { FIGURAS, figuraSvg } from '../src/lib/figuras.js';
 
 const banco = JSON.parse(readFileSync(new URL('../conteudo/alfabetizacao.json', import.meta.url), 'utf8')).palavras;
 
@@ -80,4 +80,21 @@ test('exercícios de alfabetização coerentes e determinísticos', () => {
       if (tipo === 'ligue') assert.deepEqual(ex.ordemFiguras.slice().sort(), ex.itens.map((_, i) => i));
     }
   }
+});
+
+test('bingo com poucas combinações repete cartela em vez de travar', () => {
+  const cartelas = gerarCartelas({ itens: [1, 2, 3], linhas: 1, colunas: 2, quantidade: 5 });
+  assert.equal(cartelas.length, 5);
+  assert.equal(new Set(cartelas.map((c) => c.casas.slice().sort().join())).size, 3, 'só existem três pares possíveis');
+});
+
+test('figura desconhecida não desenha nada e tipo desconhecido de exercício usa o texto das vogais', () => {
+  assert.equal(figuraSvg('dragao'), '');
+  assert.match(figuraSvg('sol'), /^<svg class="figura"/);
+  assert.equal(gerarAlfabetizacao({ tipo: 'outro', banco: [], semente: 'a' }).rotulo, TIPOS.vogais.rotulo);
+});
+
+test('sílabas embaralhadas: palavra de sílabas iguais não entra em laço', () => {
+  const [item] = gerarAlfabetizacao({ tipo: 'ordenar', banco: [{ palavra: 'PAPA', silabas: ['PA', 'PA'], figura: 'sol' }], semente: 'a' }).itens;
+  assert.deepEqual(item.embaralhadas, ['PA', 'PA']);
 });

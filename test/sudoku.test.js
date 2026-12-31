@@ -45,3 +45,10 @@ test('verificador detecta grade com duas soluções e grade inválida', () => {
   assert.equal(solucaoValida(j.solucao, 4, 2, 2), true);
   assert.equal(contarSolucoes([1, 2, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0], 4, 2, 2, 2), 0, 'sem candidato para a 4ª casa');
 });
+
+test('formato e nível desconhecidos viram 9 × 9 fácil; grade incompleta não é solução', () => {
+  const j = gerarSudoku({ tamanho: 7, nivel: 'impossivel', semente: 'a' });
+  assert.deepEqual([j.n, j.nivel], [9, 'facil']);
+  assert.equal(solucaoValida(j.solucao, 9, 3, 3), true);
+  assert.equal(solucaoValida(j.enunciado, 9, 3, 3), false);
+});

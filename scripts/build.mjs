@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, enderecos } from './util.mjs';
-import { carregarTemas, validarTudo } from './validar.mjs';
+import { carregarTemas, validarTudo, PASTA_CONTEUDO } from './validar.mjs';
 import { imagemOg, icone } from './png.mjs';
 import { validarConfig, cspMeta, arquivoHeaders, securityTxt, problemasDeHtml } from './seguranca.mjs';
 import { paginasCacaPalavras, paginasCruzadinha, paginasSudoku, paginasLabirinto } from './paginas-passatempos.mjs';
@@ -32,8 +32,9 @@ const { erros: errosTemas } = validarTudo();
 if (errosTemas.length) { console.error(`Conteúdo com ${errosTemas.length} erro(s). Rode "npm run validar".`); process.exit(1); }
 
 const temas = carregarTemas();
-const datas = json('conteudo/datas.json').datas;
-const banco = json('conteudo/alfabetizacao.json').palavras;
+const conteudo = (arquivo) => JSON.parse(readFileSync(new URL(arquivo, PASTA_CONTEUDO), 'utf8'));
+const datas = conteudo('datas.json').datas;
+const banco = conteudo('alfabetizacao.json').palavras;
 const metricas = json('vendor/fontes/metricas.json');
 const hoje = process.env.DATA_BUILD ? new Date(`${process.env.DATA_BUILD}T12:00:00`) : new Date();
 const temAds = !!config.adsenseClient, temGa = !!config.ga4Id;
@@ -67,7 +68,7 @@ const temaPublico = (slug) => ({ titulo: temas[slug].titulo, palavras: temas[slu
 
 function migalhasHtml(pg) {
   if (pg.caminho === '/' || pg.semIndice) return '';
-  const itens = [['Início', '/'], ...(pg.migalhas || [])];
+  const itens = [['Início', '/'], ...pg.migalhas];
   return `<nav class="migalhas" aria-label="Você está em"><ol>${itens.map(([r, c]) => `<li><a href="${u(c)}">${esc(r)}</a></li>`).join('')}<li aria-current="page">${esc(pg.h1)}</li></ol></nav>`;
 }
 
@@ -75,7 +76,7 @@ function gruposHtml(pg) {
   return (pg.grupos || []).filter((g) => g.links.length).map((g) => `<section><h2>${esc(g.h2)}</h2><ul class="lista-links${g.colunas ? ' colunas' : ''}">${g.links.map(([c, r]) => `<li><a href="${u(c).replace(/&/g, '&amp;')}">${esc(r)}</a></li>`).join('')}</ul></section>`).join('');
 }
 
-const faqHtml = (faq) => (faq || []).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+const faqHtml = (faq) => faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 const secoesHtml = (pg) => (pg.secoes || []).map((s) => `<h2>${esc(s.h2)}</h2>${s.html}`).join('');
 const anuncio = (posicao) => (temAds ? `<div class="ad-slot tela" hidden><ins class="adsbygoogle" data-ad-client="${esc(config.adsenseClient)}" data-ad-format="auto" data-full-width-responsive="true" data-tag-for-child-directed-treatment="1" data-posicao="${posicao}"></ins></div>` : '');
 
@@ -89,7 +90,6 @@ function apoioHtml() {
 
 function atividadeHtml(pg) {
   const { tipo, params = {}, temaSlug = '' } = pg.atividade;
-  if (temaSlug && !temas[temaSlug]) throw new Error(`${pg.caminho}: tema inexistente "${temaSlug}"`);
   const pagina = { ...params, s: sementeDaPagina(pg.caminho) };
   const dados = { tipo, pagina, tema: temaSlug ? temaPublico(temaSlug) : null, temaSlug, site };
   if (tipo === 'alfabetizacao') dados.banco = banco;
@@ -134,7 +134,7 @@ function estruturados(pg, canonical) {
   if (pg.caminho === '/') lista.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: config.nome, url: abs('/'), inLanguage: 'pt-BR', description: pg.descricao, publisher: equipe });
   if (pg.caminho === '/sobre/') lista.push({ '@context': 'https://schema.org', ...equipe });
   if (pg.caminho !== '/' && !pg.semIndice) {
-    const itens = [['Início', '/'], ...(pg.migalhas || []), [pg.h1, pg.caminho]];
+    const itens = [['Início', '/'], ...pg.migalhas, [pg.h1, pg.caminho]];
     lista.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: itens.map(([name, c], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(c) })) });
   }
   if (pg.faq && pg.faq.length) lista.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: pg.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
@@ -156,7 +156,7 @@ ${temAds ? '<label><input type="checkbox" data-consentir="anuncios"> Anúncios <
 function layout(pg, miolo, { scripts = [], classe = 'pagina-comum' } = {}) {
   const canonical = abs(pg.caminho === '/404.html' ? '/' : pg.caminho);
   const titulo = pg.tituloCompleto ? pg.titulo : `${pg.titulo} | ${config.nome}`;
-  const og = abs(`/og/${pg.og || 'capa'}.png`);
+  const og = abs(`/og/${pg.og}.png`);
   const secao = '/' + pg.caminho.split('/')[1] + '/';
   return `<!doctype html>
 <html lang="pt-BR" data-base="${esc(basePath)}">
@@ -243,7 +243,7 @@ ${gruposHtml(pg)}`;
     return layout(pg, miolo, { scripts: [`cliente/jogo-${pg.jogo}.js`], classe: `pagina-comum pagina-jogo cor-${pg.cor}` });
   }
   const miolo = `${cabecalho}
-${pg.corpo || ''}
+${pg.corpo}
 ${pg.faq ? `<section class="faq texto"><h2>Perguntas frequentes</h2>${faqHtml(pg.faq)}</section>` : ''}
 ${gruposHtml(pg)}${pg.caminho === '/sobre/' ? apoioHtml() : ''}`;
   return layout(pg, miolo);
@@ -276,7 +276,7 @@ const OGS = {
   bingo: ['BINGO', '#c0392b', 'CARTELAS DE BINGO PARA IMPRIMIR'], alfabetizacao: ['ALFABETO', '#6c9a1f', 'ATIVIDADES DE ALFABETIZAÇÃO PARA IMPRIMIR'],
 };
 for (const [chave, [destaque, cor, rodape]] of Object.entries(OGS)) escrever(`og/${chave}.png`, imagemOg({ destaque, cor, rodape }));
-for (const pg of paginas) if (!OGS[pg.og || 'capa']) throw new Error(`${pg.caminho}: imagem og desconhecida "${pg.og}"`);
+for (const pg of paginas) if (!OGS[pg.og]) throw new Error(`${pg.caminho}: imagem og desconhecida "${pg.og}"`);
 escrever('favicon.svg', LOGO.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ''));
 for (const [nome, tam] of [['favicon-32.png', 32], ['apple-touch-icon.png', 180], ['icone-192.png', 192], ['icone-512.png', 512]]) escrever(nome, icone(tam));
 escrever('manifest.webmanifest', JSON.stringify({

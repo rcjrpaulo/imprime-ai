@@ -14,6 +14,7 @@ iniciar({
   async montar(ctx) {
     const { opts, palco } = ctx;
     const tema = opts.lista ? null : await buscarJson(`/dados/tema/${opts.tema}.json`);
+    if (!ctx.atual()) return;
     const { cruz } = ATIVIDADES.cruzadinha.gerar({ ...ATIVIDADES.cruzadinha.padrao, s: ctx.semente, q: opts.q, lista: opts.lista || '' }, { tema });
     ctx.imprimir(tema ? `${base}/cruzadinha/${opts.tema}/#${new URLSearchParams({ s: ctx.semente, q: opts.q })}` : `${base}/cruzadinha/#${new URLSearchParams({ s: ctx.semente, q: opts.q, lista: opts.lista })}`);
     const palavras = [
@@ -94,7 +95,7 @@ iniciar({
         const alvo = `${l + mov[0]},${c + mov[1]}`;
         if (!casas.has(alvo)) return;
         const ops = palavrasDaCasa(alvo);
-        const pref = ops.find((p) => p.h === (mov[0] === 0)) || ops[0];
+        const pref = ops.find((p) => p.h === (mov[0] === 0)); // casas vizinhas são sempre da mesma palavra
         focar(pref, pref.casas.indexOf(alvo));
       });
     });

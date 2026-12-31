@@ -1,13 +1,16 @@
 // Valida os arquivos de conteúdo (conteudo/temas/*.json e conteudo/alfabetizacao.json).
 // Uso: npm run validar            (sai com código 1 se houver erro)
 import { readFileSync, readdirSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { chavePalavra } from '../src/lib/texto.js';
 import { FIGURAS } from '../src/lib/figuras.js';
 
 export const GRUPOS = ['natureza', 'escola', 'cotidiano', 'brasil-e-mundo', 'datas', 'ingles', 'cultura'];
 export const REGRAS = { minPalavras: 16, maxPalavras: 40, minLetras: 3, maxLetras: 16, minDicas: 10, minDica: 8, maxDica: 95 };
 
-const raiz = new URL('../conteudo/', import.meta.url);
+// CONTEUDO_DIR existe para os testes montarem o site com um conteúdo de propósito errado.
+export const PASTA_CONTEUDO = process.env.CONTEUDO_DIR ? pathToFileURL(`${process.env.CONTEUDO_DIR}/`) : new URL('../conteudo/', import.meta.url);
+const raiz = PASTA_CONTEUDO;
 
 export function validarTema(slug, tema, datasConhecidas = null) {
   const erros = [], avisos = [];
@@ -54,7 +57,7 @@ export function validarTema(slug, tema, datasConhecidas = null) {
       const alvo = palavra.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-ZÇ]+/g, ' ');
       if (limpa.includes(` ${alvo} `)) erro(`a dica de "${palavra}" entrega a resposta`);
     }
-    const semDica = palavras.filter((p) => !(p in tema.dicas));
+    const semDica = palavras.filter((p) => !dicas.some(([palavra]) => palavra === p));
     if (semDica.length) avisos.push(`${slug}: ${semDica.length} palavra(s) sem dica (ficam só no caça-palavras): ${semDica.join(', ')}`);
   }
   return { erros, avisos };

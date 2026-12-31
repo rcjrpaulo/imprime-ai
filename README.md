@@ -23,9 +23,10 @@ Toque em um print para abrir a página no site.
 Precisa de Node 22 ou mais novo.
 
 ```bash
-npm ci               # instala a única dependência de desenvolvimento (puppeteer-core, usada só no e2e e nos pins)
+npm ci               # instala as dependências de desenvolvimento (c8 e jsdom nos testes; puppeteer-core no e2e e nos pins)
 npm run validar      # confere os arquivos de conteúdo
-npm test             # testes unitários (geradores, datas, segurança)
+npm test             # testes unitários (geradores, telas, jogos, build, segurança)
+npm run coverage     # os mesmos testes, com cobertura: falha abaixo de 99% (linhas, statements, funções e branches)
 npm run build        # monta o site em dist/
 npm run check        # confere links internos, títulos, descrições e sitemap do dist/
 npm run serve        # serve dist/ em http://127.0.0.1:8104/imprime-ai/ (só nesta máquina)
@@ -142,7 +143,7 @@ Gera `pins/<pagina>.png` (1000 × 1500) e `pins/pins.csv` (título, descrição,
 
 - **Todo mês**: aceitar as atualizações do Dependabot depois de ver o CI verde; olhar o Search Console.
 - **Antes das datas comemorativas**: conferir os temas da data e gerar os pins com 30 a 45 dias de antecedência.
-- **Ao mexer em conteúdo**: `npm run validar && npm test && npm run build && npm run check`.
+- **Ao mexer em conteúdo**: `npm run validar && npm run coverage && npm run build && npm run check`.
 - **Ao mexer em telas ou jogos**: `npm run e2e`.
 
 ## Licenças

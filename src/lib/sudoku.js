@@ -173,7 +173,7 @@ export function gerarSudoku({ tamanho = 9, nivel = 'facil', semente = 'a' }) {
     if (ok) pistas -= casas.length;
     else casas.forEach((k, j) => { enunciado[k] = guardado[j]; });
   }
-  return { n: f.n, bl: f.bl, bc: f.bc, nivel, enunciado, solucao, pistas };
+  return { n: f.n, bl: f.bl, bc: f.bc, nivel: NIVEIS[f.n][nivel] ? nivel : 'facil', enunciado, solucao, pistas };
 }
 
 /** Confere se uma grade completa obedece às regras. */

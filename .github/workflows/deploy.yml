@@ -37,8 +37,8 @@ jobs:
         run: npm audit --audit-level=high
       - name: Validar conteúdo
         run: npm run validar
-      - name: Testes
-        run: npm test
+      - name: Testes, com cobertura mínima de 99%
+        run: npm run coverage
       - name: Build
         run: npm run build
       - name: Conferir links internos

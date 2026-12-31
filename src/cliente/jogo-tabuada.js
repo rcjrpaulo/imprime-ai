@@ -18,7 +18,7 @@ iniciar({
     const perguntas = [];
     for (let i = 0; i < TOTAL; i++) perguntas.push(sortearFato(tabs, rng, perguntas[i - 1]));
     const chaveRecorde = `imprimeai:tabuada:recorde:${tabs.join(',')}`;
-    const nomeTabs = tabs.length === 1 ? `Tabuada do ${tabs[0]}` : tabs.length === 8 && tabs[0] === 2 ? 'Tabuadas do 2 ao 9' : `Tabuadas do ${tabs.join(', ')}`;
+    const nomeTabs = tabs.length === 1 ? `Tabuada do ${tabs[0]}` : tabs.join(',') === '2,3,4,5,6,7,8,9' ? 'Tabuadas do 2 ao 9' : `Tabuadas do ${tabs.join(', ')}`;
 
     palco.innerHTML = `<div class="ttj"><p class="titulo-jogo">${nomeTabs}: ${TOTAL} perguntas</p>
 ${ctx.modo === 'livre' ? `<fieldset class="sem-borda"><legend class="so-leitor">Tabuadas do treino</legend><div class="ttj-tabs">${Array.from({ length: 10 }, (_, i) => `<label><input type="checkbox" value="${i + 1}"${tabs.includes(i + 1) ? ' checked' : ''}>${i + 1}</label>`).join('')}</div></fieldset>` : ''}

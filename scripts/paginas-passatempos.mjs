@@ -122,6 +122,7 @@ export function paginasCacaPalavras({ temas, datas, u }) {
     'letras-grandes': { v: 'letras-grandes', tema: 'frutas', h1: 'Caça-palavras com letras grandes', titulo: 'Caça-palavras com letras grandes para imprimir', descricao: 'Caça-palavras de letras grandes para imprimir: diagrama 10 × 10 que ocupa a folha A4 inteira, com letras de cerca de 1 cm. Para baixa visão, idosos e crianças pequenas.', intro: 'O diagrama ocupa a largura toda da folha A4 e cada letra fica com cerca de 1 cm de altura. São 8 palavras por folha, com lista também ampliada.', texto: 'Além de ajudar quem tem baixa visão, as letras grandes são ótimas para a educação infantil e para atividades coletivas: a folha pode ser colada no quadro ou ampliada na copiadora sem perder a nitidez.' },
   };
   for (const [slugColecao, c] of Object.entries(COLECOES)) {
+    if (!temas[c.tema]) throw new Error(`/caca-palavras/${slugColecao}/: tema inexistente "${c.tema}"`);
     const lista = slugs.filter((s) => temVersao(temas[s], c.v));
     const preferidos = c.v === 'idosos' ? ['flores', 'ervas-e-temperos', 'antigamente', 'ritmos-brasileiros', 'comidas-brasileiras', 'costura-e-artesanato', 'frutas', 'aves', 'cozinha', 'estados-do-brasil', 'capitais-do-brasil', 'biblico'] : [];
     const ordenada = [...preferidos.filter((s) => lista.includes(s)), ...lista.filter((s) => !preferidos.includes(s))];

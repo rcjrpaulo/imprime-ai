@@ -90,24 +90,27 @@ export function iniciar(def) {
       ligarRelogio();
       await def.montar({
         opts, semente, palco, modo,
-        info: (texto) => { elInfo.textContent = texto; },
+        // Um jogo já trocado por outro (rede lenta, resposta pendente) não pode mexer no que está na tela.
+        atual: () => minha === rodada,
+        info: (texto) => { if (minha === rodada) elInfo.textContent = texto; },
         imprimir: (href) => { const a = $('j-imprimir'); if (a) { a.href = href; a.hidden = !href; } },
-        terminar: (detalhe = '') => terminar(detalhe),
+        terminar: (detalhe) => { if (minha === rodada) terminar(detalhe); },
         segundos: () => (Date.now() - inicio) / 1000,
       });
     } catch (e) {
+      if (minha !== rodada) return;
       palco.textContent = `Não deu para montar o jogo: ${e.message}`;
     }
     mostrarSequencia();
   }
 
   function terminar(detalhe) {
-    if (!estado || estado.terminado) return;
+    if (estado.terminado) return;
     estado.terminado = true;
     pararRelogio();
     const seg = (Date.now() - inicio) / 1000;
     elTempo.textContent = tempoTexto(seg);
-    let texto = `Tempo: ${tempoTexto(seg)}.${detalhe ? ' ' + detalhe : ''}`;
+    let texto = `Tempo: ${tempoTexto(seg)}. ${detalhe}`;
     if (estado.modo === 'dia') {
       const novo = registrarDia(sequenciaValida(guardar.ler(chaveSeq)), dataLocal());
       guardar.gravar(chaveSeq, novo);

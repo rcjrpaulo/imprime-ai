@@ -69,3 +69,20 @@ test('palavras que não cabem são informadas em "fora"', () => {
   const j = gerarCacaPalavras({ palavras: ['ABCDEFGHIJ', 'KLMNOPQRST', 'UVXZABCDEF', 'GHIJKLMNOP', 'QRSTUVXZAB', 'CDEFGHIJKL', 'MNOPQRSTUV'], linhas: 10, colunas: 10, nivel: 'facil', maxPalavras: 7, semente: 'cheio' });
   assert.equal(j.palavras.length + j.fora.length, 7);
 });
+
+test('diagrama cheio: a palavra que não coube dá lugar a uma da reserva', () => {
+  const cinco = ['BANCO', 'CESTO', 'DEDAL', 'FILME', 'GRUPO', 'HOTEL', 'JUNHO', 'LIMPO', 'MUNDO'];
+  let trocou = 0;
+  for (let s = 0; s < 30; s++) {
+    const j = gerarCacaPalavras({ palavras: [...cinco, 'SOL', 'LUA', 'PE'], linhas: 5, colunas: 5, nivel: 'facil', maxPalavras: 7, semente: `r${s}` });
+    for (const p of j.palavras) assert.equal(celulasDaPalavra(p).map(([l, c]) => j.grade[l][c]).join(''), p.chave);
+    for (const f of j.fora) assert.ok(!j.palavras.some((p) => p.texto === f));
+    if (j.fora.length && j.palavras.length + j.fora.length > 7) trocou++;
+  }
+  assert.ok(trocou > 0, 'em algum sorteio a reserva entrou no lugar');
+});
+
+test('nível desconhecido usa as direções do médio', () => {
+  const j = gerarCacaPalavras({ palavras: ['GATO', 'PATO', 'RATO', 'BOLA'], nivel: 'outro', semente: 'a' });
+  for (const p of j.palavras) assert.ok(NIVEIS.medio.direcoes.some(([l, c]) => l === p.dl && c === p.dc));
+});

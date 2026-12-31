@@ -22,7 +22,8 @@ export function limparSlug(valor, padrao = '') {
 /** Valor de opção (nível, tamanho, quantidade, lista de tabuadas): curto e sem símbolos. */
 export function limparCodigo(valor, padrao = '') {
   const s = typeof valor === 'string' ? valor : '';
-  return /^[A-Za-z0-9,-]{1,24}$/.test(s) ? s : padrao;
+  // "constructor", "toString" etc. existem em todo objeto e passariam por uma opção de verdade nas tabelas.
+  return /^[A-Za-z0-9,-]{1,24}$/.test(s) && !(s in Object.prototype) ? s : padrao;
 }
 
 /** Texto livre: tira caracteres de controle (menos quebra de linha) e marcas de direção, e corta no limite. */

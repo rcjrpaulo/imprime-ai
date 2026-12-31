@@ -79,7 +79,8 @@ iniciar({
       const b = e.target.closest('button');
       if (b) por(Number(b.dataset.v));
     });
-    palco.addEventListener('keydown', (e) => {
+    // No quadro deste jogo, e não no palco: o palco continua na tela quando começa outro jogo.
+    palco.querySelector('.sdj').addEventListener('keydown', (e) => {
       if (sel < 0) return;
       const mov = { ArrowUp: -n, ArrowDown: n, ArrowLeft: -1, ArrowRight: 1 }[e.key];
       if (mov) {

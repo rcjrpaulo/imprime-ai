@@ -13,7 +13,7 @@ Atualizado em 30/12/2026.
 - **BNCC**: o site não afirma alinhamento e não cita códigos de habilidade, porque nenhum foi conferido na fonte oficial. As indicações "para o 1º ano" etc. são sugestões nossas e a página diz isso.
 - **Caligrafia**: a fonte cursiva é a Playwrite BR normal, com o pontilhado feito por padrão em SVG; a letra bastão pontilhada é a Raleway Dots. A variante Playwrite BR Guides foi avaliada e descartada (traz as linhas-guia dentro da própria fonte, o que não combina com a pauta desenhada pela folha).
 - **Ligue palavra e figura** só usa palavras com desenho próprio em `src/lib/figuras.js` (46 desenhos em SVG feitos para o projeto). Nenhuma imagem de terceiros.
-- **Dependências**: uma só, de desenvolvimento (`puppeteer-core` 26.3.0, versão exata, usada no e2e e nos pins). A linha 24.x foi trocada porque o `npm audit` acusava 5 falhas altas em dependências dela. Nada de terceiros roda no navegador do visitante.
+- **Dependências**: só de desenvolvimento e com versão exata: `puppeteer-core` 26.3.0 (e2e e pins), `c8` 9.1.0 (cobertura; a linha 10+ traz avisos no `npm audit`) e `jsdom` 31.3.0 (testes de tela). A linha 24.x foi trocada porque o `npm audit` acusava 5 falhas altas em dependências dela. Nada de terceiros roda no navegador do visitante.
 - **Afiliados**: formato `{ "id": { "rotulo", "url" } }`, só `https://`.
 
 ## O que o GitHub Pages não permite

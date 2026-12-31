@@ -231,7 +231,7 @@ export function htmlSorteio(itens, { perguntas = null } = {}) {
 const casaLetra = (conteudo = '', classe = '') => `<span class="al-casa ${classe}">${conteudo}</span>`;
 
 export function htmlAlfabetizacao(ex, gabarito) {
-  const fig = (it) => (it.figura ? figuraSvg(it.figura, 'al-fig') : '');
+  const fig = (it) => figuraSvg(it.figura, 'al-fig');
   const { tipo, itens } = ex;
   if (tipo === 'ligue') {
     const esq = itens.map((it, i) => `<li><span>${e(it.palavra)}</span><i class="al-ponto" data-n="${gabarito ? i + 1 : ''}"></i></li>`).join('');

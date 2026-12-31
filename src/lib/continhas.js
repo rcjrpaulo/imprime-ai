@@ -87,7 +87,7 @@ export function gerarContinhas({ mistura, reagrupamento = 'tanto', quantidade = 
   for (let i = 0; i < quantidade; i++) {
     const [op, nivel] = mistura[i % mistura.length];
     const def = NIVEIS[op][nivel];
-    let escolhida = null;
+    let escolhida;
     for (let t = 0; t < 4000; t++) {
       const { a, b } = def.gerar(rng);
       if (def.reagrupa && reagrupamento !== 'tanto') {
@@ -101,7 +101,6 @@ export function gerarContinhas({ mistura, reagrupamento = 'tanto', quantidade = 
       vistas.add(chave);
       break;
     }
-    if (!escolhida) escolhida = def.gerar(rng);
     const { a, b } = escolhida;
     const conta = { op, sinal: OPERACOES[op].sinal, a, b, ...calcular(op, a, b), lacuna: null };
     if (lacuna && conta.resto === 0) conta.lacuna = rng.chance(0.5) ? 'a' : 'b';

@@ -76,8 +76,7 @@ if ((cfg.adsense || cfg.ga4) && aviso) {
     if (caixaAds) caixaAds.checked = !!(e && e.anuncios); // sem escolha anterior: nada marcado
     if (caixaEst) caixaEst.checked = !!(e && e.estatisticas);
     aviso.hidden = false;
-    const primeiro = aviso.querySelector('input, button');
-    if (primeiro) primeiro.focus();
+    aviso.querySelector('input, button').focus();
   };
   const decidir = (anuncios, estatisticas) => {
     const antes = atual();

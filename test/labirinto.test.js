@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gerarLabirinto, podeMover, NIVEIS, N, L, S, O } from '../src/lib/labirinto.js';
+import { gerarLabirinto, resolverLabirinto, podeMover, NIVEIS, N, L, S, O } from '../src/lib/labirinto.js';
 
 test('labirinto perfeito: todas as casas ligadas, sem ciclos, passagens simétricas', () => {
   for (const nv of Object.values(NIVEIS)) {
@@ -39,4 +39,8 @@ test('a solução vai do início à chegada só por passagens abertas, sem repet
 test('determinístico pela semente', () => {
   assert.deepEqual(gerarLabirinto({ linhas: 10, colunas: 8, semente: 'z' }), gerarLabirinto({ linhas: 10, colunas: 8, semente: 'z' }));
   assert.notDeepEqual(gerarLabirinto({ linhas: 10, colunas: 8, semente: 'z' }).casas, gerarLabirinto({ linhas: 10, colunas: 8, semente: 'y' }).casas);
+});
+
+test('casas sem ligação: não há caminho para mostrar', () => {
+  assert.deepEqual(resolverLabirinto([[0, 0], [0, 0]], [0, 0], [1, 1]), []);
 });

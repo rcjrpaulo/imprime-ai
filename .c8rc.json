@@ -1,0 +1,17 @@
+{
+  "//": [
+    "Fora da medição: e2e.mjs (é o próprio teste no Chrome), servidor.mjs (servidor local de desenvolvimento), navegador.mjs (acha o Chrome instalado),",
+    "captura.mjs, galeria.mjs e pins.mjs (imagens feitas com o Chrome). preparar-fontes.py é ferramenta avulsa em Python, usada uma vez."
+  ],
+  "all": true,
+  "src": ["src", "scripts"],
+  "include": ["src/**/*.js", "scripts/**/*.mjs"],
+  "exclude": ["scripts/e2e.mjs", "scripts/servidor.mjs", "scripts/navegador.mjs", "scripts/captura.mjs", "scripts/galeria.mjs", "scripts/pins.mjs"],
+  "reporter": ["text", "json"],
+  "reports-dir": "coverage",
+  "check-coverage": true,
+  "lines": 99,
+  "statements": 99,
+  "functions": 99,
+  "branches": 99
+}

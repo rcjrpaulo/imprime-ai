@@ -9,14 +9,17 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test \"test/*.test.js\"",
+    "test": "node --test --test-concurrency=3 \"test/*.test.js\"",
     "validar": "node scripts/validar.mjs",
     "check": "node scripts/check.mjs",
     "serve": "node scripts/servidor.mjs",
     "e2e": "node scripts/e2e.mjs",
-    "pins": "node scripts/pins.mjs"
+    "pins": "node scripts/pins.mjs",
+    "coverage": "c8 --check-coverage --lines 99 --statements 99 --functions 99 --branches 99 npm test"
   },
   "devDependencies": {
+    "c8": "9.1.0",
+    "jsdom": "31.3.0",
     "puppeteer-core": "26.3.0"
   }
 }

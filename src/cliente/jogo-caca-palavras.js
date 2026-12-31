@@ -7,10 +7,6 @@ import { hashTexto } from '../lib/rng.js';
 const CORES = ['#e4572e', '#2f6fb7', '#2f9e6e', '#d99a06', '#7a58c7', '#d9488b', '#0f8a94', '#6c9a1f'];
 const SVG = 'http://www.w3.org/2000/svg';
 
-async function tema(slug) {
-  return slug ? buscarJson(`/dados/tema/${slug}.json`) : null;
-}
-
 iniciar({
   jogo: 'caca-palavras',
   padrao: { tema: 'animais', nivel: 'medio', tam: 'm', lista: '' },
@@ -21,7 +17,8 @@ iniciar({
   },
   async montar(ctx) {
     const { opts, palco } = ctx;
-    const dadosTema = opts.lista ? null : await tema(opts.tema);
+    const dadosTema = opts.lista ? null : await buscarJson(`/dados/tema/${opts.tema}.json`);
+    if (!ctx.atual()) return;
     const p = { ...ATIVIDADES['caca-palavras'].padrao, s: ctx.semente, nivel: opts.nivel, tam: opts.tam, lista: opts.lista || '' };
     const { jogo } = ATIVIDADES['caca-palavras'].gerar(p, { tema: dadosTema });
     const { linhas, colunas, grade, palavras } = jogo;

@@ -36,7 +36,7 @@ test('folhas de todas as atividades continuam inofensivas com payloads em todos 
   for (const tipo of Object.keys(ATIVIDADES)) {
     for (const carga of PAYLOADS) {
       const lista = tipo === 'cruzadinha'
-        ? Array.from({ length: 6 }, (_, i) => `${carga}${'abcdef'[i]}casa = ${carga}`).join('\n')
+        ? ['casa', 'asa', 'saco', 'caso', `${carga}a`, 'cama'].map((palavra) => `${palavra} = ${carga}`).join('\n')
         : Array.from({ length: 14 }, (_, i) => `${carga}${'abcdefghijklmn'[i]}`).join(',');
       const doEndereco = { s: carga, titulo: carga, lista, texto: `${carga}\n${carga}`, nivel: carga, tam: carga, tipo: tipo === 'bingo' ? 'palavras' : carga, q: carga, modo: carga, estilo: carga, traco: carga, op: carga, n: carga, f: carga, r: carga, letras: carga, cab: carga, banco: carga, de: carga, ate: carga };
       const p = resolverParametros(tipo, {}, doEndereco);
@@ -121,6 +121,13 @@ test('dados do localStorage são conferidos antes de usar', () => {
   assert.equal(consentimentoValido(lerJson('{"v":1,"anuncios":"sim","estatisticas":true}')), null);
   assert.equal(consentimentoValido(lerJson('"sim"')), null);
   assert.deepEqual(consentimentoValido({ v: 1, anuncios: false, estatisticas: true, extra: '<x>' }), { v: 1, anuncios: false, estatisticas: true });
+});
+
+test('valores do tipo errado ou fora da faixa nunca passam pelos validadores', () => {
+  for (const v of [null, 5, {}, []]) assert.deepEqual([limparSemente(v, 'x'), limparSlug(v, 'x'), limparCodigo(v, 'x'), limparTexto(v), urlExternaSegura(v)], ['x', 'x', 'x', '', '']);
+  assert.equal(sequenciaValida({ dias: 3 }), null);
+  assert.deepEqual(sequenciaValida({ ultimo: '2026-12-30' }), { ultimo: '2026-12-30', dias: 0, melhor: 0 });
+  assert.equal(urlExternaSegura('não é endereço'), '');
 });
 
 test('identificadores e endereços da configuração', () => {

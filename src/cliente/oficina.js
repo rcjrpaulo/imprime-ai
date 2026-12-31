@@ -65,12 +65,13 @@ form.addEventListener('submit', (e) => e.preventDefault());
 
 $('btn-outra').addEventListener('click', () => { p.s = novaSemente(); desenhar(); gravarHash(); });
 $('btn-imprimir').addEventListener('click', () => window.print());
+const rotuloLink = $('btn-link').textContent;
 $('btn-link').addEventListener('click', async (e) => {
   gravarHash();
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText(location.href); b.textContent = 'Link copiado!'; }
   catch { b.textContent = 'Copie o endereço do navegador'; }
-  setTimeout(() => { b.textContent = 'Copiar link desta folha'; }, 2500);
+  setTimeout(() => { b.textContent = rotuloLink; }, 2500);
 });
 
 const marcador = $('com-gabarito');
