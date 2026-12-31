@@ -5,3 +5,4 @@ pins/
 *.log
 .tmp/
 coverage/
+.claude/settings.local.json
