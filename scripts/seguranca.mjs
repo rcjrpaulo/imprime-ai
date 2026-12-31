@@ -3,29 +3,36 @@
 // quando adsenseClient e/ou ga4Id estão preenchidos.
 import { idAdsenseValido, idGa4Valido, urlExternaSegura } from '../src/lib/seguro.js';
 
+const EMAIL = /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
+
+const enderecoErrado = c => !/^https:\/\/[a-z0-9.-]+(\/[A-Za-z0-9._~-]+)*$/.test(c.baseUrl || '');
+const pastaErrada = c => !/^(\/[A-Za-z0-9._~-]+)*$/.test(c.basePath || '');
+const pastaForaDoEndereco = c => c.baseUrl && c.basePath && !c.baseUrl.endsWith(c.basePath);
+const pixErrado = c =>
+  c.pixChave && (typeof c.pixChave !== 'string' || c.pixChave.length > 140 || /[<>"']/.test(c.pixChave));
+const afiliadoErrado = a =>
+  !a || typeof a.rotulo !== 'string' || !urlExternaSegura(a.url) || !a.url.startsWith('https://');
+
+// [a configuração tem este problema?, mensagem], na ordem em que o build mostra
+const REGRAS = [
+  [enderecoErrado, 'baseUrl precisa ser um endereço https sem barra no fim.'],
+  [pastaErrada, 'basePath precisa ser vazio ou começar com "/" (ex.: /imprime-ai).'],
+  [pastaForaDoEndereco, 'baseUrl precisa terminar com o basePath.'],
+  [
+    c => c.adsenseClient && !idAdsenseValido(c.adsenseClient),
+    'adsenseClient inválido: use o formato ca-pub-0000000000000000.',
+  ],
+  [c => c.ga4Id && !idGa4Valido(c.ga4Id), 'ga4Id inválido: use o formato G-XXXXXXXXXX.'],
+  [c => c.emailContato && !EMAIL.test(c.emailContato), 'emailContato não parece um e-mail.'],
+  [pixErrado, 'pixChave inválida.'],
+];
+
 /** Confere a configuração; devolve { erros, avisos }. O build para se houver erro. */
 export function validarConfig(config) {
-  const erros = [],
-    avisos = [];
-  if (!/^https:\/\/[a-z0-9.-]+(\/[A-Za-z0-9._~-]+)*$/.test(config.baseUrl || ''))
-    erros.push('baseUrl precisa ser um endereço https sem barra no fim.');
-  if (!/^(\/[A-Za-z0-9._~-]+)*$/.test(config.basePath || ''))
-    erros.push('basePath precisa ser vazio ou começar com "/" (ex.: /imprime-ai).');
-  if (config.baseUrl && config.basePath && !config.baseUrl.endsWith(config.basePath))
-    erros.push('baseUrl precisa terminar com o basePath.');
-  if (config.adsenseClient && !idAdsenseValido(config.adsenseClient))
-    erros.push('adsenseClient inválido: use o formato ca-pub-0000000000000000.');
-  if (config.ga4Id && !idGa4Valido(config.ga4Id)) erros.push('ga4Id inválido: use o formato G-XXXXXXXXXX.');
-  if (config.emailContato && !/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(config.emailContato))
-    erros.push('emailContato não parece um e-mail.');
-  if (
-    config.pixChave &&
-    (typeof config.pixChave !== 'string' || config.pixChave.length > 140 || /[<>"']/.test(config.pixChave))
-  )
-    erros.push('pixChave inválida.');
+  const erros = REGRAS.filter(([temProblema]) => temProblema(config)).map(([, mensagem]) => mensagem);
+  const avisos = [];
   for (const [id, a] of Object.entries(config.afiliados || {})) {
-    if (!a || typeof a.rotulo !== 'string' || !urlExternaSegura(a.url) || !a.url.startsWith('https://'))
-      erros.push(`afiliados.${id}: informe { "rotulo": "...", "url": "https://..." }.`);
+    if (afiliadoErrado(a)) erros.push(`afiliados.${id}: informe { "rotulo": "...", "url": "https://..." }.`);
   }
   if (!config.emailContato) {
     avisos.push(

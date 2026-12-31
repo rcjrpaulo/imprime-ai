@@ -22,10 +22,7 @@ export const PASTA_CONTEUDO = process.env.CONTEUDO_DIR
   : new URL('../conteudo/', import.meta.url);
 const raiz = PASTA_CONTEUDO;
 
-export function validarTema(slug, tema, datasConhecidas = null) {
-  const erros = [],
-    avisos = [];
-  const erro = m => erros.push(`${slug}: ${m}`);
+function conferirCampos(slug, tema, datasConhecidas, erro) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) erro('nome de arquivo deve ser minúsculo, sem acento, com hífens');
   for (const campo of ['titulo', 'descricao', 'comoUsar']) {
     if (typeof tema[campo] !== 'string' || tema[campo].trim().length < 3) erro(`campo "${campo}" faltando`);
@@ -36,66 +33,77 @@ export function validarTema(slug, tema, datasConhecidas = null) {
   if (!GRUPOS.includes(tema.grupo)) erro(`grupo "${tema.grupo}" desconhecido (use: ${GRUPOS.join(', ')})`);
   if (tema.data && datasConhecidas && !datasConhecidas.includes(tema.data))
     erro(`data "${tema.data}" não existe em conteudo/datas.json`);
-  const palavras = Array.isArray(tema.palavras) ? tema.palavras : [];
+}
+
+function conferirPalavra(p, vistas, erro) {
+  if (typeof p !== 'string') return erro('palavra que não é texto');
+  if (p !== p.trim() || /\s{2,}/.test(p)) erro(`"${p}": espaços sobrando`);
+  if (p !== p.toUpperCase()) erro(`"${p}": deve estar em maiúsculas`);
+  if (!/^[A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ]+([ -][A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ]+)*$/.test(p))
+    erro(`"${p}": caractere não permitido (só letras, espaço e hífen)`);
+  if (p.normalize('NFC') !== p) erro(`"${p}": acentos fora do padrão NFC`);
+  const chave = chavePalavra(p);
+  if (chave.length < REGRAS.minLetras) erro(`"${p}": menos de ${REGRAS.minLetras} letras`);
+  if (chave.length > REGRAS.maxLetras) erro(`"${p}": mais de ${REGRAS.maxLetras} letras`);
+  if (vistas.has(chave)) erro(`"${p}" repete "${vistas.get(chave)}" (ficam iguais sem acento)`);
+  vistas.set(chave, p);
+}
+
+/** Confere a lista e devolve as palavras pela chave (a forma que vai para o diagrama). */
+function conferirPalavras(palavras, erro) {
   if (palavras.length < REGRAS.minPalavras || palavras.length > REGRAS.maxPalavras)
     erro(`tem ${palavras.length} palavras (permitido: ${REGRAS.minPalavras} a ${REGRAS.maxPalavras})`);
   const vistas = new Map();
-  for (const p of palavras) {
-    if (typeof p !== 'string') {
-      erro('palavra que não é texto');
-      continue;
-    }
-    if (p !== p.trim() || /\s{2,}/.test(p)) erro(`"${p}": espaços sobrando`);
-    if (p !== p.toUpperCase()) erro(`"${p}": deve estar em maiúsculas`);
-    if (!/^[A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ]+([ -][A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ]+)*$/.test(p))
-      erro(`"${p}": caractere não permitido (só letras, espaço e hífen)`);
-    if (p.normalize('NFC') !== p) erro(`"${p}": acentos fora do padrão NFC`);
-    const chave = chavePalavra(p);
-    if (chave.length < REGRAS.minLetras) erro(`"${p}": menos de ${REGRAS.minLetras} letras`);
-    if (chave.length > REGRAS.maxLetras) erro(`"${p}": mais de ${REGRAS.maxLetras} letras`);
-    if (vistas.has(chave)) erro(`"${p}" repete "${vistas.get(chave)}" (ficam iguais sem acento)`);
-    vistas.set(chave, p);
-  }
-  const chaves = [...vistas.keys()];
-  const curtas = chaves.filter(c => c.length <= 10).length;
+  for (const p of palavras) conferirPalavra(p, vistas, erro);
+  const curtas = [...vistas.keys()].filter(c => c.length <= 10).length;
   if (curtas < 10) erro(`só ${curtas} palavras com até 10 letras (o diagrama pequeno precisa de pelo menos 10)`);
-  for (const a of chaves)
-    for (const b of chaves) {
+  return vistas;
+}
+
+function avisarPalavrasContidas(vistas, aviso) {
+  for (const [a, textoA] of vistas)
+    for (const [b, textoB] of vistas) {
       if (a !== b && b.includes(a) && a.length >= 4)
-        avisos.push(`${slug}: "${vistas.get(a)}" está dentro de "${vistas.get(b)}" (nunca saem juntas na mesma folha)`);
+        aviso(`"${textoA}" está dentro de "${textoB}" (nunca saem juntas na mesma folha)`);
     }
-  if (tema.dicas !== undefined) {
-    const dicas = tema.dicas && typeof tema.dicas === 'object' ? Object.entries(tema.dicas) : [];
-    if (dicas.length < REGRAS.minDicas)
-      erro(`tem ${dicas.length} dicas (mínimo ${REGRAS.minDicas} para gerar a cruzadinha)`);
-    for (const [palavra, dica] of dicas) {
-      if (!palavras.includes(palavra)) erro(`dica para "${palavra}", que não está em palavras`);
-      if (typeof dica !== 'string' || dica.trim().length < REGRAS.minDica) {
-        erro(`dica faltando ou curta demais para "${palavra}"`);
-        continue;
-      }
-      if (dica.length > REGRAS.maxDica) erro(`dica de "${palavra}" com mais de ${REGRAS.maxDica} caracteres`);
-      if (/[.]$/.test(dica)) erro(`dica de "${palavra}" não deve terminar com ponto`);
-      const limpa = ` ${
-        chavePalavra(dica.replace(/[^\p{L}]+/gu, ' ')).length
-          ? dica
-              .toUpperCase()
-              .normalize('NFD')
-              .replace(/[\u0300-\u036f]/g, '')
-              .replace(/[^A-ZÇ]+/g, ' ')
-          : ''
-      } `;
-      const alvo = palavra
-        .toUpperCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^A-ZÇ]+/g, ' ');
-      if (limpa.includes(` ${alvo} `)) erro(`a dica de "${palavra}" entrega a resposta`);
-    }
-    const semDica = palavras.filter(p => !dicas.some(([palavra]) => palavra === p));
-    if (semDica.length)
-      avisos.push(`${slug}: ${semDica.length} palavra(s) sem dica (ficam só no caça-palavras): ${semDica.join(', ')}`);
-  }
+}
+
+const semAcentoComEspacos = t =>
+  t
+    .toUpperCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-ZÇ]+/g, ' ');
+
+function conferirDica(palavra, dica, palavras, erro) {
+  if (!palavras.includes(palavra)) erro(`dica para "${palavra}", que não está em palavras`);
+  if (typeof dica !== 'string' || dica.trim().length < REGRAS.minDica)
+    return erro(`dica faltando ou curta demais para "${palavra}"`);
+  if (dica.length > REGRAS.maxDica) erro(`dica de "${palavra}" com mais de ${REGRAS.maxDica} caracteres`);
+  if (/[.]$/.test(dica)) erro(`dica de "${palavra}" não deve terminar com ponto`);
+  const texto = chavePalavra(dica) ? semAcentoComEspacos(dica) : ''; // sem nenhuma letra não há o que comparar
+  if (` ${texto} `.includes(` ${semAcentoComEspacos(palavra)} `))
+    erro(`a dica de "${palavra}" entrega a resposta`);
+}
+
+function conferirDicas(tema, palavras, erro, aviso) {
+  const dicas = tema.dicas && typeof tema.dicas === 'object' ? Object.entries(tema.dicas) : [];
+  if (dicas.length < REGRAS.minDicas)
+    erro(`tem ${dicas.length} dicas (mínimo ${REGRAS.minDicas} para gerar a cruzadinha)`);
+  for (const [palavra, dica] of dicas) conferirDica(palavra, dica, palavras, erro);
+  const semDica = palavras.filter(p => !dicas.some(([palavra]) => palavra === p));
+  if (semDica.length) aviso(`${semDica.length} palavra(s) sem dica (ficam só no caça-palavras): ${semDica.join(', ')}`);
+}
+
+export function validarTema(slug, tema, datasConhecidas = null) {
+  const erros = [],
+    avisos = [];
+  const erro = m => erros.push(`${slug}: ${m}`);
+  const aviso = m => avisos.push(`${slug}: ${m}`);
+  const palavras = Array.isArray(tema.palavras) ? tema.palavras : [];
+  conferirCampos(slug, tema, datasConhecidas, erro);
+  avisarPalavrasContidas(conferirPalavras(palavras, erro), aviso);
+  if (tema.dicas !== undefined) conferirDicas(tema, palavras, erro, aviso);
   return { erros, avisos };
 }
 
