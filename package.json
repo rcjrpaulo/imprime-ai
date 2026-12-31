@@ -15,11 +15,30 @@
     "serve": "node scripts/servidor.mjs",
     "e2e": "node scripts/e2e.mjs",
     "pins": "node scripts/pins.mjs",
-    "coverage": "c8 --check-coverage --lines 99 --statements 99 --functions 99 --branches 99 npm test"
+    "coverage": "c8 --check-coverage --lines 99 --statements 99 --functions 99 --branches 99 npm test",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "c8": "9.1.0",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.3.0",
+    "globals": "17.15.1",
+    "husky": "9.1.7",
     "jsdom": "31.3.0",
+    "lint-staged": "17.7.1",
+    "prettier": "3.10.3",
     "puppeteer-core": "26.3.0"
+  },
+  "lint-staged": {
+    "*.{js,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{css,json,yml}": "prettier --write"
   }
 }
