@@ -331,7 +331,7 @@ test('htmlProblems reports embedded script, event and style, javascript: and ext
 });
 
 test('the browser code uses no eval, document.write or third-party addresses outside the consent', () => {
-  for (const folder of ['../src/cliente/', '../src/lib/']) {
+  for (const folder of ['../src/client/', '../src/lib/']) {
     for (const file of readdirSync(new URL(folder, import.meta.url), { recursive: true }).filter(a =>
       a.endsWith('.js')
     )) {
