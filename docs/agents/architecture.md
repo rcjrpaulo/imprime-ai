@@ -1,61 +1,64 @@
-# Arquitetura
+# Architecture
 
-O build escreve a folha pronta no HTML; o navegador refaz a folha com outras opções. Os dois usam o mesmo código de
-`src/lib/`, então o que o buscador lê, o que se imprime e o que se joga saem do mesmo gerador e da mesma semente.
+The build writes the finished sheet into the HTML; the browser redraws the sheet with other options. Both use the same
+code in `src/lib/`, so what the search engine reads, what is printed and what is played come from the same generator and
+the same seed.
 
-## Camadas e sentido das dependências
+## Layers and direction of the dependencies
 
 ```
-src/lib  ◄── src/cliente                      (navegador)
+src/lib  ◄── src/client                       (browser)
    ▲
-   ├──── scripts/paginas ◄── scripts/site ◄── scripts/build.mjs
-   │     (o que dizer)       (HTML)           (disco)
-conteudo/ ── scripts/validar.mjs ─────────────────┘
+   ├──── scripts/pages ◄── scripts/site ◄── scripts/build.mjs
+   │     (what to say)     (HTML)           (disk)
+content/ ── scripts/validate.mjs ───────────────┘
 ```
 
-A seta aponta para quem é importado. O ESLint barra `src/` importando `scripts/` e `src/lib` importando `src/cliente`.
+The arrow points to what is imported. ESLint blocks `src/` importing `scripts/` and `src/lib` importing `src/client`.
 
-- **`src/lib/<atividade>.js`**: só o sorteio. Recebe opções e semente, devolve dados (`gerarSudoku` → enunciado e solução).
-- **`src/lib/desenho.js`**: dados → HTML e SVG da folha.
-- **`src/lib/atividades/<atividade>.js`**: junta os dois. Todo tipo tem `padrao`, `controles`, `montar` e, se houver jogo,
-  `gerar`. `atividades.js` é o registro e cuida dos parâmetros vindos do endereço.
-- **`src/cliente/`**: `oficina.js` é a página do gerador; `jogo-comum.js` tem relógio, sequência de dias e compartilhamento;
-  cada `jogo-*.js` chama `iniciar({ jogo, padrao, doDia, montar })`.
-- **`scripts/paginas/`**: cada função devolve uma lista de páginas (`caminho`, `titulo`, `descricao`, `atividade`, `secoes`…).
-  Não conhece a moldura. `index.mjs` define a ordem do sitemap.
-- **`scripts/site/pagina.mjs`**: transforma essa descrição em HTML, em quatro tipos: capa, atividade, jogo e texto.
+- **`src/lib/<activity>.js`**: only the draw. Receives options and seed, returns data (`generateSudoku` → puzzle and solution).
+- **`src/lib/drawing.js`**: data → HTML and SVG of the sheet.
+- **`src/lib/activities/<activity>.js`**: joins the two. Every type has `defaults`, `controls`, `render` and, if there is a
+  game, `generate`. `activities.js` is the registry and takes care of the parameters coming from the address.
+- **`src/client/`**: `workshop.js` is the generator page; `game-common.js` has the clock, the streak of days and the sharing;
+  each `game-*.js` calls `startGame({ game, defaults, ofTheDay, render })`; `legacy-data.js` converts what the first version
+  of the site stored on the device.
+- **`scripts/pages/`**: each function returns a list of pages (`path`, `title`, `description`, `activity`, `sections`…).
+  It does not know the frame. `index.mjs` defines the order of the sitemap.
+- **`scripts/site/page.mjs`**: turns that description into HTML, in four types: home, activity, game and text.
 
-## Semente
+## Seed
 
-`criarRng(texto)` é determinístico. Cada gerador inclui na semente tudo o que muda o resultado
-(`caca:<semente>:13x13:medio:12`). Refatorar um gerador pede comparar a saída antiga e a nova com muitas sementes:
-trocar a ordem de duas chamadas ao sorteio não quebra nenhuma regra do jogo, mas muda todas as folhas já impressas.
+`createRng(text)` is deterministic. Each generator includes in the seed everything that changes the result
+(`caca:<seed>:13x13:medio:12`). The prefixes and values are in Portuguese and stay that way: they are part of the seed.
+Refactoring a generator requires comparing the old and the new output with many seeds: swapping the order of two calls to
+the draw breaks no rule of the game, but changes all the sheets already printed.
 
-## Onde colocar código novo
+## Where to put new code
 
-| Mudança | Lugar |
+| Change | Place |
 | --- | --- |
-| Tema de palavras | `conteudo/temas/<slug>.json` |
-| Tipo de atividade | gerador e desenho em `src/lib/`, montagem em `src/lib/atividades/`, registro em `atividades.js`, páginas em `scripts/paginas/` |
-| Página de texto | `scripts/paginas/institucionais.mjs` |
-| Jogo online | `src/cliente/jogo-<nome>.js`, `JOGOS` em `scripts/paginas/comum.mjs`, textos em `scripts/paginas/jogar.mjs` |
-| Regra sobre entrada externa | `src/lib/seguro.js` |
+| Word theme | `content/themes/<slug>.json` |
+| Type of activity | generator and drawing in `src/lib/`, assembly in `src/lib/activities/`, registration in `activities.js`, pages in `scripts/pages/` |
+| Text page | `scripts/pages/institutional.mjs` |
+| Online game | `src/client/game-<name>.js`, `GAMES` in `scripts/pages/common.mjs`, `GAME_FILES` in `scripts/site/page.mjs`, texts in `scripts/pages/play.mjs` |
+| Rule about external input | `src/lib/sanitize.js` |
 
-## Decisões
+## Decisions
 
-- **Sem empacotador**: os módulos vão para `dist/assets/<resumo>/` como estão. O resumo é do conteúdo dos arquivos, e o
-  `_headers` permite cache longo onde a hospedagem o respeitar. O custo é mais requisições na primeira visita.
-- **Folha no HTML**: aparece, imprime e é indexada sem JavaScript.
-- **Cobertura com c8**: a cobertura nativa do `node:test` ainda é marcada como experimental no Node 22.
-- **CSP por `<meta>`**: é menos do que um cabeçalho HTTP, mas é o que o GitHub Pages permite.
+- **No bundler**: the modules go to `dist/assets/<digest>/` as they are. The digest is of the content of the files, and
+  `_headers` allows a long cache where the hosting respects it. The cost is more requests on the first visit.
+- **Sheet in the HTML**: it appears, prints and is indexed without JavaScript.
+- **Coverage with c8**: the native coverage of `node:test` is still marked as experimental in Node 22.
+- **CSP through `<meta>`**: it is less than an HTTP header, but it is what GitHub Pages allows.
 
-## Referências
+## References
 
 - [Node.js 22: test runner](https://nodejs.org/docs/latest-v22.x/api/test.html)
-- [ESLint: arquivos de configuração](https://eslint.org/docs/latest/use/configure/configuration-files)
-- [MDN: módulos JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)
+- [ESLint: configuration files](https://eslint.org/docs/latest/use/configure/configuration-files)
+- [MDN: JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)
 - [web.dev: Core Web Vitals](https://web.dev/articles/vitals)
-- [web.dev: CSP restrita](https://web.dev/articles/strict-csp)
-- [web.dev: teste automático de acessibilidade](https://web.dev/learn/accessibility/test-automated)
-- [GitHub: uso seguro do Actions](https://docs.github.com/en/actions/reference/security/secure-use)
-- [Husky: como usar](https://typicode.github.io/husky/how-to.html)
+- [web.dev: strict CSP](https://web.dev/articles/strict-csp)
+- [web.dev: automated accessibility testing](https://web.dev/learn/accessibility/test-automated)
+- [GitHub: secure use of Actions](https://docs.github.com/en/actions/reference/security/secure-use)
+- [Husky: how to use it](https://typicode.github.io/husky/how-to.html)

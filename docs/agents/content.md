@@ -1,23 +1,28 @@
-# Conteúdo
+# Content
 
-O formato completo está no `README.md` ("Conteúdo: como ampliar"). `npm run validar` confere, e o build para se houver erro.
+The complete format is in `README.md` (in Portuguese, section "Conteúdo: como ampliar"). `npm run validate` checks it, and
+the build stops if there is an error.
 
-## Dados (`conteudo/`)
+## Data (`content/`)
 
-- `temas/<slug>.json`: o nome do arquivo vira URL. Não renomeie tema publicado.
-- **Mudar, tirar ou reordenar palavras de um tema muda as folhas dele**, inclusive as de links já compartilhados. Prefira tema novo a
-  mexer na lista de um antigo; corrija erro de português mesmo assim.
-- Palavras em MAIÚSCULAS e com acento; o diagrama tira acento, espaço e hífen. O Ç fica.
-- Dica não contém a resposta nem termina com ponto.
-- `datas.json`: a regra (`fixa`, `pascoa`, `domingo`) calcula a próxima ocorrência no dia do build.
-- `alfabetizacao.json`: as sílabas juntas formam a palavra; `figura` precisa existir em `src/lib/figuras.js`.
+The keys are in English and the values the visitor reads are in Portuguese.
 
-## Textos (`scripts/paginas/`)
+- `themes/<slug>.json`: the file name becomes the URL. Do not rename a published theme.
+- **Changing, removing or reordering words of a theme changes its sheets**, including those of links already shared. Prefer
+  a new theme to touching the list of an old one; correct Portuguese mistakes anyway.
+- Words in UPPERCASE and with accents; the diagram strips accents, spaces and hyphens. The Ç stays.
+- A clue does not contain the answer and does not end with a period.
+- `dates.json`: the rule (`fixed`, `easter`, `sunday`) calculates the next occurrence on the day of the build.
+- `literacy.json`: the syllables together form the word; `figure` must exist in `src/lib/figures.js`.
 
-- Título e endereço não se repetem (o build para); descrição é conferida pelo `npm run check`.
-- Público amplo: frases curtas, sem prometer resultado pedagógico ou terapêutico. Ano escolar é sugestão, e a página diz isso.
-- Só desenho feito para o projeto. Fonte nova exige licença aberta, com o texto em `vendor/fontes/`.
+## Texts (`scripts/pages/`)
 
-## Impressão
+- Title and address do not repeat (the build stops); the description is checked by `npm run check`.
+- Broad audience: short sentences, without promising a pedagogical or therapeutic result. The school year is a suggestion,
+  and the page says so.
+- Only drawings made for the project. A new font requires an open license, with its text in `vendor/fonts/`.
 
-A folha é A4 em `src/css/site.css`. Mudou o tamanho de algo na folha: confira o PDF do e2e em `.tmp/e2e/`, com e sem gabarito.
+## Printing
+
+The sheet is A4 in `src/css/site.css`. Changed the size of something on the sheet: check the e2e PDF in `.tmp/e2e/`, with
+and without the answer key.
