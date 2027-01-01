@@ -1,0 +1,13 @@
+{
+  "title": "Na cozinha",
+  "group": "everyday",
+  "description": "Utensílios e aparelhos usados para preparar e servir as refeições.",
+  "howToUse": "Prepare uma receita simples com a turma ou com a família e peça que a criança marque na lista cada utensílio que foi usado.",
+  "words": [
+    "PANELA", "FRIGIDEIRA", "COLHER", "GARFO", "FACA", "PRATO",
+    "COPO", "XÍCARA", "TIGELA", "JARRA", "CONCHA", "ESPÁTULA",
+    "PENEIRA", "RALADOR", "TÁBUA", "FORMA", "ASSADEIRA", "LIQUIDIFICADOR",
+    "BATEDEIRA", "FOGÃO", "FORNO", "GELADEIRA", "CHALEIRA", "AVENTAL",
+    "ESCORREDOR", "ABRIDOR", "GUARDANAPO"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Inglês: cores e números",
+  "group": "english",
+  "description": "Colors and numbers: as cores e os números em inglês para as primeiras aulas do idioma.",
+  "howToUse": "Peça que as cores sejam circuladas com o lápis da cor certa e que os números sejam escritos em algarismos ao lado da lista.",
+  "words": [
+    "RED", "BLUE", "YELLOW", "GREEN", "ORANGE", "PURPLE",
+    "PINK", "BROWN", "BLACK", "WHITE", "GRAY", "ONE",
+    "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN",
+    "EIGHT", "NINE", "TEN", "ELEVEN", "TWELVE", "TWENTY",
+    "HUNDRED", "ZERO"
+  ],
+  "clues": {
+    "RED": "Vermelho, em inglês",
+    "BLUE": "Azul, em inglês",
+    "YELLOW": "Amarelo, em inglês",
+    "GREEN": "Verde, em inglês",
+    "ORANGE": "Laranja, em inglês",
+    "PURPLE": "Roxo, em inglês",
+    "PINK": "Cor-de-rosa, em inglês",
+    "BROWN": "Marrom, em inglês",
+    "BLACK": "Preto, em inglês",
+    "WHITE": "Branco, em inglês",
+    "GRAY": "Cinza, em inglês",
+    "ONE": "Um, em inglês",
+    "TWO": "Dois, em inglês",
+    "THREE": "Três, em inglês",
+    "FOUR": "Quatro, em inglês",
+    "FIVE": "Cinco, em inglês",
+    "SIX": "Seis, em inglês",
+    "SEVEN": "Sete, em inglês",
+    "EIGHT": "Oito, em inglês",
+    "NINE": "Nove, em inglês",
+    "TEN": "Dez, em inglês",
+    "TWELVE": "Doze, em inglês",
+    "TWENTY": "Vinte, em inglês"
+  }
+}

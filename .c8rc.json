@@ -1,7 +1,7 @@
 {
   "//": [
-    "Fora da medição: e2e.mjs e e2e/ (é o próprio teste no Chrome), servidor.mjs (servidor local de desenvolvimento), navegador.mjs (acha o Chrome instalado),",
-    "captura.mjs, galeria.mjs e pins.mjs (imagens feitas com o Chrome). preparar-fontes.py é ferramenta avulsa em Python, usada uma vez."
+    "Left out of the measurement: e2e.mjs and e2e/ (the Chrome test itself), server.mjs (local development server), browser.mjs (finds the installed Chrome),",
+    "screenshot.mjs, gallery.mjs and pins.mjs (images made with Chrome). prepare-fonts.py is a separate Python tool, used once."
   ],
   "all": true,
   "src": ["src", "scripts"],
@@ -9,10 +9,10 @@
   "exclude": [
     "scripts/e2e.mjs",
     "scripts/e2e/**",
-    "scripts/servidor.mjs",
-    "scripts/navegador.mjs",
-    "scripts/captura.mjs",
-    "scripts/galeria.mjs",
+    "scripts/server.mjs",
+    "scripts/browser.mjs",
+    "scripts/screenshot.mjs",
+    "scripts/gallery.mjs",
     "scripts/pins.mjs"
   ],
   "reporter": ["text", "json"],

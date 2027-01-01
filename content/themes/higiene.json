@@ -1,0 +1,31 @@
+{
+  "title": "Higiene e saúde",
+  "group": "everyday",
+  "description": "Hábitos e objetos do cuidado diário com o corpo: banho, dentes, mãos e sono.",
+  "howToUse": "Use na roda de conversa sobre autocuidado. Depois, a turma monta um cartaz com a sequência da lavagem das mãos e da escovação dos dentes.",
+  "words": [
+    "SABONETE", "ÁGUA", "ESCOVA", "CREME DENTAL", "FIO DENTAL", "TOALHA",
+    "BANHO", "XAMPU", "PENTE", "UNHAS", "MÃOS", "DENTES",
+    "CABELO", "LIMPEZA", "SAÚDE", "VACINA", "SONO", "ESPELHO",
+    "DESODORANTE", "LAVAR", "ESCOVAR", "ENXAGUAR", "CUIDADO", "LENÇO",
+    "PIA", "CHUVEIRO", "HÁBITO"
+  ],
+  "clues": {
+    "SABONETE": "Faz espuma e limpa a pele",
+    "ESCOVA": "Tem cerdas e limpa os dentes",
+    "CREME DENTAL": "Pasta que vai na escova de dentes",
+    "FIO DENTAL": "Limpa entre um dente e outro",
+    "TOALHA": "Seca o corpo depois do banho",
+    "BANHO": "Limpeza do corpo inteiro com água e sabonete",
+    "XAMPU": "Produto para lavar os cabelos",
+    "PENTE": "Desembaraça os cabelos",
+    "UNHAS": "Devem ficar curtas e limpas",
+    "MÃOS": "Devem ser lavadas antes das refeições",
+    "VACINA": "Protege o corpo contra várias doenças",
+    "SONO": "Descanso de que o corpo precisa todas as noites",
+    "DESODORANTE": "Produto usado nas axilas",
+    "ENXAGUAR": "Tirar o sabão com água",
+    "LENÇO": "Usado para assoar o nariz",
+    "CHUVEIRO": "De onde cai a água do banho"
+  }
+}

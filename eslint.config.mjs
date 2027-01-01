@@ -3,16 +3,16 @@ import js from '@eslint/js';
 import prettier from 'eslint-config-prettier/flat';
 import globals from 'globals';
 
-/** Pastas que uma camada não pode importar (o sentido das dependências está em docs/agents/architecture.md). */
-const semImportar = (padroes, motivo) => ({
-  'no-restricted-imports': ['error', { patterns: [{ group: padroes, message: motivo }] }],
+/** Folders a layer cannot import (the direction of the dependencies is in docs/agents/architecture.md). */
+const noImport = (patterns, reason) => ({
+  'no-restricted-imports': ['error', { patterns: [{ group: patterns, message: reason }] }],
 });
 
 export default defineConfig([
   globalIgnores(['**/dist*/**', '**/coverage/**', '**/.tmp/**', 'pins/**']),
   js.configs.recommended,
   {
-    name: 'projeto/base',
+    name: 'project/base',
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
     linterOptions: { reportUnusedDisableDirectives: 'error' },
     rules: {
@@ -30,56 +30,56 @@ export default defineConfig([
     },
   },
 
-  // Rodam no Node: geração do site, scripts e testes.
+  // Run in Node: site generation, scripts and tests.
   {
-    name: 'projeto/node',
-    files: ['scripts/**', 'test/**', '*.mjs'],
+    name: 'project/node',
+    files: ['scripts/**', 'tests/**', '*.mjs'],
     languageOptions: { globals: globals.node },
   },
 
-  // Geradores e folhas: rodam no build, nos testes e no navegador. Só têm os globais que existem nos dois lados.
+  // Generators and sheets: run in the build, in the tests and in the browser. They only have the globals that exist on both sides.
   {
-    name: 'projeto/geradores',
+    name: 'project/generators',
     files: ['src/lib/**'],
     languageOptions: { globals: globals['shared-node-browser'] },
     rules: {
       'no-console': 'error',
-      ...semImportar(['node:*', '**/cliente/**', '**/scripts/**'], 'src/lib só pode importar de src/lib.'),
+      ...noImport(['node:*', '**/client/**', '**/scripts/**'], 'src/lib can only import from src/lib.'),
     },
   },
 
-  // Vai para o navegador.
+  // Goes to the browser.
   {
-    name: 'projeto/navegador',
-    files: ['src/cliente/**'],
+    name: 'project/browser',
+    files: ['src/client/**'],
     languageOptions: { globals: globals.browser },
     rules: {
       'no-console': 'error',
-      ...semImportar(
+      ...noImport(
         ['node:*', '**/scripts/**'],
-        'src/cliente vai para o navegador: só importa de src/lib e src/cliente.'
+        'src/client goes to the browser: it only imports from src/lib and src/client.'
       ),
     },
   },
 
-  // Cada função é uma lista de páginas com seus textos: dividir só espalharia o conteúdo de um mesmo assunto.
-  { name: 'projeto/paginas', files: ['scripts/paginas/**'], rules: { 'max-lines-per-function': 'off' } },
-  // Teste é tabela de casos e laços aninhados: o que importa é cobrir tudo, não o tamanho.
+  // Each function is a list of pages with their texts: splitting it would only scatter the content of a single subject.
+  { name: 'project/pages', files: ['scripts/pages/**'], rules: { 'max-lines-per-function': 'off' } },
+  // A test is a table of cases and nested loops: what matters is covering everything, not the size.
   {
-    name: 'projeto/testes',
-    files: ['test/**'],
+    name: 'project/tests',
+    files: ['tests/**'],
     rules: { 'max-lines': 'off', 'max-lines-per-function': 'off', 'max-depth': 'off', complexity: 'off' },
   },
-  // Abrem o Chrome: parte do código roda dentro da página (aba.evaluate).
+  // They open Chrome: part of the code runs inside the page (page.evaluate).
   {
-    name: 'projeto/dentro-do-chrome',
+    name: 'project/inside-chrome',
     files: [
       'scripts/e2e.mjs',
       'scripts/e2e/**',
-      'scripts/captura.mjs',
-      'scripts/galeria.mjs',
+      'scripts/screenshot.mjs',
+      'scripts/gallery.mjs',
       'scripts/pins.mjs',
-      'test/apoio/navegador.mjs',
+      'tests/support/browser.mjs',
     ],
     languageOptions: { globals: globals.browser },
   },

@@ -1,0 +1,13 @@
+{
+  "title": "Dias da semana e meses do ano",
+  "group": "school",
+  "description": "Os sete dias da semana, os doze meses e outras palavras do calendário.",
+  "howToUse": "Use na hora do calendário: depois do passatempo, cada criança escreve o dia e o mês do próprio aniversário e a turma monta a lista de aniversariantes.",
+  "words": [
+    "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO",
+    "DOMINGO", "JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO",
+    "JUNHO", "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO",
+    "DEZEMBRO", "SEMANA", "MÊS", "ANO", "HOJE", "ONTEM",
+    "AMANHÃ", "CALENDÁRIO", "FERIADO"
+  ]
+}

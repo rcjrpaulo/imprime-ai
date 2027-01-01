@@ -1,0 +1,13 @@
+{
+  "title": "Continentes e oceanos",
+  "group": "brazil-and-world",
+  "description": "Os continentes, os oceanos e o vocabulário básico de quem estuda mapas.",
+  "howToUse": "Com um globo ou mapa-múndi, a turma aponta cada continente e oceano encontrado. Para os maiores, peça em qual hemisfério fica o Brasil.",
+  "words": [
+    "ÁFRICA", "AMÉRICA", "ANTÁRTIDA", "ÁSIA", "EUROPA", "OCEANIA",
+    "ATLÂNTICO", "PACÍFICO", "ÍNDICO", "ÁRTICO", "ANTÁRTICO", "EQUADOR",
+    "TRÓPICO", "POLO", "HEMISFÉRIO", "MAPA", "GLOBO", "BÚSSOLA",
+    "LATITUDE", "LONGITUDE", "ILHA", "PENÍNSULA", "DESERTO", "MONTANHA",
+    "VULCÃO", "OCEANO"
+  ]
+}

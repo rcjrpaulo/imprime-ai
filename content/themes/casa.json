@@ -1,0 +1,33 @@
+{
+  "title": "Casa: cômodos e móveis",
+  "group": "everyday",
+  "description": "Os cômodos, os móveis e os objetos de uma casa, da sala ao quintal.",
+  "howToUse": "Em casa, proponha uma caça ao tesouro: para cada palavra encontrada, a criança localiza o objeto de verdade. Na escola, vale desenhar a planta da própria casa.",
+  "words": [
+    "SALA", "QUARTO", "COZINHA", "BANHEIRO", "VARANDA", "QUINTAL",
+    "GARAGEM", "SOFÁ", "CAMA", "MESA", "CADEIRA", "ARMÁRIO",
+    "FOGÃO", "GELADEIRA", "ESPELHO", "TAPETE", "CORTINA", "JANELA",
+    "PORTA", "TELHADO", "ESCADA", "CHUVEIRO", "TELEVISÃO", "ESTANTE",
+    "TRAVESSEIRO", "ABAJUR", "PIA"
+  ],
+  "clues": {
+    "SALA": "Cômodo onde a família recebe as visitas",
+    "QUARTO": "Cômodo onde dormimos",
+    "COZINHA": "Cômodo onde a comida é preparada",
+    "BANHEIRO": "Cômodo do chuveiro e do vaso sanitário",
+    "VARANDA": "Área aberta da casa, boa para tomar um ar",
+    "GARAGEM": "Onde o carro fica guardado",
+    "SOFÁ": "Móvel estofado onde várias pessoas se sentam",
+    "CAMA": "Móvel para dormir",
+    "CADEIRA": "Móvel com encosto para uma pessoa se sentar",
+    "ARMÁRIO": "Móvel com portas para guardar roupas ou louças",
+    "FOGÃO": "Tem bocas e forno para cozinhar",
+    "GELADEIRA": "Mantém os alimentos gelados",
+    "ESPELHO": "Mostra o nosso reflexo",
+    "TAPETE": "Cobre parte do chão",
+    "CORTINA": "Pano que cobre a janela",
+    "TELHADO": "Cobertura da casa",
+    "ESCADA": "Tem degraus para subir e descer",
+    "TRAVESSEIRO": "Apoia a cabeça na hora de dormir"
+  }
+}

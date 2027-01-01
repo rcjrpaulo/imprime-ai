@@ -1,0 +1,33 @@
+{
+  "title": "Língua portuguesa",
+  "group": "school",
+  "description": "Palavras que aparecem nas aulas de português, das letras e sílabas às classes gramaticais.",
+  "howToUse": "Depois do passatempo, peça um exemplo para cada palavra encontrada: um substantivo, um verbo, uma rima. Vira um ótimo jogo de perguntas em duplas.",
+  "words": [
+    "LETRA", "SÍLABA", "PALAVRA", "FRASE", "TEXTO", "VOGAL",
+    "CONSOANTE", "ALFABETO", "SUBSTANTIVO", "ADJETIVO", "VERBO", "ARTIGO",
+    "PRONOME", "SINGULAR", "PLURAL", "ACENTO", "VÍRGULA", "PONTO",
+    "PARÁGRAFO", "RIMA", "POEMA", "CONTO", "FÁBULA", "LEITURA",
+    "DICIONÁRIO", "SINÔNIMO", "ANTÔNIMO"
+  ],
+  "clues": {
+    "LETRA": "Cada sinal do alfabeto",
+    "SÍLABA": "Pedacinho da palavra que falamos de uma vez só",
+    "FRASE": "Conjunto de palavras com sentido completo",
+    "VOGAL": "A, E, I, O ou U",
+    "CONSOANTE": "Letra que não é vogal",
+    "ALFABETO": "Conjunto das 26 letras",
+    "SUBSTANTIVO": "Palavra que dá nome a seres, lugares e coisas",
+    "ADJETIVO": "Palavra que dá uma qualidade ao substantivo",
+    "VERBO": "Palavra que indica ação, estado ou fenômeno da natureza",
+    "PLURAL": "Indica mais de um",
+    "SINGULAR": "Indica apenas um",
+    "VÍRGULA": "Sinal que marca uma pequena pausa na frase",
+    "PARÁGRAFO": "Bloco de texto que começa em uma nova linha",
+    "RIMA": "Sons iguais no fim de duas palavras",
+    "FÁBULA": "História curta com animais que falam e uma lição no final",
+    "DICIONÁRIO": "Livro que explica o significado das palavras",
+    "SINÔNIMO": "Palavra de sentido parecido com o de outra",
+    "ANTÔNIMO": "Palavra de sentido contrário ao de outra"
+  }
+}

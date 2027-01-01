@@ -1,10 +1,10 @@
 {
-  "nome": "Imprime Aí",
+  "name": "Imprime Aí",
   "baseUrl": "https://rcjrpaulo.github.io/imprime-ai",
   "basePath": "/imprime-ai",
-  "emailContato": "",
+  "contactEmail": "",
   "adsenseClient": "",
   "ga4Id": "",
-  "afiliados": {},
-  "pixChave": ""
+  "affiliates": {},
+  "pixKey": ""
 }

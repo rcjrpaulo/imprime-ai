@@ -1,0 +1,12 @@
+{
+  "title": "Flores",
+  "group": "nature",
+  "description": "Flores de jardim, de vaso e de árvore, para quem gosta de plantas e de um passatempo perfumado.",
+  "howToUse": "Muito pedido por quem cuida de idosos: muitas dessas flores trazem lembranças do quintal de casa. Vale conversar sobre quais cada pessoa já cultivou.",
+  "words": [
+    "ROSA", "MARGARIDA", "GIRASSOL", "ORQUÍDEA", "TULIPA", "LÍRIO",
+    "VIOLETA", "CRAVO", "JASMIM", "HORTÊNSIA", "AZALEIA", "BEGÔNIA",
+    "CAMÉLIA", "DÁLIA", "GERÂNIO", "HIBISCO", "LAVANDA", "IPÊ",
+    "BROMÉLIA", "COPO-DE-LEITE", "AMOR-PERFEITO", "PETÚNIA", "CRISÂNTEMO", "GARDÊNIA"
+  ]
+}

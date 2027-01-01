@@ -1,0 +1,471 @@
+{
+ "_format": "Word bank for literacy. Each item: word (uppercase, with accents), syllables (checked syllable division) and, if there is an own drawing in src/lib/figures.js, its id in figure.",
+ "words": [
+  {
+   "word": "SOL",
+   "syllables": ["SOL"],
+   "figure": "sun"
+  },
+  {
+   "word": "LUA",
+   "syllables": ["LU", "A"],
+   "figure": "moon"
+  },
+  {
+   "word": "ESTRELA",
+   "syllables": ["ES", "TRE", "LA"],
+   "figure": "star"
+  },
+  {
+   "word": "CASA",
+   "syllables": ["CA", "SA"],
+   "figure": "house"
+  },
+  {
+   "word": "BOLA",
+   "syllables": ["BO", "LA"],
+   "figure": "ball"
+  },
+  {
+   "word": "FLOR",
+   "syllables": ["FLOR"],
+   "figure": "flower"
+  },
+  {
+   "word": "ÁRVORE",
+   "syllables": ["ÁR", "VO", "RE"],
+   "figure": "tree"
+  },
+  {
+   "word": "MAÇÃ",
+   "syllables": ["MA", "ÇÃ"],
+   "figure": "apple"
+  },
+  {
+   "word": "UVA",
+   "syllables": ["U", "VA"],
+   "figure": "grapes"
+  },
+  {
+   "word": "OVO",
+   "syllables": ["O", "VO"],
+   "figure": "egg"
+  },
+  {
+   "word": "COPO",
+   "syllables": ["CO", "PO"],
+   "figure": "glass"
+  },
+  {
+   "word": "LIVRO",
+   "syllables": ["LI", "VRO"],
+   "figure": "book"
+  },
+  {
+   "word": "MESA",
+   "syllables": ["ME", "SA"],
+   "figure": "table"
+  },
+  {
+   "word": "NUVEM",
+   "syllables": ["NU", "VEM"],
+   "figure": "cloud"
+  },
+  {
+   "word": "PIPA",
+   "syllables": ["PI", "PA"],
+   "figure": "kite"
+  },
+  {
+   "word": "DADO",
+   "syllables": ["DA", "DO"],
+   "figure": "die"
+  },
+  {
+   "word": "BOLO",
+   "syllables": ["BO", "LO"],
+   "figure": "cake"
+  },
+  {
+   "word": "VELA",
+   "syllables": ["VE", "LA"],
+   "figure": "candle"
+  },
+  {
+   "word": "CHAVE",
+   "syllables": ["CHA", "VE"],
+   "figure": "key"
+  },
+  {
+   "word": "SINO",
+   "syllables": ["SI", "NO"],
+   "figure": "bell"
+  },
+  {
+   "word": "PEIXE",
+   "syllables": ["PEI", "XE"],
+   "figure": "fish"
+  },
+  {
+   "word": "BARCO",
+   "syllables": ["BAR", "CO"],
+   "figure": "boat"
+  },
+  {
+   "word": "GATO",
+   "syllables": ["GA", "TO"],
+   "figure": "cat"
+  },
+  {
+   "word": "CORAÇÃO",
+   "syllables": ["CO", "RA", "ÇÃO"],
+   "figure": "heart"
+  },
+  {
+   "word": "LÁPIS",
+   "syllables": ["LÁ", "PIS"],
+   "figure": "pencil"
+  },
+  {
+   "word": "BALÃO",
+   "syllables": ["BA", "LÃO"],
+   "figure": "balloon"
+  },
+  {
+   "word": "ESCADA",
+   "syllables": ["ES", "CA", "DA"],
+   "figure": "ladder"
+  },
+  {
+   "word": "JANELA",
+   "syllables": ["JA", "NE", "LA"],
+   "figure": "window"
+  },
+  {
+   "word": "BANDEIRA",
+   "syllables": ["BAN", "DEI", "RA"],
+   "figure": "flag"
+  },
+  {
+   "word": "RELÓGIO",
+   "syllables": ["RE", "LÓ", "GIO"],
+   "figure": "clock"
+  },
+  {
+   "word": "ANEL",
+   "syllables": ["A", "NEL"],
+   "figure": "ring"
+  },
+  {
+   "word": "XÍCARA",
+   "syllables": ["XÍ", "CA", "RA"],
+   "figure": "cup"
+  },
+  {
+   "word": "PORTA",
+   "syllables": ["POR", "TA"],
+   "figure": "door"
+  },
+  {
+   "word": "OLHO",
+   "syllables": ["O", "LHO"],
+   "figure": "eye"
+  },
+  {
+   "word": "CADEADO",
+   "syllables": ["CA", "DE", "A", "DO"],
+   "figure": "padlock"
+  },
+  {
+   "word": "GUARDA-CHUVA",
+   "syllables": ["GUAR", "DA", "CHU", "VA"],
+   "figure": "umbrella"
+  },
+  {
+   "word": "CARTA",
+   "syllables": ["CAR", "TA"],
+   "figure": "letter"
+  },
+  {
+   "word": "VASO",
+   "syllables": ["VA", "SO"],
+   "figure": "vase"
+  },
+  {
+   "word": "PIRULITO",
+   "syllables": ["PI", "RU", "LI", "TO"],
+   "figure": "lollipop"
+  },
+  {
+   "word": "SORVETE",
+   "syllables": ["SOR", "VE", "TE"],
+   "figure": "icecream"
+  },
+  {
+   "word": "PERA",
+   "syllables": ["PE", "RA"],
+   "figure": "pear"
+  },
+  {
+   "word": "CAIXA",
+   "syllables": ["CAI", "XA"],
+   "figure": "box"
+  },
+  {
+   "word": "FOGO",
+   "syllables": ["FO", "GO"],
+   "figure": "fire"
+  },
+  {
+   "word": "GOTA",
+   "syllables": ["GO", "TA"],
+   "figure": "drop"
+  },
+  {
+   "word": "FOLHA",
+   "syllables": ["FO", "LHA"],
+   "figure": "leaf"
+  },
+  {
+   "word": "RAIO",
+   "syllables": ["RAI", "O"],
+   "figure": "lightning"
+  },
+  {
+   "word": "MACACO",
+   "syllables": ["MA", "CA", "CO"]
+  },
+  {
+   "word": "BONECA",
+   "syllables": ["BO", "NE", "CA"]
+  },
+  {
+   "word": "SAPATO",
+   "syllables": ["SA", "PA", "TO"]
+  },
+  {
+   "word": "CAVALO",
+   "syllables": ["CA", "VA", "LO"]
+  },
+  {
+   "word": "PANELA",
+   "syllables": ["PA", "NE", "LA"]
+  },
+  {
+   "word": "TOMATE",
+   "syllables": ["TO", "MA", "TE"]
+  },
+  {
+   "word": "BANANA",
+   "syllables": ["BA", "NA", "NA"]
+  },
+  {
+   "word": "MENINO",
+   "syllables": ["ME", "NI", "NO"]
+  },
+  {
+   "word": "MENINA",
+   "syllables": ["ME", "NI", "NA"]
+  },
+  {
+   "word": "ESCOLA",
+   "syllables": ["ES", "CO", "LA"]
+  },
+  {
+   "word": "SAPO",
+   "syllables": ["SA", "PO"]
+  },
+  {
+   "word": "PATO",
+   "syllables": ["PA", "TO"]
+  },
+  {
+   "word": "RATO",
+   "syllables": ["RA", "TO"]
+  },
+  {
+   "word": "BOTA",
+   "syllables": ["BO", "TA"]
+  },
+  {
+   "word": "DEDO",
+   "syllables": ["DE", "DO"]
+  },
+  {
+   "word": "FADA",
+   "syllables": ["FA", "DA"]
+  },
+  {
+   "word": "FACA",
+   "syllables": ["FA", "CA"]
+  },
+  {
+   "word": "GELO",
+   "syllables": ["GE", "LO"]
+  },
+  {
+   "word": "JACA",
+   "syllables": ["JA", "CA"]
+  },
+  {
+   "word": "LATA",
+   "syllables": ["LA", "TA"]
+  },
+  {
+   "word": "MALA",
+   "syllables": ["MA", "LA"]
+  },
+  {
+   "word": "NAVIO",
+   "syllables": ["NA", "VI", "O"]
+  },
+  {
+   "word": "PIANO",
+   "syllables": ["PI", "A", "NO"]
+  },
+  {
+   "word": "ROSA",
+   "syllables": ["RO", "SA"]
+  },
+  {
+   "word": "SUCO",
+   "syllables": ["SU", "CO"]
+  },
+  {
+   "word": "TATU",
+   "syllables": ["TA", "TU"]
+  },
+  {
+   "word": "VACA",
+   "syllables": ["VA", "CA"]
+  },
+  {
+   "word": "ZEBRA",
+   "syllables": ["ZE", "BRA"]
+  },
+  {
+   "word": "CAMELO",
+   "syllables": ["CA", "ME", "LO"]
+  },
+  {
+   "word": "GIRAFA",
+   "syllables": ["GI", "RA", "FA"]
+  },
+  {
+   "word": "TELEFONE",
+   "syllables": ["TE", "LE", "FO", "NE"]
+  },
+  {
+   "word": "BICICLETA",
+   "syllables": ["BI", "CI", "CLE", "TA"]
+  },
+  {
+   "word": "BORBOLETA",
+   "syllables": ["BOR", "BO", "LE", "TA"]
+  },
+  {
+   "word": "ABACAXI",
+   "syllables": ["A", "BA", "CA", "XI"]
+  },
+  {
+   "word": "PETECA",
+   "syllables": ["PE", "TE", "CA"]
+  },
+  {
+   "word": "CANETA",
+   "syllables": ["CA", "NE", "TA"]
+  },
+  {
+   "word": "CADERNO",
+   "syllables": ["CA", "DER", "NO"]
+  },
+  {
+   "word": "MOCHILA",
+   "syllables": ["MO", "CHI", "LA"]
+  },
+  {
+   "word": "FORMIGA",
+   "syllables": ["FOR", "MI", "GA"]
+  },
+  {
+   "word": "ABELHA",
+   "syllables": ["A", "BE", "LHA"]
+  },
+  {
+   "word": "COELHO",
+   "syllables": ["CO", "E", "LHO"]
+  },
+  {
+   "word": "GALINHA",
+   "syllables": ["GA", "LI", "NHA"]
+  },
+  {
+   "word": "PALHAÇO",
+   "syllables": ["PA", "LHA", "ÇO"]
+  },
+  {
+   "word": "TIJOLO",
+   "syllables": ["TI", "JO", "LO"]
+  },
+  {
+   "word": "VIOLÃO",
+   "syllables": ["VI", "O", "LÃO"]
+  },
+  {
+   "word": "CENOURA",
+   "syllables": ["CE", "NOU", "RA"]
+  },
+  {
+   "word": "BATATA",
+   "syllables": ["BA", "TA", "TA"]
+  },
+  {
+   "word": "CEBOLA",
+   "syllables": ["CE", "BO", "LA"]
+  },
+  {
+   "word": "PIPOCA",
+   "syllables": ["PI", "PO", "CA"]
+  },
+  {
+   "word": "JACARÉ",
+   "syllables": ["JA", "CA", "RÉ"]
+  },
+  {
+   "word": "SABIÁ",
+   "syllables": ["SA", "BI", "Á"]
+  },
+  {
+   "word": "CAFÉ",
+   "syllables": ["CA", "FÉ"]
+  },
+  {
+   "word": "PÉ",
+   "syllables": ["PÉ"]
+  },
+  {
+   "word": "MÃO",
+   "syllables": ["MÃO"]
+  },
+  {
+   "word": "PÃO",
+   "syllables": ["PÃO"]
+  },
+  {
+   "word": "TREM",
+   "syllables": ["TREM"]
+  },
+  {
+   "word": "AMIGO",
+   "syllables": ["A", "MI", "GO"]
+  },
+  {
+   "word": "BRINQUEDO",
+   "syllables": ["BRIN", "QUE", "DO"]
+  },
+  {
+   "word": "PROFESSORA",
+   "syllables": ["PRO", "FES", "SO", "RA"]
+  }
+ ]
+}

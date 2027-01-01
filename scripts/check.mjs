@@ -1,111 +1,112 @@
-// Verificador do site gerado: links e arquivos internos, âncoras, metadados obrigatórios e
-// regras de segurança do HTML. Uso: npm run build && npm run check
+// Checker of the generated site: internal links and files, anchors, required metadata and
+// HTML security rules. Usage: npm run build && npm run check
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cspMeta, problemasDeHtml } from './seguranca.mjs';
+import { cspMeta, htmlProblems } from './security.mjs';
 
-const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
-// DIST_DIR e SITE_CONFIG: os mesmos do build, para conferir uma cópia de teste.
-const DIST = process.env.DIST_DIR || join(RAIZ, 'dist');
-const config = JSON.parse(readFileSync(process.env.SITE_CONFIG || join(RAIZ, 'site.config.json'), 'utf8'));
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+// DIST_DIR and SITE_CONFIG: the same as the build's, to check a test copy.
+const DIST = process.env.DIST_DIR || join(ROOT, 'dist');
+const config = JSON.parse(readFileSync(process.env.SITE_CONFIG || join(ROOT, 'site.config.json'), 'utf8'));
 const base = (config.basePath || '').replace(/\/$/, '');
 if (!existsSync(DIST)) {
-  console.error('dist/ não existe. Rode "npm run build" antes.');
+  console.error('dist/ does not exist. Run "npm run build" first.');
   process.exit(1);
 }
 
 const htmls = [];
-(function andar(pasta) {
-  for (const nome of readdirSync(pasta)) {
-    const cam = join(pasta, nome);
-    if (statSync(cam).isDirectory()) andar(cam);
-    else if (nome.endsWith('.html')) htmls.push(cam);
+(function walk(folder) {
+  for (const name of readdirSync(folder)) {
+    const path = join(folder, name);
+    if (statSync(path).isDirectory()) walk(path);
+    else if (name.endsWith('.html')) htmls.push(path);
   }
 })(DIST);
 
-const erros = [];
-const idsDe = new Map();
-const ids = arquivo => {
-  if (!idsDe.has(arquivo))
-    idsDe.set(arquivo, new Set([...readFileSync(arquivo, 'utf8').matchAll(/\sid="([^"]+)"/g)].map(m => m[1])));
-  return idsDe.get(arquivo);
+const errors = [];
+const idsByFile = new Map();
+const ids = file => {
+  if (!idsByFile.has(file))
+    idsByFile.set(file, new Set([...readFileSync(file, 'utf8').matchAll(/\sid="([^"]+)"/g)].map(m => m[1])));
+  return idsByFile.get(file);
 };
-const arquivoDe = caminho => {
-  const alvo = join(DIST, decodeURIComponent(caminho));
-  if (existsSync(alvo) && statSync(alvo).isDirectory())
-    return existsSync(join(alvo, 'index.html')) && caminho.endsWith('/') ? join(alvo, 'index.html') : null;
-  return existsSync(alvo) ? alvo : null;
+const fileOf = path => {
+  const target = join(DIST, decodeURIComponent(path));
+  if (existsSync(target) && statSync(target).isDirectory())
+    return existsSync(join(target, 'index.html')) && path.endsWith('/') ? join(target, 'index.html') : null;
+  return existsSync(target) ? target : null;
 };
 const csp = cspMeta(config);
-const titulos = new Map(),
-  descricoes = new Map();
+const titles = new Map(),
+  descriptions = new Map();
 let links = 0;
 
-for (const arquivo of htmls) {
-  const html = readFileSync(arquivo, 'utf8');
-  const rel = arquivo.slice(DIST.length);
-  const falha = m => erros.push(`${rel}: ${m}`);
+for (const file of htmls) {
+  const html = readFileSync(file, 'utf8');
+  const rel = file.slice(DIST.length);
+  const fail = m => errors.push(`${rel}: ${m}`);
   for (const m of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
     const url = m[1].replace(/&amp;/g, '&');
-    if (/^(mailto:|https?:\/\/)/.test(url)) continue; // externos: conferidos à parte (rel) em problemasDeHtml
+    if (/^(mailto:|https?:\/\/)/.test(url)) continue; // external: checked separately (rel) in htmlProblems
     links++;
     if (url.startsWith('#')) {
-      if (url.length > 1 && !ids(arquivo).has(url.slice(1))) falha(`âncora inexistente ${url}`);
+      if (url.length > 1 && !ids(file).has(url.slice(1))) fail(`anchor does not exist ${url}`);
       continue;
     }
     if (!url.startsWith(base + '/')) {
-      falha(`link fora do basePath: ${url}`);
+      fail(`link outside the basePath: ${url}`);
       continue;
     }
-    const [caminho, ancora] = url.slice(base.length).split('#');
-    const alvo = arquivoDe(caminho.split('?')[0]);
-    if (!alvo) {
-      falha(`link quebrado: ${url}`);
+    const [path, anchor] = url.slice(base.length).split('#');
+    const target = fileOf(path.split('?')[0]);
+    if (!target) {
+      fail(`broken link: ${url}`);
       continue;
     }
-    // Só confere âncora de páginas comuns: nos geradores e jogos o # carrega as opções (s=..., tema=...)
-    if (ancora && alvo.endsWith('.html') && !ancora.includes('=') && !ids(alvo).has(ancora))
-      falha(`âncora inexistente: ${url}`);
+    // Only checks anchors of ordinary pages: in the generators and games the # carries the options (s=...,
+    // tema=...)
+    if (anchor && target.endsWith('.html') && !anchor.includes('=') && !ids(target).has(anchor))
+      fail(`anchor does not exist: ${url}`);
   }
-  for (const p of problemasDeHtml(html)) falha(`segurança: ${p}`);
-  if (!html.startsWith('<!doctype html>\n<html lang="pt-BR"')) falha('falta <html lang="pt-BR">');
+  for (const p of htmlProblems(html)) fail(`security: ${p}`);
+  if (!html.startsWith('<!doctype html>\n<html lang="pt-BR"')) fail('missing <html lang="pt-BR">');
   if (
     !html.includes(`<meta http-equiv="Content-Security-Policy" content="${csp.replace(/'/g, '&#39;')}">`) &&
     !html.includes(`<meta http-equiv="Content-Security-Policy" content="${csp}">`)
   )
-    falha('CSP ausente ou diferente da configuração');
-  if (!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">')) falha('falta meta referrer');
-  const titulo = (html.match(/<title>([^<]*)<\/title>/) || [])[1],
-    descBruta = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1];
+    fail('CSP missing or different from the configuration');
+  if (!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">')) fail('missing meta referrer');
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1],
+    rawDesc = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1];
   const desc =
-    descBruta &&
-    descBruta
+    rawDesc &&
+    rawDesc
       .replace(/&quot;/g, '"')
       .replace(/&#39;/g, "'")
       .replace(/&amp;/g, '&');
-  if (!titulo) falha('sem <title>');
-  else if (titulos.has(titulo)) falha(`título repetido (também em ${titulos.get(titulo)})`);
-  else titulos.set(titulo, rel);
-  if (!desc || desc.length < 50) falha('descrição ausente ou curta');
-  else if (desc.length > 175) falha(`descrição longa (${desc.length})`);
-  else if (descricoes.has(desc)) falha(`descrição repetida (também em ${descricoes.get(desc)})`);
-  else descricoes.set(desc, rel);
+  if (!title) fail('no <title>');
+  else if (titles.has(title)) fail(`repeated title (also in ${titles.get(title)})`);
+  else titles.set(title, rel);
+  if (!desc || desc.length < 50) fail('description missing or short');
+  else if (desc.length > 175) fail(`long description (${desc.length})`);
+  else if (descriptions.has(desc)) fail(`repeated description (also in ${descriptions.get(desc)})`);
+  else descriptions.set(desc, rel);
   if (!rel.endsWith('404.html')) {
-    if (!html.includes('<link rel="canonical" href="' + config.baseUrl)) falha('sem canonical');
-    if (!html.includes('property="og:image"') || !html.includes('name="twitter:card"')) falha('sem Open Graph/Twitter');
-    if (!html.includes('application/ld+json')) falha('sem JSON-LD');
+    if (!html.includes('<link rel="canonical" href="' + config.baseUrl)) fail('no canonical');
+    if (!html.includes('property="og:image"') || !html.includes('name="twitter:card"')) fail('no Open Graph/Twitter');
+    if (!html.includes('application/ld+json')) fail('no JSON-LD');
   }
-  if ((html.match(/<h1[\s>]/g) || []).length !== 1) falha('precisa ter exatamente um <h1>');
-  for (const bloco of html.matchAll(/<script type="application\/(?:ld\+)?json"[^>]*>([\s\S]*?)<\/script>/g)) {
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) fail('must have exactly one <h1>');
+  for (const block of html.matchAll(/<script type="application\/(?:ld\+)?json"[^>]*>([\s\S]*?)<\/script>/g)) {
     try {
-      JSON.parse(bloco[1]);
+      JSON.parse(block[1]);
     } catch {
-      falha('bloco JSON inválido');
+      fail('invalid JSON block');
     }
   }
 }
-for (const fixo of [
+for (const fixed of [
   'sitemap.xml',
   'robots.txt',
   '404.html',
@@ -113,22 +114,22 @@ for (const fixo of [
   'manifest.webmanifest',
   '_headers',
   'og/capa.png',
-  'dados/temas.json',
+  'data/themes.json',
 ])
-  if (!existsSync(join(DIST, fixo))) erros.push(`falta ${fixo}`);
+  if (!existsSync(join(DIST, fixed))) errors.push(`missing ${fixed}`);
 const sitemap = existsSync(join(DIST, 'sitemap.xml')) ? readFileSync(join(DIST, 'sitemap.xml'), 'utf8') : '';
-const noMapa = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-for (const loc of noMapa)
-  if (!loc.startsWith(config.baseUrl + '/') || !arquivoDe(loc.slice(config.baseUrl.length)))
-    erros.push(`sitemap aponta para página inexistente: ${loc}`);
-if (noMapa.length !== htmls.length - 1)
-  erros.push(`sitemap tem ${noMapa.length} endereços para ${htmls.length - 1} páginas indexáveis`);
+const inSitemap = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+for (const loc of inSitemap)
+  if (!loc.startsWith(config.baseUrl + '/') || !fileOf(loc.slice(config.baseUrl.length)))
+    errors.push(`sitemap points to a page that does not exist: ${loc}`);
+if (inSitemap.length !== htmls.length - 1)
+  errors.push(`sitemap has ${inSitemap.length} addresses for ${htmls.length - 1} indexable pages`);
 
-if (erros.length) {
-  console.error(erros.slice(0, 60).join('\n'));
-  console.error(`\n${erros.length} problema(s) em ${htmls.length} páginas.`);
+if (errors.length) {
+  console.error(errors.slice(0, 60).join('\n'));
+  console.error(`\n${errors.length} problem(s) in ${htmls.length} pages.`);
   process.exit(1);
 }
 console.log(
-  `Check ok: ${htmls.length} páginas, ${links} links e arquivos internos conferidos, ${noMapa.length} endereços no sitemap, 0 problemas.`
+  `Check ok: ${htmls.length} pages, ${links} internal links and files checked, ${inSitemap.length} addresses in the sitemap, 0 problems.`
 );

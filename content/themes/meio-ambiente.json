@@ -1,0 +1,32 @@
+{
+  "title": "Meio ambiente",
+  "group": "nature",
+  "date": "meio-ambiente",
+  "description": "Palavras sobre a natureza e sobre as atitudes que ajudam a cuidar do planeta.",
+  "howToUse": "Bom para a Semana do Meio Ambiente (o Dia Mundial é 5 de junho). Feche a atividade com um combinado da turma: três atitudes simples para praticar na escola.",
+  "words": [
+    "NATUREZA", "FLORESTA", "RIO", "MAR", "ÁGUA", "SOLO",
+    "ÁRVORE", "ANIMAIS", "PLANTAS", "RECICLAGEM", "LIXO", "POLUIÇÃO",
+    "PRESERVAR", "ECONOMIZAR", "ENERGIA", "CLIMA", "DESMATAMENTO", "QUEIMADA",
+    "REFLORESTAR", "SUSTENTÁVEL", "BIODIVERSIDADE", "PLANETA", "CUIDAR", "REUTILIZAR",
+    "ECOSSISTEMA", "FAUNA", "FLORA"
+  ],
+  "clues": {
+    "NATUREZA": "Tudo o que existe sem ter sido feito pelas pessoas",
+    "FLORESTA": "Grande área coberta de árvores",
+    "ÁGUA": "Líquido essencial para a vida",
+    "SOLO": "Camada de terra onde as plantas crescem",
+    "RECICLAGEM": "Transformar material usado em produto novo",
+    "LIXO": "O que jogamos fora",
+    "POLUIÇÃO": "Sujeira que contamina o ar, a água ou o solo",
+    "PRESERVAR": "Proteger para que não acabe",
+    "ENERGIA": "Vem do sol, do vento, da água e faz as máquinas funcionarem",
+    "DESMATAMENTO": "Derrubada das árvores de uma mata",
+    "QUEIMADA": "Fogo que destrói a vegetação",
+    "REFLORESTAR": "Plantar árvores onde a mata foi derrubada",
+    "BIODIVERSIDADE": "Variedade de seres vivos de um lugar",
+    "PLANETA": "A Terra é o nosso",
+    "FAUNA": "Conjunto dos animais de uma região",
+    "FLORA": "Conjunto das plantas de uma região"
+  }
+}

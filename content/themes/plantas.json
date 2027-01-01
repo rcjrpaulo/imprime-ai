@@ -1,0 +1,13 @@
+{
+  "title": "Plantas e suas partes",
+  "group": "nature",
+  "description": "As partes de uma planta e o que ela precisa para nascer e crescer.",
+  "howToUse": "Plante um feijão no algodão e acompanhe a germinação: a cada etapa, a turma procura no passatempo a palavra que corresponde ao que está vendo.",
+  "words": [
+    "RAIZ", "CAULE", "FOLHA", "FLOR", "FRUTO", "SEMENTE",
+    "GALHO", "TRONCO", "ESPINHO", "PÉTALA", "PÓLEN", "SEIVA",
+    "CLOROFILA", "FOTOSSÍNTESE", "GERMINAR", "BROTO", "MUDA", "ADUBO",
+    "REGAR", "JARDIM", "HORTA", "VASO", "TERRA", "ÁRVORE",
+    "ARBUSTO", "GRAMA", "CACTO", "SAMAMBAIA"
+  ]
+}

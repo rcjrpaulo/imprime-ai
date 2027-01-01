@@ -1,0 +1,33 @@
+{
+  "title": "Páscoa",
+  "group": "dates",
+  "date": "pascoa",
+  "description": "Coelho, ovos, chocolate e também palavras sobre o sentido de renovação e partilha da data.",
+  "howToUse": "Esconda pistas pela sala e use o passatempo como uma das etapas da caça aos ovos. Em turmas com famílias de diferentes crenças, destaque as palavras sobre união e partilha.",
+  "words": [
+    "COELHO", "OVO", "CHOCOLATE", "CESTA", "CENOURA", "NINHO",
+    "PEGADAS", "FAMÍLIA", "DOMINGO", "RENOVAÇÃO", "VIDA", "ESPERANÇA",
+    "PARTILHA", "ALEGRIA", "AMOR", "PAZ", "BOMBOM", "SURPRESA",
+    "TOCA", "ORELHAS", "CAÇA AOS OVOS", "ALMOÇO", "UNIÃO", "CORDEIRO",
+    "RESSURREIÇÃO", "COLOMBA", "TRADIÇÃO", "CELEBRAR"
+  ],
+  "clues": {
+    "COELHO": "Animal de orelhas compridas, símbolo da data",
+    "CHOCOLATE": "Doce feito de cacau, recheio dos ovos",
+    "CESTA": "Onde os ovos são guardados",
+    "CENOURA": "Legume preferido do orelhudo",
+    "NINHO": "Lugar preparado para receber os ovos",
+    "PEGADAS": "Marcas de patinhas deixadas pelo chão",
+    "FAMÍLIA": "Reúne-se para o almoço de domingo",
+    "DOMINGO": "Dia da semana em que a data é comemorada",
+    "RENOVAÇÃO": "Ato de tornar novo, um dos sentidos da festa",
+    "ESPERANÇA": "Sentimento de quem acredita em dias melhores",
+    "PARTILHA": "Ato de dividir com os outros",
+    "BOMBOM": "Chocolate pequeno, às vezes recheado",
+    "SURPRESA": "Brinde que vem dentro do ovo",
+    "TOCA": "Casa do coelho",
+    "CORDEIRO": "Filhote da ovelha, símbolo religioso da data",
+    "RESSURREIÇÃO": "Para os cristãos, a volta de Jesus à vida",
+    "COLOMBA": "Pão doce em formato de pomba, típico da época"
+  }
+}

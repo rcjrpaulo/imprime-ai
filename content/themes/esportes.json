@@ -1,0 +1,33 @@
+{
+  "title": "Esportes",
+  "group": "everyday",
+  "description": "Modalidades de quadra, de campo, de água e de luta, muitas delas presentes nos Jogos Olímpicos.",
+  "howToUse": "Em época de Olimpíada ou de jogos escolares, peça que cada aluno escolha um esporte da lista e explique à turma uma regra básica dele.",
+  "words": [
+    "FUTEBOL", "VÔLEI", "BASQUETE", "HANDEBOL", "NATAÇÃO", "ATLETISMO",
+    "GINÁSTICA", "JUDÔ", "CAPOEIRA", "TÊNIS", "SURFE", "SKATE",
+    "CICLISMO", "BOXE", "CARATÊ", "FUTSAL", "CORRIDA", "XADREZ",
+    "ESGRIMA", "REMO", "VELA", "HIPISMO", "BADMINTON", "RÚGBI",
+    "GOLFE", "TAEKWONDO"
+  ],
+  "clues": {
+    "FUTEBOL": "Onze jogadores de cada lado tentam fazer gol",
+    "VÔLEI": "A bola passa por cima da rede e não pode cair no chão",
+    "BASQUETE": "O objetivo é acertar a bola na cesta",
+    "HANDEBOL": "Parece futebol, mas a bola é jogada com as mãos",
+    "NATAÇÃO": "Esporte praticado na piscina, em estilos como crawl e peito",
+    "ATLETISMO": "Reúne corridas, saltos e arremessos",
+    "GINÁSTICA": "Tem provas de solo, trave e argolas",
+    "JUDÔ": "Luta japonesa em que os atletas usam quimono e faixa",
+    "CAPOEIRA": "Mistura de luta, dança e música criada no Brasil",
+    "TÊNIS": "Jogado com raquete e bolinha amarela",
+    "SURFE": "Deslizar sobre as ondas em uma prancha",
+    "CICLISMO": "Corrida de bicicletas",
+    "BOXE": "Luta com luvas dentro de um ringue",
+    "XADREZ": "Jogo de tabuleiro com rei, rainha, torres e peões",
+    "ESGRIMA": "Combate com espada, florete ou sabre",
+    "REMO": "Corrida de barcos movidos pela força dos braços",
+    "HIPISMO": "Esporte em que o atleta salta obstáculos a cavalo",
+    "GOLFE": "Com um taco, acertar a bolinha no buraco"
+  }
+}

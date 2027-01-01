@@ -1,0 +1,34 @@
+{
+  "title": "Folclore brasileiro",
+  "group": "brazil-and-world",
+  "date": "folclore",
+  "description": "Personagens das lendas, brincadeiras cantadas e manifestações da cultura popular brasileira.",
+  "howToUse": "Perfeito para agosto, mês do folclore (o dia é 22 de agosto). Cada grupo pesquisa uma lenda da lista e reconta para a turma do seu jeito.",
+  "words": [
+    "SACI", "CURUPIRA", "IARA", "BOITATÁ", "MULA SEM CABEÇA", "LOBISOMEM",
+    "BOTO", "CUCA", "CAIPORA", "BUMBA MEU BOI", "VITÓRIA-RÉGIA", "LENDA",
+    "PARLENDA", "CANTIGA", "ADIVINHA", "TRAVA-LÍNGUA", "CIRANDA", "FREVO",
+    "CAPOEIRA", "CORDEL", "MAMULENGO", "CATIRA", "CONGADA", "MARACATU",
+    "PROVÉRBIO", "MAPINGUARI"
+  ],
+  "clues": {
+    "SACI": "Menino de uma perna só, usa gorro vermelho e apronta travessuras",
+    "CURUPIRA": "Protetor das matas que tem os pés virados para trás",
+    "IARA": "Sereia dos rios que encanta com o seu canto",
+    "BOITATÁ": "Cobra de fogo que protege os campos contra incêndios",
+    "MULA SEM CABEÇA": "Assombração que galopa soltando fogo pelo pescoço",
+    "LOBISOMEM": "Homem que vira fera em noite de lua cheia",
+    "BOTO": "Na lenda amazônica, vira um rapaz elegante nas festas",
+    "CUCA": "Bruxa com cara de jacaré das cantigas de ninar",
+    "CAIPORA": "Guardiã dos animais da floresta, anda montada em um porco-do-mato",
+    "BUMBA MEU BOI": "Festa popular que conta a história de um boi que morre e volta à vida",
+    "VITÓRIA-RÉGIA": "Planta aquática gigante que, na lenda, era uma jovem apaixonada pela Lua",
+    "PARLENDA": "Versinhos rimados para brincar, como \"um, dois, feijão com arroz\"",
+    "CANTIGA": "Música de roda, como \"Ciranda, cirandinha\"",
+    "ADIVINHA": "Pergunta enigmática que começa com \"o que é, o que é\"",
+    "TRAVA-LÍNGUA": "Frase difícil de falar depressa sem errar",
+    "FREVO": "Dança de Pernambuco com sombrinha colorida",
+    "CORDEL": "Poesia popular impressa em folhetos, típica do Nordeste",
+    "MARACATU": "Cortejo com tambores de origem afro-brasileira, de Pernambuco"
+  }
+}

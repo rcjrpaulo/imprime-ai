@@ -1,14 +1,14 @@
-name: Publicar no GitHub Pages
+name: Publish to GitHub Pages
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Todo dia às 03h17 UTC (00h17 em Brasília): as páginas de datas comemorativas mudam com a data.
+    # Every day at 03:17 UTC (00:17 in Brasília): the commemorative date pages change with the date.
     - cron: '17 3 * * *'
 
-# Nenhuma permissão por padrão; cada job declara só o que usa.
+# No permission by default; each job declares only what it uses.
 permissions: {}
 
 concurrency:
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    name: Testar e montar o site
+    name: Test and build the site
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -32,32 +32,32 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - name: Instalar dependências (exatamente as do package-lock.json)
+      - name: Install dependencies (exactly the ones in package-lock.json)
         run: npm ci --ignore-scripts
-      - name: Auditoria de dependências
+      - name: Audit dependencies
         run: npm audit --audit-level=high
-        # Só ferramentas de desenvolvimento, que não vão para o site: na publicação diária é aviso, para não parar o conteúdo.
+        # Development tools only, which do not go to the site: in the daily publication it is a warning, so as not to stop the content.
         continue-on-error: ${{ github.event_name == 'schedule' }}
       - name: Lint
         run: npm run lint
-      - name: Formatação
+      - name: Formatting
         run: npm run format:check
-      - name: Validar conteúdo
-        run: npm run validar
-      - name: Testes, com cobertura mínima de 99%
+      - name: Validate content
+        run: npm run validate
+      - name: Tests, with a minimum coverage of 99%
         run: npm run coverage
       - name: Build
         run: npm run build
-      - name: Conferir links internos
+      - name: Check internal links
         run: npm run check
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
-          # Necessário para publicar .well-known/security.txt e .nojekyll
+          # Needed to publish .well-known/security.txt and .nojekyll
           include-hidden-files: true
 
   deploy:
-    name: Publicar
+    name: Publish
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -66,7 +66,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.publicar.outputs.page_url }}
+      url: ${{ steps.publish.outputs.page_url }}
     steps:
-      - id: publicar
+      - id: publish
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

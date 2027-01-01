@@ -1,0 +1,13 @@
+{
+  "title": "Na cidade",
+  "group": "everyday",
+  "description": "Lugares e serviços que encontramos pelas ruas: da padaria ao museu, da praça à rodoviária.",
+  "howToUse": "Faça um passeio pelo quarteirão da escola e registre quais lugares da lista existem no bairro. Em sala, a turma desenha um mapa do caminho.",
+  "words": [
+    "PRAÇA", "RUA", "AVENIDA", "ESCOLA", "HOSPITAL", "MERCADO",
+    "PADARIA", "FARMÁCIA", "BANCO", "CORREIO", "IGREJA", "PREFEITURA",
+    "BIBLIOTECA", "MUSEU", "PARQUE", "CINEMA", "TEATRO", "RESTAURANTE",
+    "FEIRA", "RODOVIÁRIA", "AEROPORTO", "PONTE", "PRÉDIO", "CASA",
+    "BAIRRO", "ESTÁDIO", "DELEGACIA", "SHOPPING"
+  ]
+}

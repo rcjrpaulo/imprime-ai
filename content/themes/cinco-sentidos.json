@@ -1,0 +1,13 @@
+{
+  "title": "Os cinco sentidos",
+  "group": "nature",
+  "description": "Visão, audição, olfato, paladar e tato, com os órgãos e as sensações ligadas a cada um.",
+  "howToUse": "Monte estações na sala: uma caixa para o tato, potinhos de cheiro, sons para adivinhar. Depois, a turma liga cada palavra encontrada ao sentido correspondente.",
+  "words": [
+    "VISÃO", "AUDIÇÃO", "OLFATO", "PALADAR", "TATO", "OLHOS",
+    "OUVIDOS", "NARIZ", "LÍNGUA", "PELE", "CHEIRO", "SABOR",
+    "SOM", "LUZ", "CORES", "DOCE", "SALGADO", "AZEDO",
+    "AMARGO", "MACIO", "ÁSPERO", "QUENTE", "FRIO", "BARULHO",
+    "SILÊNCIO", "PERFUME"
+  ]
+}

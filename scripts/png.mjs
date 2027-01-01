@@ -1,9 +1,9 @@
-// Gerador de PNG sem dependências (zlib do Node) com uma fonte de pixels própria.
-// Usado no build para as imagens de compartilhamento (Open Graph) e os ícones.
+// PNG generator without dependencies (Node's zlib) with its own pixel font.
+// Used in the build for the sharing images (Open Graph) and the icons.
 import { deflateSync } from 'node:zlib';
-import { criarRng } from '../src/lib/rng.js';
+import { createRng } from '../src/lib/rng.js';
 
-const GLIFOS = {
+const GLYPHS = {
   A: '01110 10001 10001 11111 10001 10001 10001',
   B: '11110 10001 10001 11110 10001 10001 11110',
   C: '01110 10001 10000 10000 10000 10001 01110',
@@ -47,8 +47,8 @@ const GLIFOS = {
   '×': '00000 10001 01010 00100 01010 10001 00000',
   '+': '00000 00100 00100 11111 00100 00100 00000',
 };
-// Acentos desenhados uma linha acima (ou abaixo, no Ç) da letra base
-const ACENTOS = {
+// Accents drawn one row above (or below, in the Ç) the base letter
+const ACCENTS = {
   Á: ['A', '00010 00100'],
   É: ['E', '00010 00100'],
   Í: ['I', '00010 00100'],
@@ -62,72 +62,72 @@ const ACENTOS = {
   Ç: ['C', null],
 };
 
-export class Imagem {
-  constructor(largura, altura, cor = [255, 255, 255]) {
-    this.w = largura;
-    this.h = altura;
-    this.px = Buffer.alloc(largura * altura * 3);
-    this.retangulo(0, 0, largura, altura, cor);
+export class Image {
+  constructor(width, height, color = [255, 255, 255]) {
+    this.w = width;
+    this.h = height;
+    this.px = Buffer.alloc(width * height * 3);
+    this.rectangle(0, 0, width, height, color);
   }
-  ponto(x, y, [r, g, b], alfa = 1) {
+  point(x, y, [r, g, b], alpha = 1) {
     x = Math.round(x);
     y = Math.round(y);
     if (x < 0 || y < 0 || x >= this.w || y >= this.h) return;
     const i = (y * this.w + x) * 3;
-    this.px[i] = Math.round(this.px[i] * (1 - alfa) + r * alfa);
-    this.px[i + 1] = Math.round(this.px[i + 1] * (1 - alfa) + g * alfa);
-    this.px[i + 2] = Math.round(this.px[i + 2] * (1 - alfa) + b * alfa);
+    this.px[i] = Math.round(this.px[i] * (1 - alpha) + r * alpha);
+    this.px[i + 1] = Math.round(this.px[i + 1] * (1 - alpha) + g * alpha);
+    this.px[i + 2] = Math.round(this.px[i + 2] * (1 - alpha) + b * alpha);
   }
-  retangulo(x, y, w, h, cor, raio = 0, alfa = 1) {
+  rectangle(x, y, w, h, color, radius = 0, alpha = 1) {
     for (let j = 0; j < h; j++)
       for (let i = 0; i < w; i++) {
-        if (raio) {
-          const dx = i < raio ? raio - i - 0.5 : i >= w - raio ? i - (w - raio) + 0.5 : 0;
-          const dy = j < raio ? raio - j - 0.5 : j >= h - raio ? j - (h - raio) + 0.5 : 0;
-          if (dx && dy && dx * dx + dy * dy > raio * raio) continue;
+        if (radius) {
+          const dx = i < radius ? radius - i - 0.5 : i >= w - radius ? i - (w - radius) + 0.5 : 0;
+          const dy = j < radius ? radius - j - 0.5 : j >= h - radius ? j - (h - radius) + 0.5 : 0;
+          if (dx && dy && dx * dx + dy * dy > radius * radius) continue;
         }
-        this.ponto(x + i, y + j, cor, alfa);
+        this.point(x + i, y + j, color, alpha);
       }
   }
-  /** Texto na fonte de pixels. escala = tamanho de cada pixel da fonte. Devolve a largura desenhada. */
-  texto(texto, x, y, escala, cor) {
+  /** Text in the pixel font. scale = size of each font pixel. Returns the width drawn. */
+  text(text, x, y, scale, color) {
     let cx = x;
-    for (const ch of texto.toUpperCase()) {
-      const ac = ACENTOS[ch];
-      const linhas = (GLIFOS[ac ? ac[0] : ch] || GLIFOS[' ']).split(' ');
-      linhas.forEach((linha, j) => {
+    for (const ch of text.toUpperCase()) {
+      const ac = ACCENTS[ch];
+      const rows = (GLYPHS[ac ? ac[0] : ch] || GLYPHS[' ']).split(' ');
+      rows.forEach((row, j) => {
         for (let i = 0; i < 5; i++)
-          if (linha[i] === '1') this.retangulo(cx + i * escala, y + j * escala, escala, escala, cor);
+          if (row[i] === '1') this.rectangle(cx + i * scale, y + j * scale, scale, scale, color);
       });
       if (ac && ac[1])
-        ac[1].split(' ').forEach((linha, j) => {
+        ac[1].split(' ').forEach((row, j) => {
           for (let i = 0; i < 5; i++)
-            if (linha[i] === '1') this.retangulo(cx + i * escala, y + (j - 3) * escala, escala, escala, cor);
+            if (row[i] === '1') this.rectangle(cx + i * scale, y + (j - 3) * scale, scale, scale, color);
         });
       if (ch === 'Ç') {
-        this.retangulo(cx + 2 * escala, y + 7 * escala, escala, escala, cor);
-        this.retangulo(cx + escala, y + 8 * escala, escala * 2, escala, cor);
+        this.rectangle(cx + 2 * scale, y + 7 * scale, scale, scale, color);
+        this.rectangle(cx + scale, y + 8 * scale, scale * 2, scale, color);
       }
-      cx += 6 * escala;
+      cx += 6 * scale;
     }
-    return cx - x - escala;
+    return cx - x - scale;
   }
-  static larguraTexto(texto, escala) {
-    return [...texto].length * 6 * escala - escala;
+  static textWidth(text, scale) {
+    return [...text].length * 6 * scale - scale;
   }
   png() {
-    const bruto = Buffer.alloc((this.w * 3 + 1) * this.h);
+    const raw = Buffer.alloc((this.w * 3 + 1) * this.h);
     for (let y = 0; y < this.h; y++) {
-      bruto[y * (this.w * 3 + 1)] = 0;
-      this.px.copy(bruto, y * (this.w * 3 + 1) + 1, y * this.w * 3, (y + 1) * this.w * 3);
+      raw[y * (this.w * 3 + 1)] = 0;
+      this.px.copy(raw, y * (this.w * 3 + 1) + 1, y * this.w * 3, (y + 1) * this.w * 3);
     }
-    const bloco = (tipo, dados) => {
-      const cab = Buffer.alloc(8);
-      cab.writeUInt32BE(dados.length, 0);
-      cab.write(tipo, 4, 'ascii');
+    const block = (type, data) => {
+      const header = Buffer.alloc(8);
+      header.writeUInt32BE(data.length, 0);
+      header.write(type, 4, 'ascii');
       const crc = Buffer.alloc(4);
-      crc.writeUInt32BE(crc32(Buffer.concat([cab.subarray(4), dados])), 0);
-      return Buffer.concat([cab, dados, crc]);
+      crc.writeUInt32BE(crc32(Buffer.concat([header.subarray(4), data])), 0);
+      return Buffer.concat([header, data, crc]);
     };
     const ihdr = Buffer.alloc(13);
     ihdr.writeUInt32BE(this.w, 0);
@@ -136,80 +136,73 @@ export class Imagem {
     ihdr[9] = 2; // 8 bits, RGB
     return Buffer.concat([
       Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
-      bloco('IHDR', ihdr),
-      bloco('IDAT', deflateSync(bruto, { level: 9 })),
-      bloco('IEND', Buffer.alloc(0)),
+      block('IHDR', ihdr),
+      block('IDAT', deflateSync(raw, { level: 9 })),
+      block('IEND', Buffer.alloc(0)),
     ]);
   }
 }
 
-let tabelaCrc = null;
+let crcTable = null;
 function crc32(buf) {
-  if (!tabelaCrc) {
-    tabelaCrc = new Uint32Array(256);
+  if (!crcTable) {
+    crcTable = new Uint32Array(256);
     for (let n = 0; n < 256; n++) {
       let c = n;
       for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-      tabelaCrc[n] = c >>> 0;
+      crcTable[n] = c >>> 0;
     }
   }
   let c = 0xffffffff;
-  for (let i = 0; i < buf.length; i++) c = tabelaCrc[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
   return (c ^ 0xffffffff) >>> 0;
 }
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const PAPEL = hex('#fbf6ec'),
-  TINTA = hex('#1e2a3a'),
-  CINZA = hex('#9aa3ae'),
-  AMARELO = hex('#f6c445'),
-  PAUTA = hex('#c9dcf2');
+const PAPER = hex('#fbf6ec'),
+  INK = hex('#1e2a3a'),
+  GREY = hex('#9aa3ae'),
+  YELLOW = hex('#f6c445'),
+  RULED = hex('#c9dcf2');
 
-/** Imagem 1200 × 630 com cara de caça-palavras: a palavra em destaque no meio das letras. */
-export function imagemOg({ destaque, cor = '#e4572e', marca = 'IMPRIME AÍ', rodape = '' }) {
-  const img = new Imagem(1200, 630, PAPEL);
-  const corTipo = hex(cor);
-  img.retangulo(0, 0, 1200, 14, corTipo);
-  img.retangulo(66, 58, 1080, 520, [0, 0, 0], 22, 0.08);
-  img.retangulo(60, 50, 1080, 520, [255, 255, 255], 22);
-  // Cabeçalho da "folha"
-  img.texto(marca, 104, 96, 7, TINTA);
-  img.retangulo(104, 166, 992, 4, PAUTA);
+/** 1200 × 630 image that looks like a word search: the word highlighted among the letters. */
+export function ogImage({ highlight, color = '#e4572e', brand = 'IMPRIME AÍ', footer = '' }) {
+  const img = new Image(1200, 630, PAPER);
+  const typeColor = hex(color);
+  img.rectangle(0, 0, 1200, 14, typeColor);
+  img.rectangle(66, 58, 1080, 520, [0, 0, 0], 22, 0.08);
+  img.rectangle(60, 50, 1080, 520, [255, 255, 255], 22);
+  // Header of the "sheet"
+  img.text(brand, 104, 96, 7, INK);
+  img.rectangle(104, 166, 992, 4, RULED);
   const sub = 'ATIVIDADES PARA IMPRIMIR E JOGAR';
-  img.texto(sub, 1096 - Imagem.larguraTexto(sub, 3), 118, 3, CINZA);
-  // Diagrama de letras
-  const colunas = 13,
-    linhas = 4,
-    passo = 76,
-    x0 = 104 + (992 - colunas * passo) / 2,
+  img.text(sub, 1096 - Image.textWidth(sub, 3), 118, 3, GREY);
+  // Diagram of letters
+  const columns = 13,
+    rows = 4,
+    step = 76,
+    x0 = 104 + (992 - columns * step) / 2,
     y0 = 204;
-  const rng = criarRng(`og:${destaque}`);
-  const letras = [...destaque.toUpperCase()];
-  const inicio = Math.floor((colunas - letras.length) / 2);
-  const linhaDestaque = 1;
-  img.retangulo(
-    x0 + inicio * passo - 6,
-    y0 + linhaDestaque * passo - 4,
-    letras.length * passo + 4,
-    passo - 8,
-    AMARELO,
-    30
-  );
-  for (let l = 0; l < linhas; l++)
-    for (let c = 0; c < colunas; c++) {
-      const noDestaque = l === linhaDestaque && c >= inicio && c < inicio + letras.length;
-      const ch = noDestaque ? letras[c - inicio] : 'ABCDEFGHIJLMNOPRSTUVXZ'[rng.int(22)];
-      img.texto(ch, x0 + c * passo + 19, y0 + l * passo + 11, 6, noDestaque ? TINTA : CINZA);
+  const rng = createRng(`og:${highlight}`);
+  const letters = [...highlight.toUpperCase()];
+  const start = Math.floor((columns - letters.length) / 2);
+  const highlightRow = 1;
+  img.rectangle(x0 + start * step - 6, y0 + highlightRow * step - 4, letters.length * step + 4, step - 8, YELLOW, 30);
+  for (let l = 0; l < rows; l++)
+    for (let c = 0; c < columns; c++) {
+      const inHighlight = l === highlightRow && c >= start && c < start + letters.length;
+      const ch = inHighlight ? letters[c - start] : 'ABCDEFGHIJLMNOPRSTUVXZ'[rng.int(22)];
+      img.text(ch, x0 + c * step + 19, y0 + l * step + 11, 6, inHighlight ? INK : GREY);
     }
-  if (rodape) img.texto(rodape, 104, 530, 3, corTipo);
+  if (footer) img.text(footer, 104, 530, 3, typeColor);
   return img.png();
 }
 
-/** Ícone quadrado: folhinha com linhas sobre fundo laranja. */
-export function icone(tamanho) {
-  const img = new Imagem(tamanho, tamanho, hex('#e4572e'));
-  const u = tamanho / 32;
-  img.retangulo(
+/** Square icon: little sheet with lines on an orange background. */
+export function icon(size) {
+  const img = new Image(size, size, hex('#e4572e'));
+  const u = size / 32;
+  img.rectangle(
     Math.round(7 * u),
     Math.round(4 * u),
     Math.round(18 * u),
@@ -223,13 +216,13 @@ export function icone(tamanho) {
     [17, 12],
     [21, 7],
   ])
-    img.retangulo(Math.round(10 * u), Math.round(y * u), Math.round(w * u), Math.max(1, Math.round(1.6 * u)), TINTA);
-  img.retangulo(
+    img.rectangle(Math.round(10 * u), Math.round(y * u), Math.round(w * u), Math.max(1, Math.round(1.6 * u)), INK);
+  img.rectangle(
     Math.round(19 * u),
     Math.round(20.2 * u),
     Math.round(3 * u),
     Math.round(3 * u),
-    AMARELO,
+    YELLOW,
     Math.round(1.5 * u)
   );
   return img.png();

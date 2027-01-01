@@ -1,0 +1,13 @@
+{
+  "title": "Na fazenda",
+  "group": "everyday",
+  "description": "A vida no campo: plantações, criações, ferramentas e lugares de um sítio.",
+  "howToUse": "Bom para comparar campo e cidade. Peça que as crianças descubram quais alimentos do lanche vieram de uma plantação ou de uma criação.",
+  "words": [
+    "CELEIRO", "CURRAL", "PASTO", "PLANTAÇÃO", "COLHEITA", "TRATOR",
+    "ENXADA", "HORTA", "POMAR", "GALINHEIRO", "CERCA", "PORTEIRA",
+    "ESTRADA", "RIACHO", "MILHO", "CAFÉ", "CANA", "LEITE",
+    "QUEIJO", "OVOS", "CAVALO", "VACA", "SEMENTE", "ADUBO",
+    "ARADO", "SILO", "CHIQUEIRO", "AÇUDE"
+  ]
+}

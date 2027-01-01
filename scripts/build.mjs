@@ -1,140 +1,146 @@
-// Gera o site estático em dist/. Uso: npm run build
+// Generates the static site in dist/. Usage: npm run build
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, cpSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { enderecos } from './util.mjs';
-import { carregarTemas, validarTudo, PASTA_CONTEUDO } from './validar.mjs';
-import { validarConfig, cspMeta, problemasDeHtml } from './seguranca.mjs';
-import { versaoDosArquivos } from './site/versao.mjs';
-import { todasAsPaginas } from './paginas/index.mjs';
-import { renderizar } from './site/pagina.mjs';
-import { escreverDadosDosJogos, escreverImagens, escreverParaRobos } from './site/apoio.mjs';
+import { addresses } from './util.mjs';
+import { loadThemes, validateAll, CONTENT_FOLDER } from './validate.mjs';
+import { validateConfig, cspMeta, htmlProblems } from './security.mjs';
+import { filesVersion } from './site/version.mjs';
+import { allPages } from './pages/index.mjs';
+import { render } from './site/page.mjs';
+import { writeGameData, writeImages, writeForRobots } from './site/support.mjs';
 
-const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
-// DIST_DIR e SITE_CONFIG existem para o e2e montar uma cópia de teste com anúncios/estatísticas ligados.
-const DIST = process.env.DIST_DIR || join(RAIZ, 'dist');
-const json = caminho => JSON.parse(readFileSync(join(RAIZ, caminho), 'utf8'));
-const escrever = (caminho, conteudo) => {
-  const alvo = join(DIST, caminho);
-  mkdirSync(dirname(alvo), { recursive: true });
-  writeFileSync(alvo, conteudo);
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+// DIST_DIR and SITE_CONFIG exist so that the e2e can build a test copy with ads/statistics on.
+const DIST = process.env.DIST_DIR || join(ROOT, 'dist');
+const json = path => JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
+const write = (path, content) => {
+  const target = join(DIST, path);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, content);
 };
 
-function parar(mensagem) {
-  console.error(mensagem);
+function stop(message) {
+  console.error(message);
   process.exit(1);
 }
 
-/** Lê e confere a configuração e o conteúdo. Com erro, o build para antes de apagar a dist/ anterior. */
-function carregar() {
+/**
+ * Reads and checks the configuration and the content. On error, the build stops before deleting the previous
+ * dist/.
+ */
+function load() {
   const config = process.env.SITE_CONFIG
     ? JSON.parse(readFileSync(process.env.SITE_CONFIG, 'utf8'))
     : json('site.config.json');
-  const { erros, avisos } = validarConfig(config);
-  if (erros.length) parar('\nERRO em site.config.json:\n- ' + erros.join('\n- ') + '\n');
-  const { erros: errosTemas } = validarTudo();
-  if (errosTemas.length) parar(`Conteúdo com ${errosTemas.length} erro(s). Rode "npm run validar".`);
-  const conteudo = arquivo => JSON.parse(readFileSync(new URL(arquivo, PASTA_CONTEUDO), 'utf8'));
-  const { u, abs, basePath, exibicao } = enderecos(config);
+  const { errors, warnings } = validateConfig(config);
+  if (errors.length) stop('\nERROR in site.config.json:\n- ' + errors.join('\n- ') + '\n');
+  const { errors: themeErrors } = validateAll();
+  if (themeErrors.length) stop(`Content with ${themeErrors.length} error(s). Run "npm run validate".`);
+  const content = file => JSON.parse(readFileSync(new URL(file, CONTENT_FOLDER), 'utf8'));
+  const { u, abs, basePath, display } = addresses(config);
   return {
-    avisos,
+    warnings,
     site: {
       config,
-      nome: config.nome,
-      identidade: { nome: config.nome, endereco: exibicao },
+      name: config.name,
+      identity: { name: config.name, address: display },
       u,
       abs,
       basePath,
-      hoje: process.env.DATA_BUILD ? new Date(`${process.env.DATA_BUILD}T12:00:00`) : new Date(),
-      temAds: !!config.adsenseClient,
-      temGa: !!config.ga4Id,
+      today: process.env.BUILD_DATE ? new Date(`${process.env.BUILD_DATE}T12:00:00`) : new Date(),
+      hasAds: !!config.adsenseClient,
+      hasGa: !!config.ga4Id,
       csp: cspMeta(config),
-      temas: carregarTemas(),
-      datas: conteudo('datas.json').datas,
-      banco: conteudo('alfabetizacao.json').palavras,
-      metricas: json('vendor/fontes/metricas.json'),
+      themes: loadThemes(),
+      dates: content('dates.json').dates,
+      wordBank: content('literacy.json').words,
+      metrics: json('vendor/fonts/metrics.json'),
     },
   };
 }
 
-const PASTAS = [
+const FOLDERS = [
   ['src/css', 'css'],
   ['src/lib', 'lib'],
-  ['src/cliente', 'cliente'],
-  ['vendor/fontes', 'fontes'],
+  ['src/client', 'client'],
+  ['vendor/fonts', 'fonts'],
 ];
 
-/** Copia o que vai para o navegador em assets/<versão>/. */
-function copiarRecursos() {
-  const versao = versaoDosArquivos(
-    RAIZ,
-    PASTAS.map(([origem]) => origem)
+/** Copies what goes to the browser into assets/<version>/. */
+function copyAssets() {
+  const version = filesVersion(
+    ROOT,
+    FOLDERS.map(([origin]) => origin)
   );
-  for (const [origem, destino] of PASTAS) {
-    cpSync(join(RAIZ, origem), join(DIST, 'assets', versao, destino), {
+  for (const [origin, target] of FOLDERS) {
+    cpSync(join(ROOT, origin), join(DIST, 'assets', version, target), {
       recursive: true,
-      filter: f => !/metricas\.json$/.test(f),
+      filter: f => !/metrics\.json$/.test(f),
     });
   }
-  return versao;
+  return version;
 }
 
-function copiarLicencas() {
-  const fontes = join(RAIZ, 'vendor/fontes');
-  for (const arq of readdirSync(fontes).filter(a => a.startsWith('LICENCA')))
-    cpSync(join(fontes, arq), join(DIST, 'licencas', arq));
+function copyLicenses() {
+  const fonts = join(ROOT, 'vendor/fonts');
+  for (const file of readdirSync(fonts).filter(a => a.startsWith('LICENCA')))
+    cpSync(join(fonts, file), join(DIST, 'licencas', file));
 }
 
-/** Endereço e título não se repetem: dois iguais competem entre si no buscador e um arquivo apagaria o outro. */
-function conferirUnicos(paginas) {
-  const vistos = new Set(),
-    titulos = new Map();
-  for (const pg of paginas) {
-    if (vistos.has(pg.caminho)) throw new Error(`Página repetida: ${pg.caminho}`);
-    vistos.add(pg.caminho);
-    if (titulos.has(pg.titulo))
-      throw new Error(`Título repetido: "${pg.titulo}" em ${pg.caminho} e ${titulos.get(pg.titulo)}`);
-    titulos.set(pg.titulo, pg.caminho);
+/**
+ * Address and title do not repeat: two equal ones compete in the search engine and one file would erase the
+ * other.
+ */
+function checkUnique(pages) {
+  const seen = new Set(),
+    titles = new Map();
+  for (const pg of pages) {
+    if (seen.has(pg.path)) throw new Error(`Repeated page: ${pg.path}`);
+    seen.add(pg.path);
+    if (titles.has(pg.title))
+      throw new Error(`Repeated title: "${pg.title}" in ${pg.path} and ${titles.get(pg.title)}`);
+    titles.set(pg.title, pg.path);
   }
 }
 
-function escreverPaginas(paginas, site) {
-  let problemas = 0;
-  for (const pg of paginas) {
-    const html = renderizar(pg, site);
-    const ruins = problemasDeHtml(html);
-    if (ruins.length) {
-      problemas++;
-      console.error(`${pg.caminho}: ${ruins.join(', ')}`);
+function writePages(pages, site) {
+  let problems = 0;
+  for (const pg of pages) {
+    const html = render(pg, site);
+    const bad = htmlProblems(html);
+    if (bad.length) {
+      problems++;
+      console.error(`${pg.path}: ${bad.join(', ')}`);
     }
-    escrever(pg.caminho.endsWith('/') ? `${pg.caminho}index.html` : pg.caminho, html);
+    write(pg.path.endsWith('/') ? `${pg.path}index.html` : pg.path, html);
   }
-  if (problemas) parar(`\n${problemas} página(s) violam as regras de segurança do HTML.`);
+  if (problems) stop(`\n${problems} page(s) break the HTML security rules.`);
 }
 
-function relatar(site, paginas, indexaveis, versao, avisos) {
-  const { config, temas, temAds, temGa } = site;
+function report(site, pages, indexable, version, warnings) {
+  const { config, themes, hasAds, hasGa } = site;
   console.log(
-    `Build pronto: ${paginas.length} páginas (${indexaveis.length} no sitemap), ${Object.keys(temas).length} temas, versão dos arquivos ${versao}.`
+    `Build ready: ${pages.length} pages (${indexable.length} in the sitemap), ${Object.keys(themes).length} themes, file version ${version}.`
   );
   console.log(
-    `Anúncios: ${temAds ? 'LIGADOS' : 'desligados'} · Estatísticas: ${temGa ? 'LIGADAS' : 'desligadas'} · Pix: ${config.pixChave ? 'sim' : 'não'} · Afiliados: ${Object.keys(config.afiliados || {}).length}`
+    `Ads: ${hasAds ? 'ON' : 'off'} · Statistics: ${hasGa ? 'ON' : 'off'} · Pix: ${config.pixKey ? 'yes' : 'no'} · Affiliates: ${Object.keys(config.affiliates || {}).length}`
   );
-  for (const a of avisos) console.warn(`\n*** ATENÇÃO *** ${a}`);
+  for (const a of warnings) console.warn(`\n*** WARNING *** ${a}`);
 }
 
-const { site, avisos } = carregar();
+const { site, warnings } = load();
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
-const versao = copiarRecursos();
-site.A = arquivo => site.u(`/assets/${versao}/${arquivo}`);
+const version = copyAssets();
+site.A = file => site.u(`/assets/${version}/${file}`);
 
-const paginas = todasAsPaginas(site);
-const indexaveis = paginas.filter(p => !p.semIndice);
-conferirUnicos(paginas);
-escreverPaginas(paginas, site);
-escreverDadosDosJogos(site, escrever);
-escreverImagens(paginas, escrever);
-escreverParaRobos(site, paginas, indexaveis, escrever);
-copiarLicencas();
-relatar(site, paginas, indexaveis, versao, avisos);
+const pages = allPages(site);
+const indexable = pages.filter(p => !p.noIndex);
+checkUnique(pages);
+writePages(pages, site);
+writeGameData(site, write);
+writeImages(pages, write);
+writeForRobots(site, pages, indexable, write);
+copyLicenses();
+report(site, pages, indexable, version, warnings);

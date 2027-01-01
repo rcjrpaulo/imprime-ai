@@ -1,0 +1,14 @@
+{
+  "title": "Brinquedos e brincadeiras",
+  "group": "everyday",
+  "date": "dia-das-criancas",
+  "description": "Brinquedos de sempre e brincadeiras de rua que passam de geração em geração.",
+  "howToUse": "Depois de achar as palavras, escolham uma brincadeira da lista para fazer no pátio. Peça que as crianças perguntem em casa do que os avós brincavam.",
+  "words": [
+    "BOLA", "BONECA", "PIPA", "PIÃO", "PETECA", "CARRINHO",
+    "BAMBOLÊ", "CORDA", "AMARELINHA", "ESCONDE-ESCONDE", "PEGA-PEGA", "QUEIMADA",
+    "CIRANDA", "BALANÇO", "GANGORRA", "ESCORREGADOR", "QUEBRA-CABEÇA", "DOMINÓ",
+    "DAMA", "XADREZ", "IOIÔ", "PATINS", "BICICLETA", "CABRA-CEGA",
+    "ELÁSTICO", "PASSA-ANEL", "CINCO MARIAS", "BOLINHA DE GUDE"
+  ]
+}

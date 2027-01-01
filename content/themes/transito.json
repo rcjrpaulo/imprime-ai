@@ -1,0 +1,34 @@
+{
+  "title": "Trânsito",
+  "group": "everyday",
+  "date": "transito",
+  "description": "Palavras de quem anda a pé, de bicicleta ou de carro e precisa conviver com segurança nas ruas.",
+  "howToUse": "Indicado para a Semana Nacional de Trânsito, de 18 a 25 de setembro. Depois do passatempo, a turma pode montar no pátio uma minicidade com faixa de pedestres e semáforo.",
+  "words": [
+    "SEMÁFORO", "FAIXA", "PEDESTRE", "MOTORISTA", "CICLISTA", "CALÇADA",
+    "RUA", "AVENIDA", "PLACA", "SINAL", "CINTO", "CAPACETE",
+    "CADEIRINHA", "VELOCIDADE", "ATENÇÃO", "RESPEITO", "CRUZAMENTO", "ROTATÓRIA",
+    "ESQUINA", "CICLOVIA", "PASSARELA", "BUZINA", "FREIO", "FAROL",
+    "GUARDA", "PARE", "VERMELHO", "AMARELO", "VERDE"
+  ],
+  "clues": {
+    "SEMÁFORO": "Tem três luzes e organiza a passagem de carros e pessoas",
+    "FAIXA": "Listras brancas no asfalto por onde o pedestre atravessa",
+    "PEDESTRE": "Quem anda a pé",
+    "MOTORISTA": "Quem dirige o veículo",
+    "CICLISTA": "Quem anda de bicicleta",
+    "CALÇADA": "Parte da rua reservada para quem anda a pé",
+    "PLACA": "Sinalização presa a um poste, com avisos e regras",
+    "CINTO": "Deve ser afivelado por todos dentro do carro",
+    "CAPACETE": "Protege a cabeça de quem anda de moto ou bicicleta",
+    "CADEIRINHA": "Assento de segurança para crianças no carro",
+    "VELOCIDADE": "Tem limite indicado nas placas",
+    "CRUZAMENTO": "Lugar onde duas ruas se encontram",
+    "CICLOVIA": "Pista só para bicicletas",
+    "PASSARELA": "Ponte para pedestres por cima da avenida",
+    "BUZINA": "Sinal sonoro do veículo",
+    "FREIO": "Faz o veículo parar",
+    "VERMELHO": "Cor do sinal que manda parar",
+    "VERDE": "Cor do sinal que libera a passagem"
+  }
+}

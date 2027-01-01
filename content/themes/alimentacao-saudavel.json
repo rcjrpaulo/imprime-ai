@@ -1,0 +1,13 @@
+{
+  "title": "Alimentação saudável",
+  "group": "everyday",
+  "description": "Alimentos e hábitos de um prato variado e colorido.",
+  "howToUse": "Peça que cada criança desenhe um prato com alimentos da lista. Evite classificar comidas como proibidas: o foco é variedade e comida de verdade.",
+  "words": [
+    "FRUTAS", "VERDURAS", "LEGUMES", "ARROZ", "FEIJÃO", "ÁGUA",
+    "LEITE", "OVO", "PEIXE", "CARNE", "SALADA", "SUCO",
+    "CEREAIS", "AVEIA", "IOGURTE", "QUEIJO", "CASTANHA", "VITAMINA",
+    "PROTEÍNA", "FIBRA", "ENERGIA", "MASTIGAR", "EQUILÍBRIO", "VARIEDADE",
+    "HORTA", "LANCHE", "ALMOÇO", "JANTAR"
+  ]
+}
