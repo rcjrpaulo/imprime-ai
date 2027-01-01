@@ -25,11 +25,11 @@ Site brasileiro que gera atividades escolares e passatempos para **imprimir em A
 
 Toque em um print para abrir a página no site.
 
-[![Página inicial](docs/prints/inicio.png)](https://rcjrpaulo.github.io/imprime-ai/)
+[![Página inicial](docs/screenshots/home.png)](https://rcjrpaulo.github.io/imprime-ai/)
 
 | [Caça-palavras](https://rcjrpaulo.github.io/imprime-ai/caca-palavras/animais-do-brasil/) | [Labirinto com gabarito](https://rcjrpaulo.github.io/imprime-ai/labirinto/) | [Sudoku com gabarito](https://rcjrpaulo.github.io/imprime-ai/sudoku/) |
 | :---: | :---: | :---: |
-| <a href="https://rcjrpaulo.github.io/imprime-ai/caca-palavras/animais-do-brasil/"><img src="docs/prints/caca-palavras.png" alt="Caça-palavras" height="360"></a> | <a href="https://rcjrpaulo.github.io/imprime-ai/labirinto/"><img src="docs/prints/labirinto.png" alt="Labirinto com gabarito" height="360"></a> | <a href="https://rcjrpaulo.github.io/imprime-ai/sudoku/"><img src="docs/prints/sudoku.png" alt="Sudoku com gabarito" height="360"></a> |
+| <a href="https://rcjrpaulo.github.io/imprime-ai/caca-palavras/animais-do-brasil/"><img src="docs/screenshots/word-search.png" alt="Caça-palavras" height="360"></a> | <a href="https://rcjrpaulo.github.io/imprime-ai/labirinto/"><img src="docs/screenshots/maze.png" alt="Labirinto com gabarito" height="360"></a> | <a href="https://rcjrpaulo.github.io/imprime-ai/sudoku/"><img src="docs/screenshots/sudoku.png" alt="Sudoku com gabarito" height="360"></a> |
 
 ## Rodar no computador
 
@@ -37,7 +37,7 @@ Precisa de Node 22 ou mais novo.
 
 ```bash
 npm ci               # instala as dependências de desenvolvimento (testes, cobertura, lint e e2e)
-npm run validar      # confere os arquivos de conteúdo
+npm run validate     # confere os arquivos de conteúdo
 npm test             # testes unitários (geradores, telas, jogos, build, segurança)
 npm run coverage     # os mesmos testes, com cobertura: falha abaixo de 99% (linhas, statements, funções e branches)
 npm run build        # monta o site em dist/
@@ -63,24 +63,24 @@ O `npm ci` liga os hooks do Husky: mensagem em Conventional Commits, lint dos ar
 1. Crie o repositório `imprime-ai` no GitHub e envie a branch `main`.
 2. Em **Settings → Pages → Build and deployment → Source**, escolha **GitHub Actions**.
 3. O fluxo `.github/workflows/deploy.yml` valida, testa, monta, confere os links e publica a cada envio para `main`, quando acionado à mão e uma vez por dia (as páginas de datas comemorativas mostram as próximas datas).
-4. Depois de publicar, cadastre `https://rcjrpaulo.github.io/imprime-ai/sitemap.xml` no Google Search Console (veja NOTAS.md: em site de projeto o `robots.txt` não fica na raiz do domínio).
+4. Depois de publicar, cadastre `https://rcjrpaulo.github.io/imprime-ai/sitemap.xml` no Google Search Console (veja NOTES.md: em site de projeto o `robots.txt` não fica na raiz do domínio).
 
 ## Configuração: `site.config.json`
 
 | Campo | Para que serve | Vazio (padrão) |
 |---|---|---|
-| `nome` | Nome do site | obrigatório |
+| `name` | Nome do site | obrigatório |
 | `baseUrl` | Endereço completo, com `https://` e sem barra no fim | obrigatório |
 | `basePath` | Pasta do site no domínio (`/imprime-ai`), ou `""` em domínio próprio | obrigatório |
-| `emailContato` | E-mail mostrado em Contato e na Política de Privacidade; também gera `/.well-known/security.txt` | o build avisa em destaque e as páginas dizem que o canal ainda não está disponível |
+| `contactEmail` | E-mail mostrado em Contato e na Política de Privacidade; também gera `/.well-known/security.txt` | o build avisa em destaque e as páginas dizem que o canal ainda não está disponível |
 | `adsenseClient` | Identificador do AdSense (`ca-pub-…`) | nenhum anúncio, nenhum espaço reservado |
 | `ga4Id` | Identificador do Google Analytics 4 (`G-…`) | nenhuma estatística |
-| `afiliados` | Links de afiliado: `{ "id": { "rotulo": "Papel sulfite A4", "url": "https://…" } }` | bloco não aparece |
-| `pixChave` | Chave Pix para o bloco "Apoie o projeto" | bloco não aparece |
+| `affiliates` | Links de afiliado: `{ "id": { "label": "Papel sulfite A4", "url": "https://…" } }` | bloco não aparece |
+| `pixKey` | Chave Pix para o bloco "Apoie o projeto" | bloco não aparece |
 
 ### Ligando a monetização
 
-- **AdSense / GA4**: preencha `adsenseClient` e/ou `ga4Id` **e** `emailContato` (o build recusa anúncios ou estatísticas sem um canal de contato, por causa da LGPD). Com isso o build: mostra o aviso de consentimento (opções separadas, nada pré-marcado, recusar tão fácil quanto aceitar), inclui os domínios do Google na CSP, cria os espaços `.ad-slot` com o rótulo "Publicidade" e completa a Política de Privacidade. Nada do Google é carregado antes do aceite. Os anúncios são sempre pedidos como **não personalizados**, porque o público inclui crianças.
+- **AdSense / GA4**: preencha `adsenseClient` e/ou `ga4Id` **e** `contactEmail` (o build recusa anúncios ou estatísticas sem um canal de contato, por causa da LGPD). Com isso o build: mostra o aviso de consentimento (opções separadas, nada pré-marcado, recusar tão fácil quanto aceitar), inclui os domínios do Google na CSP, cria os espaços `.ad-slot` com o rótulo "Publicidade" e completa a Política de Privacidade. Nada do Google é carregado antes do aceite. Os anúncios são sempre pedidos como **não personalizados**, porque o público inclui crianças.
 - **Afiliados**: cada link sai com o aviso "link de afiliado" e `rel="sponsored noopener noreferrer"`.
 - **Pix**: a chave aparece em um bloco discreto "Apoie o projeto", com botão de copiar.
 
@@ -94,63 +94,63 @@ Confira os identificadores com cuidado: o build valida o formato, mas não tem c
 
 ## Conteúdo: como ampliar
 
-### Temas: `conteudo/temas/<slug>.json`
+### Temas: `content/themes/<slug>.json`
 
-Cada arquivo vira páginas de caça-palavras (padrão, fácil, difícil, para idosos e letras grandes) e, se tiver `dicas`, também uma cruzadinha. O nome do arquivo é o endereço: minúsculo, sem acento, com hífens.
+Cada arquivo vira páginas de caça-palavras (padrão, fácil, difícil, para idosos e letras grandes) e, se tiver `clues`, também uma cruzadinha. O nome do arquivo é o endereço: minúsculo, sem acento, com hífens.
 
 ```json
 {
-  "titulo": "Animais",
-  "grupo": "natureza",
-  "data": "pascoa",
-  "descricao": "Uma frase (40 a 220 caracteres) sobre o que a lista reúne.",
-  "comoUsar": "Uma sugestão prática (mínimo 60 caracteres) de uso em sala ou em casa.",
-  "palavras": ["CACHORRO", "GATO", "BEIJA-FLOR", "PÃO DE QUEIJO"],
-  "dicas": { "CACHORRO": "Late, abana o rabo e é chamado de melhor amigo das pessoas" }
+  "title": "Animais",
+  "group": "nature",
+  "date": "pascoa",
+  "description": "Uma frase (40 a 220 caracteres) sobre o que a lista reúne.",
+  "howToUse": "Uma sugestão prática (mínimo 60 caracteres) de uso em sala ou em casa.",
+  "words": ["CACHORRO", "GATO", "BEIJA-FLOR", "PÃO DE QUEIJO"],
+  "clues": { "CACHORRO": "Late, abana o rabo e é chamado de melhor amigo das pessoas" }
 }
 ```
 
-- `grupo`: `natureza`, `escola`, `cotidiano`, `brasil-e-mundo`, `datas`, `ingles` ou `cultura`.
-- `data` (opcional): uma chave de `conteudo/datas.json`; liga o tema à página da data comemorativa.
-- `palavras`: 16 a 40, em MAIÚSCULAS e com acento (o diagrama tira acento, espaço e hífen sozinho); só letras, espaço e hífen; 3 a 16 letras; pelo menos 10 palavras com até 10 letras.
-- `dicas` (opcional): no mínimo 10, cada uma com 8 a 95 caracteres, sem ponto final e sem conter a resposta.
+- `group`: `nature`, `school`, `everyday`, `brazil-and-world`, `dates`, `english` ou `culture`.
+- `date` (opcional): uma chave de `content/dates.json`; liga o tema à página da data comemorativa.
+- `words`: 16 a 40, em MAIÚSCULAS e com acento (o diagrama tira acento, espaço e hífen sozinho); só letras, espaço e hífen; 3 a 16 letras; pelo menos 10 palavras com até 10 letras.
+- `clues` (opcional): no mínimo 10, cada uma com 8 a 95 caracteres, sem ponto final e sem conter a resposta.
 
-`npm run validar` acusa: palavra repetida (inclusive as que ficam iguais sem acento), caractere não permitido, minúsculas, acento fora do padrão, tamanho mínimo e máximo, quantidade de palavras, dica faltando, curta, longa, que entrega a resposta ou de palavra que não está na lista, grupo ou data desconhecidos. Avisos (não impedem o build): palavra contida em outra e palavras sem dica.
+`npm run validate` acusa: palavra repetida (inclusive as que ficam iguais sem acento), caractere não permitido, minúsculas, acento fora do padrão, tamanho mínimo e máximo, quantidade de palavras, dica faltando, curta, longa, que entrega a resposta ou de palavra que não está na lista, grupo ou data desconhecidos. Avisos (não impedem o build): palavra contida em outra e palavras sem dica.
 
-### Datas: `conteudo/datas.json`
+### Datas: `content/dates.json`
 
-`"chave": { "titulo", "regra", "quando", "texto" }`. A `regra` é `{ "tipo": "fixa", "dia", "mes" }`, `{ "tipo": "pascoa", "dias": <distância do domingo de Páscoa> }` ou `{ "tipo": "domingo", "n", "mes" }` (n-ésimo domingo do mês).
+`"chave": { "title", "rule", "when", "text" }`. A `rule` é `{ "type": "fixed", "day", "month" }`, `{ "type": "easter", "days": <distância do domingo de Páscoa> }` ou `{ "type": "sunday", "n", "month" }` (n-ésimo domingo do mês).
 
-### Alfabetização: `conteudo/alfabetizacao.json`
+### Alfabetização: `content/literacy.json`
 
-`{ "palavra": "ESTRELA", "silabas": ["ES","TRE","LA"], "figura": "estrela" }`. `figura` é opcional e aponta para um desenho próprio em `src/lib/figuras.js` (SVG feito para o projeto; não use imagem de terceiros).
+`{ "word": "ESTRELA", "syllables": ["ES","TRE","LA"], "figure": "star" }`. `figure` é opcional e aponta para um desenho próprio em `src/lib/figures.js` (SVG feito para o projeto; não use imagem de terceiros).
 
 ### Novas páginas
 
-As páginas são descritas em `scripts/paginas/`, um arquivo por assunto (`tabuada.mjs`, `sudoku.mjs`, `institucionais.mjs`…). O build recusa endereço ou título repetido.
+As páginas são descritas em `scripts/pages/`, um arquivo por assunto (`times-tables.mjs`, `sudoku.mjs`, `institutional.mjs`…). O build recusa endereço ou título repetido.
 
 ## Organização
 
 ```
-conteudo/        temas, datas e banco de palavras (o que outro agente ou pessoa amplia)
+content/         temas, datas e banco de palavras (o que outro agente ou pessoa amplia)
 src/lib/         geradores e desenho das folhas (rodam igual no build e no navegador)
-src/lib/atividades/  opções e montagem de cada tipo de folha
-src/cliente/     scripts das páginas (gerador, jogos, consentimento)
+src/lib/activities/  opções e montagem de cada tipo de folha
+src/client/      scripts das páginas (gerador, jogos, consentimento)
 src/css/         folha de estilo única (tela, impressão A4, claro/escuro)
-scripts/paginas/ textos e endereços de cada página
+scripts/pages/   textos e endereços de cada página
 scripts/site/    transforma a descrição das páginas em HTML
 scripts/         build, validador, check de links, servidor local, e2e, pins
-test/            testes unitários (node --test)
-vendor/fontes/   fontes com licença aberta (OFL) e os textos das licenças
+tests/           testes unitários (node --test)
+vendor/fonts/    fontes com licença aberta (OFL) e os textos das licenças
 ```
 
 ## Pins para o Pinterest
 
 ```bash
 npm run build
-npm run pins -- --limite=30                 # as 30 primeiras páginas
-npm run pins -- --filtro=/tabuada/          # só os endereços que contêm o trecho
-npm run pins -- --pular=30 --limite=30      # o lote seguinte
+npm run pins -- --limit=30                  # as 30 primeiras páginas
+npm run pins -- --filter=/tabuada/          # só os endereços que contêm o trecho
+npm run pins -- --skip=30 --limit=30        # o lote seguinte
 npm run pins                                # todas (demora alguns minutos)
 ```
 
@@ -160,19 +160,19 @@ Gera `pins/<pagina>.png` (1000 × 1500) e `pins/pins.csv` (título, descrição,
 
 - Nenhuma requisição a terceiros na configuração padrão (o e2e intercepta a rede e falha se alguma sair da origem).
 - CSP restritiva em todas as páginas, sem script nem estilo embutido; o build falha se alguma página tiver.
-- Tudo o que vem do endereço (`#…`) ou do armazenamento do navegador é validado e limitado em `src/lib/seguro.js` e sempre escrito como texto.
+- Tudo o que vem do endereço (`#…`) ou do armazenamento do navegador é validado e limitado em `src/lib/sanitize.js` e sempre escrito como texto.
 - O que a pessoa digita (palavras, nome da criança na caligrafia) fica no navegador: vai só para o `#` do endereço, que não é enviado ao servidor.
-- Detalhes e limites do GitHub Pages em `NOTAS.md`.
+- Detalhes e limites do GitHub Pages em `NOTES.md`.
 
 ## Manutenção
 
 - **Todo mês**: aceitar as atualizações do Dependabot depois de ver o CI verde; olhar o Search Console.
 - **Antes das datas comemorativas**: conferir os temas da data e gerar os pins com 30 a 45 dias de antecedência.
-- **Ao mexer em conteúdo**: `npm run validar && npm run coverage && npm run build && npm run check`.
+- **Ao mexer em conteúdo**: `npm run validate && npm run coverage && npm run build && npm run check`.
 - **Ao mexer em telas ou jogos**: `npm run e2e`.
 
 ## Licenças
 
-Código e conteúdo do projeto: todos os direitos reservados ao dono do repositório, salvo indicação em contrário. Fontes em `vendor/fontes/` sob SIL Open Font License 1.1 (Playwrite BR, Raleway Dots e Fredoka), com os textos das licenças na mesma pasta e publicados em `/licencas/`.
+Código e conteúdo do projeto: todos os direitos reservados ao dono do repositório, salvo indicação em contrário. Fontes em `vendor/fonts/` sob SIL Open Font License 1.1 (Playwrite BR, Raleway Dots e Fredoka), com os textos das licenças na mesma pasta e publicados em `/licencas/`.
 
 Equipe Imprime Aí
